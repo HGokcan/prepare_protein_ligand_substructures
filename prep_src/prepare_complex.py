@@ -215,12 +215,12 @@ class prepare_protein():
            
            if not cap_run_success: 
               print('Error: capping unsuccessful for substructure %s'%(self.inpdb.split('/')[-1]),file=sys.stdout , flush=True)
-              return charges,self.cmplxdir,False,True,have_problems
+              return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir
         else:
            inputFile=self.inpdb
 
         if(inputFile is None):
-           return charges,self.cmplxdir,True,True 
+           return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir   
          
         try:    
            oe_prepper=omega_tools(inpdb=inputFile,ligname=self.ligname,debug=False)
@@ -228,7 +228,7 @@ class prepare_protein():
 
         except:
            print('Error adding H atom with omega for %s'%(inputFile),file=sys.stdout , flush=True) 
-           return charges,self.cmplxdir,False,True,have_problems  
+           return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir  
         
         
         if(os.path.exists(cplxFile) and not noligfound):
@@ -236,7 +236,7 @@ class prepare_protein():
            substructures=self.split_resid(cplxFile,splitlist=None)
 
            if(len(substructures)==0):
-               return charges,self.cmplxdir,onlylig,noligfound,have_problems
+               return charges,self.cmplxdir,onlylig,noligfound,have_problems,self.outdir, self.cmplxdir
                
            titrater=titrate_resids(substructures,self.disulfs,self.outdir)
            newfiles=titrater.run()
