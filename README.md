@@ -1,4 +1,7 @@
 ## Extract Substructures (Peptide-Ligand complexes with caps and H atoms)
+
+![Extraction workflow](extraction-how.png)
+
 ```
 python prep_src/get_substructures.py --json test.json --indir mmcif_files 
 ```
