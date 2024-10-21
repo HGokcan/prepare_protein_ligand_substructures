@@ -1,4 +1,7 @@
 ## Extract Substructures (Peptide-Ligand complexes with caps and H atoms)
+
+![Extraction workflow](extraction-how.png)
+
 ```
 python prep_src/get_substructures.py --json test.json --indir mmcif_files 
 ```
@@ -11,7 +14,7 @@ or
 ```
 python ../../prep_src/get_substructures.py --intype pdb --json test.json --indir pdb_files --outdir pdb_extract_final_results --log extract_from_pdb.log
 ```
-outputs will be under final_substructures (--outdir) or which will have
+outputs will be under final_substructures (or directory given with --outdir) which will have following subfolders
 
             
 * **binding_site_pdbs/**      will have extracted substructures without H atoms
