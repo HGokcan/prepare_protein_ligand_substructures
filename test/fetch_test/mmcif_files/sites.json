@@ -1,0 +1,547 @@
+{
+    "5fgk": {
+        "5XG_401_A": {
+            "summary": {
+                "resid_no": "401",
+                "resid_chain": "A",
+                "name": "8-[3-(3-azanyl-2~{H}-indazol-6-yl)-5-chloranyl-pyridin-4-yl]-2,8-diazaspiro[4.5]decan-1-one",
+                "chembl_id": "CHEMBL3797855",
+                "inchi": "InChI=1S/C20H21ClN6O/c21-15-11-23-10-14(12-1-2-13-16(9-12)25-26-18(13)22)17(15)27-7-4-20(5-8-27)3-6-24-19(20)28/h1-2,9-11H,3-8H2,(H,24,28)(H3,22,25,26)",
+                "inchi_key": "ZVSGCPGPQNLKLU-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "VAL",
+                    "27",
+                    "A"
+                ],
+                [
+                    "TYR",
+                    "32",
+                    "A"
+                ],
+                [
+                    "ALA",
+                    "50",
+                    "A"
+                ],
+                [
+                    "LYS",
+                    "52",
+                    "A"
+                ],
+                [
+                    "ILE",
+                    "79",
+                    "A"
+                ],
+                [
+                    "ASP",
+                    "98",
+                    "A"
+                ],
+                [
+                    "ALA",
+                    "100",
+                    "A"
+                ],
+                [
+                    "LEU",
+                    "158",
+                    "A"
+                ],
+                [
+                    "ASP",
+                    "173",
+                    "A"
+                ],
+                [
+                    "ARG",
+                    "356",
+                    "A"
+                ]
+            ]
+        },
+        "DMS_402_A": {
+            "summary": {
+                "resid_no": "402",
+                "resid_chain": "A",
+                "name": "DIMETHYL SULFOXIDE",
+                "chembl_id": "CHEMBL504",
+                "inchi": "InChI=1S/C2H6OS/c1-4(2)3/h1-2H3",
+                "inchi_key": "IAZDPXIOMUYVGZ-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "GLU",
+                    "66",
+                    "A"
+                ],
+                [
+                    "ILE",
+                    "79",
+                    "A"
+                ],
+                [
+                    "ALA",
+                    "172",
+                    "A"
+                ],
+                [
+                    "ASP",
+                    "173",
+                    "A"
+                ],
+                [
+                    "MET",
+                    "174",
+                    "A"
+                ],
+                [
+                    "PHE",
+                    "176",
+                    "A"
+                ]
+            ]
+        },
+        "EDO_410_A": {
+            "summary": {
+                "resid_no": "410",
+                "resid_chain": "A",
+                "name": "1,2-ETHANEDIOL",
+                "chembl_id": "CHEMBL457299",
+                "inchi": "InChI=1S/C2H6O2/c3-1-2-4/h3-4H,1-2H2",
+                "inchi_key": "LYCAIKOWRPUZTN-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "TYR",
+                    "211",
+                    "A"
+                ],
+                [
+                    "ARG",
+                    "200",
+                    "A"
+                ],
+                [
+                    "GLY",
+                    "175",
+                    "A"
+                ],
+                [
+                    "ARG",
+                    "150",
+                    "A"
+                ]
+            ]
+        },
+        "EDO_403_A": {
+            "summary": {
+                "resid_no": "403",
+                "resid_chain": "A",
+                "name": "1,2-ETHANEDIOL",
+                "chembl_id": "CHEMBL457299",
+                "inchi": "InChI=1S/C2H6O2/c3-1-2-4/h3-4H,1-2H2",
+                "inchi_key": "LYCAIKOWRPUZTN-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "PRO",
+                    "124",
+                    "A"
+                ],
+                [
+                    "GLY",
+                    "126",
+                    "A"
+                ]
+            ]
+        },
+        "FMT_408_A": {
+            "summary": {
+                "resid_no": "408",
+                "resid_chain": "A",
+                "name": "FORMIC ACID",
+                "chembl_id": "CHEMBL116736",
+                "inchi": "InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)",
+                "inchi_key": "BDAGIHXWWSANSR-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "ALA",
+                    "63",
+                    "A"
+                ],
+                [
+                    "ILE",
+                    "54",
+                    "A"
+                ],
+                [
+                    "GLU",
+                    "55",
+                    "A"
+                ],
+                [
+                    "GLY",
+                    "56",
+                    "A"
+                ],
+                [
+                    "THR",
+                    "57",
+                    "A"
+                ],
+                [
+                    "GLY",
+                    "58",
+                    "A"
+                ]
+            ]
+        },
+        "FMT_409_A": {
+            "summary": {
+                "resid_no": "409",
+                "resid_chain": "A",
+                "name": "FORMIC ACID",
+                "chembl_id": "CHEMBL116736",
+                "inchi": "InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)",
+                "inchi_key": "BDAGIHXWWSANSR-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "GLU",
+                    "23",
+                    "A"
+                ],
+                [
+                    "TYR",
+                    "22",
+                    "A"
+                ],
+                [
+                    "GLU",
+                    "21",
+                    "A"
+                ]
+            ]
+        },
+        "FMT_407_A": {
+            "summary": {
+                "resid_no": "407",
+                "resid_chain": "A",
+                "name": "FORMIC ACID",
+                "chembl_id": "CHEMBL116736",
+                "inchi": "InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)",
+                "inchi_key": "BDAGIHXWWSANSR-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "ASP",
+                    "253",
+                    "A"
+                ],
+                [
+                    "ARG",
+                    "254",
+                    "A"
+                ],
+                [
+                    "ASN",
+                    "257",
+                    "A"
+                ]
+            ]
+        },
+        "FMT_301_B": {
+            "summary": {
+                "resid_no": "301",
+                "resid_chain": "B",
+                "name": "FORMIC ACID",
+                "chembl_id": "CHEMBL116736",
+                "inchi": "InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)",
+                "inchi_key": "BDAGIHXWWSANSR-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "THR",
+                    "45",
+                    "B"
+                ],
+                [
+                    "LYS",
+                    "70",
+                    "B"
+                ],
+                [
+                    "GLN",
+                    "41",
+                    "B"
+                ],
+                [
+                    "PHE",
+                    "69",
+                    "B"
+                ],
+                [
+                    "THR",
+                    "66",
+                    "B"
+                ],
+                [
+                    "TYR",
+                    "184",
+                    "B"
+                ]
+            ]
+        },
+        "FMT_405_A": {
+            "summary": {
+                "resid_no": "405",
+                "resid_chain": "A",
+                "name": "FORMIC ACID",
+                "chembl_id": "CHEMBL116736",
+                "inchi": "InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)",
+                "inchi_key": "BDAGIHXWWSANSR-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "ARG",
+                    "125",
+                    "A"
+                ],
+                [
+                    "VAL",
+                    "302",
+                    "A"
+                ],
+                [
+                    "LYS",
+                    "303",
+                    "A"
+                ],
+                [
+                    "SER",
+                    "306",
+                    "A"
+                ]
+            ]
+        },
+        "FMT_404_A": {
+            "summary": {
+                "resid_no": "404",
+                "resid_chain": "A",
+                "name": "FORMIC ACID",
+                "chembl_id": "CHEMBL116736",
+                "inchi": "InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)",
+                "inchi_key": "BDAGIHXWWSANSR-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "GLN",
+                    "122",
+                    "A"
+                ],
+                [
+                    "ARG",
+                    "125",
+                    "A"
+                ],
+                [
+                    "LEU",
+                    "228",
+                    "A"
+                ]
+            ]
+        },
+        "FMT_406_A": {
+            "summary": {
+                "resid_no": "406",
+                "resid_chain": "A",
+                "name": "FORMIC ACID",
+                "chembl_id": "CHEMBL116736",
+                "inchi": "InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)",
+                "inchi_key": "BDAGIHXWWSANSR-UHFFFAOYSA-N"
+            },
+            "binding_site": [
+                [
+                    "HIS",
+                    "143",
+                    "A"
+                ],
+                [
+                    "ALA",
+                    "144",
+                    "A"
+                ],
+                [
+                    "TRP",
+                    "146",
+                    "A"
+                ],
+                [
+                    "LYS",
+                    "213",
+                    "A"
+                ]
+            ]
+        }
+    },
+    "1bir": {
+        "2GP_107_B": {
+            "summary": {
+                "resid_no": "107",
+                "resid_chain": "B",
+                "name": "GUANOSINE-2'-MONOPHOSPHATE",
+                "chembl_id": null,
+                "inchi": "InChI=1S/C10H14N5O8P/c11-10-13-7-4(8(18)14-10)12-2-15(7)9-6(23-24(19,20)21)5(17)3(1-16)22-9/h2-3,5-6,9,16-17H,1H2,(H2,19,20,21)(H3,11,13,14,18)/t3-,5-,6-,9-/m1/s1",
+                "inchi_key": "WTIFIAZWCCBCGE-UUOKFMHZSA-N"
+            },
+            "binding_site": [
+                [
+                    "HIS",
+                    "92",
+                    "B"
+                ],
+                [
+                    "ARG",
+                    "77",
+                    "B"
+                ],
+                [
+                    "GLU",
+                    "58",
+                    "B"
+                ],
+                [
+                    "GLU",
+                    "46",
+                    "B"
+                ],
+                [
+                    "TYR",
+                    "45",
+                    "B"
+                ],
+                [
+                    "ASN",
+                    "44",
+                    "B"
+                ],
+                [
+                    "ASN",
+                    "43",
+                    "B"
+                ],
+                [
+                    "TYR",
+                    "42",
+                    "B"
+                ],
+                [
+                    "LYS",
+                    "41",
+                    "B"
+                ],
+                [
+                    "HIS",
+                    "40",
+                    "B"
+                ],
+                [
+                    "ASN",
+                    "98",
+                    "B"
+                ],
+                [
+                    "TYR",
+                    "38",
+                    "B"
+                ]
+            ]
+        },
+        "2GP_106_A": {
+            "summary": {
+                "resid_no": "106",
+                "resid_chain": "A",
+                "name": "GUANOSINE-2'-MONOPHOSPHATE",
+                "chembl_id": null,
+                "inchi": "InChI=1S/C10H14N5O8P/c11-10-13-7-4(8(18)14-10)12-2-15(7)9-6(23-24(19,20)21)5(17)3(1-16)22-9/h2-3,5-6,9,16-17H,1H2,(H2,19,20,21)(H3,11,13,14,18)/t3-,5-,6-,9-/m1/s1",
+                "inchi_key": "WTIFIAZWCCBCGE-UUOKFMHZSA-N"
+            },
+            "binding_site": [
+                [
+                    "ALA",
+                    "100",
+                    "A"
+                ],
+                [
+                    "TYR",
+                    "38",
+                    "A"
+                ],
+                [
+                    "HIS",
+                    "40",
+                    "A"
+                ],
+                [
+                    "LYS",
+                    "41",
+                    "A"
+                ],
+                [
+                    "TYR",
+                    "42",
+                    "A"
+                ],
+                [
+                    "ASN",
+                    "43",
+                    "A"
+                ],
+                [
+                    "ASN",
+                    "44",
+                    "A"
+                ],
+                [
+                    "TYR",
+                    "45",
+                    "A"
+                ],
+                [
+                    "GLU",
+                    "46",
+                    "A"
+                ],
+                [
+                    "GLU",
+                    "58",
+                    "A"
+                ],
+                [
+                    "ARG",
+                    "77",
+                    "A"
+                ],
+                [
+                    "HIS",
+                    "92",
+                    "A"
+                ],
+                [
+                    "ASN",
+                    "98",
+                    "A"
+                ],
+                [
+                    "ASN",
+                    "99",
+                    "A"
+                ]
+            ]
+        }
+    }
+}
