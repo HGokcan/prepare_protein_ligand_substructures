@@ -53,7 +53,9 @@ class extract_substructure():
            
 
     def save_filtered(self):
-      new_json=self.injson.split('.')[0]+"_filtered.json" 
+      savedir=self.final_out 
+      new_json_name=self.injson.split('/')[-1].split('.')[0]+"_filtered.json" 
+      new_json=os.path.join(savedir,new_json_name)
        
       with open(new_json, 'w+') as new_jsonf:
            json.dump(self.json_data, new_jsonf, ensure_ascii=True, indent=4, sort_keys=False)
@@ -549,9 +551,9 @@ class extract_substructure():
    
         if(self.filtered): 
             new_jsonf=self.save_filtered()
-            if(os.path.exists(new_jsonf)):
-               destf=os.path.join(self.final_out,new_jsonf)
-               os.rename(new_jsonf,destf)
+            #if(os.path.exists(new_jsonf)):
+            #   destf=os.path.join(self.final_out,new_jsonf)
+            #   os.rename(new_jsonf,destf)
         
         #now move directories
         srcdir=self.outdir #'binding_site_pdbs'
