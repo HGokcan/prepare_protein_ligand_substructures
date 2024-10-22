@@ -1,0 +1,947 @@
+{
+    "0BE": {
+        "name": "BERYLLIUM",
+        "formula": "Be",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Be+2]",
+        "aimnet_defined": false
+    },
+    "2PO": {
+        "name": "PHOSPHONATE",
+        "formula": "H O3 P",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "[O-]P(=O)[O-]",
+        "aimnet_defined": true
+    },
+    "3CO": {
+        "name": "COBALT (III) ION",
+        "formula": "Co",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Co+3]",
+        "aimnet_defined": false
+    },
+    "3NI": {
+        "name": "NICKEL (III) ION",
+        "formula": "Ni",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Ni+3]",
+        "aimnet_defined": false
+    },
+    "4PB": {
+        "name": "N-HYDROXY-4-PHOSPHONO-BUTANAMIDE",
+        "formula": "C4 H8 N O5 P",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "C(CC(=O)NO)CP(=O)([O-])[O-]",
+        "aimnet_defined": true
+    },
+    "4PU": {
+        "name": "PLUTONIUM ION",
+        "formula": "Pu",
+        "pdbx_formal_charge": "4",
+        "OEToolkit_SMILES_CANONICAL": "[Pu+4]",
+        "aimnet_defined": false
+    },
+    "4TI": {
+        "name": "TITANIUM ION",
+        "formula": "Ti",
+        "pdbx_formal_charge": "4",
+        "OEToolkit_SMILES_CANONICAL": "[Ti+4]",
+        "aimnet_defined": false
+    },
+    "ACT": {
+        "name": "ACETATE ION",
+        "formula": "C2 H3 O2",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "CC(=O)[O-]",
+        "aimnet_defined": true
+    },
+    "AL": {
+        "name": "ALUMINUM ION",
+        "formula": "Al",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Al+3]",
+        "aimnet_defined": false
+    },
+    "ALF": {
+        "name": "TETRAFLUOROALUMINATE ION",
+        "formula": "Al F4",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "F[Al-](F)(F)F",
+        "aimnet_defined": false
+    },
+    "AM": {
+        "name": "AMERICIUM ION",
+        "formula": "Am",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Am+3]",
+        "aimnet_defined": false
+    },
+    "AR": {
+        "name": "ARGON",
+        "formula": "Ar",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "[Ar]",
+        "aimnet_defined": false
+    },
+    "AUC": {
+        "name": "GOLD (I) CYANIDE ION",
+        "formula": "C2 Au N2",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "C(#N)[Au]C#N",
+        "aimnet_defined": false
+    },
+    "AZI": {
+        "name": "AZIDE ION",
+        "formula": "N3",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "[N-]=[N+]=[N-]",
+        "aimnet_defined": true
+    },
+    "BA": {
+        "name": "BARIUM ION",
+        "formula": "Ba",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Ba+2]",
+        "aimnet_defined": false
+    },
+    "BCT": {
+        "name": "BICARBONATE ION",
+        "formula": "C H O3",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "C(=O)(O)[O-]",
+        "aimnet_defined": true
+    },
+    "BR": {
+        "name": "BROMIDE ION",
+        "formula": "Br",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "[Br-]",
+        "aimnet_defined": true
+    },
+    "BRO": {
+        "name": "BROMO GROUP",
+        "formula": "Br",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "[Br-]",
+        "aimnet_defined": true
+    },
+    "BS3": {
+        "name": "Bismuth(III) ION",
+        "formula": "Bi",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Bi+3]",
+        "aimnet_defined": false
+    },
+    "CA": {
+        "name": "CALCIUM ION",
+        "formula": "Ca",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Ca+2]",
+        "aimnet_defined": false
+    },
+    "CAC": {
+        "name": "CACODYLATE ION",
+        "formula": "C2 H6 As O2",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "C[As](=O)(C)[O-]",
+        "aimnet_defined": true
+    },
+    "CD": {
+        "name": "CADMIUM ION",
+        "formula": "Cd",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Cd+2]",
+        "aimnet_defined": false
+    },
+    "CF": {
+        "name": "CALIFORNIUM ION",
+        "formula": "Cf",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Cf+3]",
+        "aimnet_defined": false
+    },
+    "CL": {
+        "name": "CHLORIDE ION",
+        "formula": "Cl",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "[Cl-]",
+        "aimnet_defined": true
+    },
+    "CLO": {
+        "name": "CHLORO GROUP",
+        "formula": "Cl",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "[Cl-]",
+        "aimnet_defined": true
+    },
+    "CO": {
+        "name": "COBALT (II) ION",
+        "formula": "Co",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Co+2]",
+        "aimnet_defined": false
+    },
+    "CO3": {
+        "name": "CARBONATE ION",
+        "formula": "C O3",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "C(=O)([O-])[O-]",
+        "aimnet_defined": true
+    },
+    "CR": {
+        "name": "CHROMIUM ION",
+        "formula": "Cr",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Cr+3]",
+        "aimnet_defined": false
+    },
+    "CS": {
+        "name": "CESIUM ION",
+        "formula": "Cs",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "[Cs+]",
+        "aimnet_defined": false
+    },
+    "CU": {
+        "name": "COPPER (II) ION",
+        "formula": "Cu",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Cu+2]",
+        "aimnet_defined": false
+    },
+    "CU1": {
+        "name": "COPPER (I) ION",
+        "formula": "Cu",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "[Cu+]",
+        "aimnet_defined": false
+    },
+    "CUL": {
+        "name": "COPPER (II) CHLORIDE",
+        "formula": "Cl2 Cu",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "Cl[Cu]Cl",
+        "aimnet_defined": false
+    },
+    "CYN": {
+        "name": "CYANIDE ION",
+        "formula": "C N",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "[C-]#N",
+        "aimnet_defined": true
+    },
+    "D8U": {
+        "name": "deuterium(1+)",
+        "formula": "D",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "[2H+]",
+        "aimnet_defined": true
+    },
+    "DME": {
+        "name": "DECAMETHONIUM ION",
+        "formula": "C16 H38 N2",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "C[N+](C)(C)CCCCCCCCCC[N+](C)(C)C",
+        "aimnet_defined": true
+    },
+    "DMI": {
+        "name": "2,3-DIMETHYLIMIDAZOLIUM ION",
+        "formula": "C5 H9 N2",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "Cc1[nH+]ccn1C",
+        "aimnet_defined": true
+    },
+    "DY": {
+        "name": "DYSPROSIUM ION",
+        "formula": "Dy",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Dy+2]",
+        "aimnet_defined": false
+    },
+    "EDR": {
+        "name": "EDROPHONIUM ION",
+        "formula": "C10 H16 N O",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "CC[N+](C)(C)c1cccc(c1)O",
+        "aimnet_defined": true
+    },
+    "EMC": {
+        "name": "ETHYL MERCURY ION",
+        "formula": "C2 H5 Hg",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "CC[Hg+]",
+        "aimnet_defined": false
+    },
+    "ER3": {
+        "name": "ERBIUM (III) ION",
+        "formula": "Er",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Er+3]",
+        "aimnet_defined": false
+    },
+    "EU": {
+        "name": "EUROPIUM ION",
+        "formula": "Eu",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Eu+2]",
+        "aimnet_defined": false
+    },
+    "EU3": {
+        "name": "EUROPIUM (III) ION",
+        "formula": "Eu",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Eu+3]",
+        "aimnet_defined": false
+    },
+    "F": {
+        "name": "FLUORIDE ION",
+        "formula": "F",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "[F-]",
+        "aimnet_defined": true
+    },
+    "FE": {
+        "name": "FE (III) ION",
+        "formula": "Fe",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Fe+3]",
+        "aimnet_defined": false
+    },
+    "FE2": {
+        "name": "FE (II) ION",
+        "formula": "Fe",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Fe+2]",
+        "aimnet_defined": false
+    },
+    "FLC": {
+        "name": "CITRATE ANION",
+        "formula": "C6 H5 O7",
+        "pdbx_formal_charge": "-3",
+        "OEToolkit_SMILES_CANONICAL": "C(C(=O)[O-])C(CC(=O)[O-])(C(=O)[O-])O",
+        "aimnet_defined": true
+    },
+    "GA": {
+        "name": "GALLIUM (III) ION",
+        "formula": "Ga",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Ga+3]",
+        "aimnet_defined": false
+    },
+    "HG": {
+        "name": "MERCURY (II) ION",
+        "formula": "Hg",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Hg+2]",
+        "aimnet_defined": false
+    },
+    "I42": {
+        "name": "HYDROXY(DIOXIDO)OXOVANADIUM",
+        "formula": "H O4 V",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "O[V](=O)([O-])[O-]",
+        "aimnet_defined": false
+    },
+    "IN": {
+        "name": "INDIUM (III) ION",
+        "formula": "In",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[In+3]",
+        "aimnet_defined": false
+    },
+    "IOD": {
+        "name": "IODIDE ION",
+        "formula": "I",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "[I-]",
+        "aimnet_defined": true
+    },
+    "IR": {
+        "name": "IRIDIUM ION",
+        "formula": "Ir",
+        "pdbx_formal_charge": "4",
+        "OEToolkit_SMILES_CANONICAL": "[Ir+4]",
+        "aimnet_defined": false
+    },
+    "IR0": {
+        "name": "P8W48O184 polyoxometalate",
+        "formula": "O184 P8 W48",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "[O][W]123(O[P]45O[W]67(O[W]89(O[P]%10%11O[W]%12(O1)(O[W]1%13%14(O%10[W]%10(O8)(O1)(O[W]18(O9)(O%11[W](O%12)(O1)(O%13)(O[W]19(O2)(O4[W](O6)(O1)(O8)(O[W]12(O7)(O5[W](O3)(O1)(O9)(O[W]134(O[W]56(O[P]78O1[W]1(O3)(O2)(O[W]2(O7)(O[W]37(O[P]9%11O[W]%12(O5)(O[W]5%13%15(O9[W](O3)(O5)(O[W]35(O7)(O%11[W](O%12)(O3)(O%13)(O[W]3(O6)(O4)(O8[W](O2)(O3)(O1)(O5)[O])[O])[O])[O])(O[W]123(O[W]45(O[P]67O1[W]1(O2)(O%15)(O[W]2(O6)(O[W]68(O[P]9%11O[W]%12(O4)(O[W]4%13%15(O9[W](O6)(O4)(O[W]46(O8)(O%11[W](O%12)(O4)(O%13)(O[W]4(O5)(O3)(O7[W](O2)(O4)(O1)(O6)[O])[O])[O])[O])(O[W]123(O[W]45(O[P]67O1[W]1(O2)(O%15)(O[W]2(O6)(O[W]68(O[P]9%11O[W]%12(O4)(O[W]4%13(O%14)(O9[W](O6)(O4)(O%10)(O[W]46(O8)(O%11[W](O%12)(O4)(O%13)(O[W]4(O5)(O3)(O7[W](O2)(O4)(O1)(O6)[O])[O])[O])[O])[O])[O])([O])[O])([O])[O])([O])[O])[O])([O])[O])[O])[O])[O])([O])[O])([O])[O])([O])[O])[O])([O])[O])[O])[O])[O])([O])[O])([O])[O])([O])[O])[O])([O])[O])[O])[O])[O])[O])[O])[O])[O])[O])[O])([O])[O])([O])[O])([O])[O])[O]",
+        "aimnet_defined": false
+    },
+    "IR3": {
+        "name": "IRIDIUM (III) ION",
+        "formula": "Ir",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Ir+3]",
+        "aimnet_defined": false
+    },
+    "IUM": {
+        "name": "URANYL (VI) ION",
+        "formula": "O2 U",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[O-][U+4][O-]",
+        "aimnet_defined": false
+    },
+    "K": {
+        "name": "POTASSIUM ION",
+        "formula": "K",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "[K+]",
+        "aimnet_defined": false
+    },
+    "LCO": {
+        "name": "CHLORATE ION",
+        "formula": "Cl O3",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "[O-]Cl(=O)=O",
+        "aimnet_defined": true
+    },
+    "LCP": {
+        "name": "PERCHLORATE ION",
+        "formula": "Cl O4",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "[O-]Cl(=O)(=O)=O",
+        "aimnet_defined": true
+    },
+    "LI": {
+        "name": "LITHIUM ION",
+        "formula": "Li",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "[Li+]",
+        "aimnet_defined": false
+    },
+    "LU": {
+        "name": "LUTETIUM (III) ION",
+        "formula": "Lu",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Lu+3]",
+        "aimnet_defined": false
+    },
+    "MBH": {
+        "name": "(1R)-1-benzyl-1-(carboxymethyl)-1-methyldiazanium",
+        "formula": "C10 H15 N2 O2",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "C[N@@+](Cc1ccccc1)(CC(=O)O)N",
+        "aimnet_defined": true
+    },
+    "MG": {
+        "name": "MAGNESIUM ION",
+        "formula": "Mg",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Mg+2]",
+        "aimnet_defined": false
+    },
+    "MLT": {
+        "name": "D-MALATE",
+        "formula": "C4 H6 O5",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "C([C@H](C(=O)O)O)C(=O)O",
+        "aimnet_defined": true
+    },
+    "MN": {
+        "name": "MANGANESE (II) ION",
+        "formula": "Mn",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Mn+2]",
+        "aimnet_defined": false
+    },
+    "NA": {
+        "name": "SODIUM ION",
+        "formula": "Na",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "[Na+]",
+        "aimnet_defined": false
+    },
+    "ND": {
+        "name": "Neodymium Ion",
+        "formula": "Nd",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Nd+3]",
+        "aimnet_defined": false
+    },
+    "ND4": {
+        "name": "AMMONIUM CATION WITH D",
+        "formula": "N",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "[2H][N+]([2H])([2H])[2H]",
+        "aimnet_defined": true
+    },
+    "NH": {
+        "name": "AMINO SUBSTITUTION GROUP",
+        "formula": "H N",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "[NH]",
+        "aimnet_defined": true
+    },
+    "NH4": {
+        "name": "AMMONIUM ION",
+        "formula": "H4 N",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "[NH4+]",
+        "aimnet_defined": true
+    },
+    "NI": {
+        "name": "NICKEL (II) ION",
+        "formula": "Ni",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Ni+2]",
+        "aimnet_defined": false
+    },
+    "NO2": {
+        "name": "NITRITE ION",
+        "formula": "N O2",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "N(=O)[O-]",
+        "aimnet_defined": true
+    },
+    "NO3": {
+        "name": "NITRATE ION",
+        "formula": "N O3",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "[N+](=O)([O-])[O-]",
+        "aimnet_defined": true
+    },
+    "NT3": {
+        "name": "Nitroprusside ion",
+        "formula": "C5 H Fe N6 O",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "[C-](#N)[Fe+2]([C-]#N)([C-]#N)([C-]#N)([C-]#N)[N]#[OH+]",
+        "aimnet_defined": false
+    },
+    "O4M": {
+        "name": "MANGANESE TETRAHYDRATE ION",
+        "formula": "H8 Mn O4",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[OH2][Mn+2]([OH2])([OH2])[OH2]",
+        "aimnet_defined": false
+    },
+    "OAA": {
+        "name": "OXALOACETATE ION",
+        "formula": "C4 H3 O5",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "C(C(=O)C(=O)O)C(=O)[O-]",
+        "aimnet_defined": true
+    },
+    "ODU": {
+        "name": "tetranitro-nitroso-oxidanyl-ruthenium(2-)",
+        "formula": "H N5 O10 Ru",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "N(=O)[Ru-2]([N+](=O)[O-])([N+](=O)[O-])([N+](=O)[O-])([N+](=O)[O-])O",
+        "aimnet_defined": false
+    },
+    "OH": {
+        "name": "HYDROXIDE ION",
+        "formula": "H O",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "[OH-]",
+        "aimnet_defined": true
+    },
+    "OS": {
+        "name": "OSMIUM ION",
+        "formula": "Os",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Os+3]",
+        "aimnet_defined": false
+    },
+    "OS4": {
+        "name": "OSMIUM 4+ ION",
+        "formula": "Os",
+        "pdbx_formal_charge": "4",
+        "OEToolkit_SMILES_CANONICAL": "[Os+4]",
+        "aimnet_defined": false
+    },
+    "OXL": {
+        "name": "OXALATE ION",
+        "formula": "C2 O4",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "C(=O)(C(=O)[O-])[O-]",
+        "aimnet_defined": true
+    },
+    "P24": {
+        "name": "1-(AMINOETHYL)AMINO-4-AMINOBUTANE",
+        "formula": "C6 H17 N3",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "C(CCNCCN)CN",
+        "aimnet_defined": true
+    },
+    "PB": {
+        "name": "LEAD (II) ION",
+        "formula": "Pb",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Pb+2]",
+        "aimnet_defined": false
+    },
+    "PBM": {
+        "name": "TRIMETHYL LEAD ION",
+        "formula": "C3 H9 Pb",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "C[Pb+](C)C",
+        "aimnet_defined": false
+    },
+    "PD": {
+        "name": "PALLADIUM ION",
+        "formula": "Pd",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Pd+2]",
+        "aimnet_defined": false
+    },
+    "PDV": {
+        "name": "Divanadate ion",
+        "formula": "H O7 V2",
+        "pdbx_formal_charge": "-4",
+        "OEToolkit_SMILES_CANONICAL": "O[V]1(O[V](O1)([O-])[O-])([O-])[O-]",
+        "aimnet_defined": false
+    },
+    "PO3": {
+        "name": "PHOSPHITE ION",
+        "formula": "O3 P",
+        "pdbx_formal_charge": "-3",
+        "OEToolkit_SMILES_CANONICAL": "[O-][P-](=O)[O-]",
+        "aimnet_defined": true
+    },
+    "PO4": {
+        "name": "PHOSPHATE ION",
+        "formula": "O4 P",
+        "pdbx_formal_charge": "-3",
+        "OEToolkit_SMILES_CANONICAL": "[O-]P(=O)([O-])[O-]",
+        "aimnet_defined": true
+    },
+    "PR": {
+        "name": "PRASEODYMIUM ION",
+        "formula": "Pr",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Pr+3]",
+        "aimnet_defined": false
+    },
+    "PT": {
+        "name": "PLATINUM (II) ION",
+        "formula": "Pt",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Pt+2]",
+        "aimnet_defined": false
+    },
+    "PT4": {
+        "name": "PLATINUM (IV) ION",
+        "formula": "Pt",
+        "pdbx_formal_charge": "4",
+        "OEToolkit_SMILES_CANONICAL": "[Pt+4]",
+        "aimnet_defined": false
+    },
+    "PTN": {
+        "name": "PLATINUM TRIAMINE ION",
+        "formula": "H9 N3 Pt",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[NH3][Pt+2]([NH3])[NH3]",
+        "aimnet_defined": false
+    },
+    "RB": {
+        "name": "RUBIDIUM ION",
+        "formula": "Rb",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "[Rb+]",
+        "aimnet_defined": false
+    },
+    "RE": {
+        "name": "RHENIUM",
+        "formula": "Re",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "[Re]",
+        "aimnet_defined": false
+    },
+    "RH": {
+        "name": "Rhodium",
+        "formula": "Rh",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "[Rh+]",
+        "aimnet_defined": false
+    },
+    "RH3": {
+        "name": "RHODIUM(III) ION",
+        "formula": "Rh",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Rh+3]",
+        "aimnet_defined": false
+    },
+    "RHD": {
+        "name": "RHODIUM HEXAMINE ION",
+        "formula": "H18 N6 Rh",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[NH3][Rh+3]([NH3])([NH3])([NH3])([NH3])[NH3]",
+        "aimnet_defined": false
+    },
+    "RHF": {
+        "name": "RHODIUM(II) ION",
+        "formula": "Rh",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Rh+2]",
+        "aimnet_defined": false
+    },
+    "RJU": {
+        "name": "Mn-Mo(6)-N(2)-O(24)-C(8) cluster",
+        "formula": "C8 H16 Mn Mo6 N2 O24",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "C1C2(C[O+2]34[Mn]5678[O+2]19[Mo]1%10([O+2]55[Mo]3(O1)(O[Mo]41([O+2]63CC(C5)(C[O+2]74[Mo]9(O%10)(O[Mo]44([O+2]8(C2)[Mo]3(O4)(O1)([O-])[O-])([O-])[O-])([O-])[O-])N)([O-])[O-])([O-])[O-])([O-])[O-])N",
+        "aimnet_defined": false
+    },
+    "RU": {
+        "name": "RUTHENIUM ION",
+        "formula": "Ru",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Ru+3]",
+        "aimnet_defined": false
+    },
+    "SB": {
+        "name": "ANTIMONY (III) ION",
+        "formula": "Sb",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Sb+3]",
+        "aimnet_defined": false
+    },
+    "SCN": {
+        "name": "THIOCYANATE ION",
+        "formula": "C N S",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "C(#N)[S-]",
+        "aimnet_defined": true
+    },
+    "SE4": {
+        "name": "SELENATE ION",
+        "formula": "O4 Se",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "[O-][Se](=O)(=O)[O-]",
+        "aimnet_defined": true
+    },
+    "SEK": {
+        "name": "SELENOCYANATE ION",
+        "formula": "C N Se",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "C(#N)[Se-]",
+        "aimnet_defined": true
+    },
+    "SFL": {
+        "name": "Scandium Tetrafluoride",
+        "formula": "F4 Sc",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "F[Sc-](F)(F)F",
+        "aimnet_defined": false
+    },
+    "SM": {
+        "name": "SAMARIUM (III) ION",
+        "formula": "Sm",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Sm+3]",
+        "aimnet_defined": false
+    },
+    "SO3": {
+        "name": "SULFITE ION",
+        "formula": "O3 S",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "[O-]S(=O)[O-]",
+        "aimnet_defined": true
+    },
+    "SO4": {
+        "name": "SULFATE ION",
+        "formula": "O4 S",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "[O-]S(=O)(=O)[O-]",
+        "aimnet_defined": true
+    },
+    "SOH": {
+        "name": "HYDROGEN SULFATE",
+        "formula": "H O4 S",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "OS(=O)(=O)[O-]",
+        "aimnet_defined": true
+    },
+    "SPD": {
+        "name": "SPERMIDINE",
+        "formula": "C7 H19 N3",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "C(CCNCCCN)CN",
+        "aimnet_defined": true
+    },
+    "SPE": {
+        "name": "THERMINE",
+        "formula": "C9 H24 N4",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "C(CN)CNCCCNCCCN",
+        "aimnet_defined": true
+    },
+    "SPK": {
+        "name": "SPERMINE (FULLY PROTONATED FORM)",
+        "formula": "C10 H30 N4",
+        "pdbx_formal_charge": "4",
+        "OEToolkit_SMILES_CANONICAL": "C(CC[NH2+]CCC[NH3+])C[NH2+]CCC[NH3+]",
+        "aimnet_defined": true
+    },
+    "SPM": {
+        "name": "SPERMINE",
+        "formula": "C10 H26 N4",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "C(CCNCCCN)CNCCCN",
+        "aimnet_defined": true
+    },
+    "SR": {
+        "name": "STRONTIUM ION",
+        "formula": "Sr",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Sr+2]",
+        "aimnet_defined": false
+    },
+    "SUL": {
+        "name": "SULFATE ANION",
+        "formula": "O4 S",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "[O-]S(=O)(=O)[O-]",
+        "aimnet_defined": true
+    },
+    "TA0": {
+        "name": "Tantalum",
+        "formula": "Ta",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "[Ta]",
+        "aimnet_defined": false
+    },
+    "TB": {
+        "name": "TERBIUM(III) ION",
+        "formula": "Tb",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Tb+3]",
+        "aimnet_defined": false
+    },
+    "TCN": {
+        "name": "TETRACYANONICKELATE ION",
+        "formula": "C4 N4 Ni",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "C(#N)[Ni-2](C#N)(C#N)C#N",
+        "aimnet_defined": false
+    },
+    "TEA": {
+        "name": "TRIETHYLAMMONIUM ION",
+        "formula": "C6 H16 N",
+        "pdbx_formal_charge": "1",
+        "OEToolkit_SMILES_CANONICAL": "CC[NH+](CC)CC",
+        "aimnet_defined": true
+    },
+    "TER": {
+        "name": "N-(3-AMINO-PROPYL)-N-(5-AMINOPROPYL)-1,4-DIAMINOBUTANE",
+        "formula": "C10 H26 N4",
+        "pdbx_formal_charge": "0",
+        "OEToolkit_SMILES_CANONICAL": "C(CCNCCCNCCCN)CN",
+        "aimnet_defined": true
+    },
+    "TH": {
+        "name": "THORIUM ION",
+        "formula": "Th",
+        "pdbx_formal_charge": "4",
+        "OEToolkit_SMILES_CANONICAL": "[Th+4]",
+        "aimnet_defined": false
+    },
+    "THE": {
+        "name": "THREONATE ION",
+        "formula": "C4 H7 O5",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "C([C@H]([C@@H](C(=O)[O-])O)O)O",
+        "aimnet_defined": true
+    },
+    "TRA": {
+        "name": "ACONITATE ION",
+        "formula": "C6 H3 O6",
+        "pdbx_formal_charge": "-3",
+        "OEToolkit_SMILES_CANONICAL": "C(/C(=C\\C(=O)[O-])/C(=O)[O-])C(=O)[O-]",
+        "aimnet_defined": true
+    },
+    "V": {
+        "name": "VANADIUM ION",
+        "formula": "V",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[V+3]",
+        "aimnet_defined": false
+    },
+    "VN3": {
+        "name": "VANADATE ION",
+        "formula": "O3 V",
+        "pdbx_formal_charge": "-1",
+        "OEToolkit_SMILES_CANONICAL": "O=[V-](=O)=O",
+        "aimnet_defined": false
+    },
+    "VO4": {
+        "name": "VANADATE ION",
+        "formula": "O4 V",
+        "pdbx_formal_charge": "-3",
+        "OEToolkit_SMILES_CANONICAL": "[O-][V](=O)([O-])[O-]",
+        "aimnet_defined": false
+    },
+    "WO4": {
+        "name": "TUNGSTATE(VI)ION",
+        "formula": "O4 W",
+        "pdbx_formal_charge": "-2",
+        "OEToolkit_SMILES_CANONICAL": "[O-][W](=O)(=O)[O-]",
+        "aimnet_defined": false
+    },
+    "Y1": {
+        "name": "YTTRIUM ION",
+        "formula": "Y",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Y+2]",
+        "aimnet_defined": false
+    },
+    "YB": {
+        "name": "YTTERBIUM (III) ION",
+        "formula": "Yb",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Yb+3]",
+        "aimnet_defined": false
+    },
+    "YB2": {
+        "name": "YTTERBIUM (II) ION",
+        "formula": "Yb",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Yb+2]",
+        "aimnet_defined": false
+    },
+    "YT3": {
+        "name": "YTTRIUM (III) ION",
+        "formula": "Y",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Y+3]",
+        "aimnet_defined": false
+    },
+    "ZCM": {
+        "name": "CURIUM ION",
+        "formula": "Cm",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Cm+3]",
+        "aimnet_defined": false
+    },
+    "ZN": {
+        "name": "ZINC ION",
+        "formula": "Zn",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Zn+2]",
+        "aimnet_defined": false
+    },
+    "ZN2": {
+        "name": "ZINC ION ON 3-FOLD CRYSTAL AXIS",
+        "formula": "Zn",
+        "pdbx_formal_charge": "2",
+        "OEToolkit_SMILES_CANONICAL": "[Zn+2]",
+        "aimnet_defined": false
+    },
+    "ZR": {
+        "name": "ZIRCONIUM ION",
+        "formula": "Zr",
+        "pdbx_formal_charge": "4",
+        "OEToolkit_SMILES_CANONICAL": "[Zr+4]",
+        "aimnet_defined": false
+    },
+    "ZTM": {
+        "name": "Actinium Ion",
+        "formula": "Ac",
+        "pdbx_formal_charge": "3",
+        "OEToolkit_SMILES_CANONICAL": "[Ac+3]",
+        "aimnet_defined": false
+    }
+}
