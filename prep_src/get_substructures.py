@@ -3,6 +3,7 @@ import json
 import argparse
 import textwrap
 from extract_substructure import extract_substructure
+from fetch_json_mmcif import fetch_json_mmcif
 
 """ 
 if(sys.argv[1]=='-h'):
@@ -124,10 +125,14 @@ if __name__ == '__main__':
     parser.add_argument('--protonate', action='store_false',help=ht6)
     parser.add_argument('--inpdb', type=str,default=None,help=ht7)
     
-
+    
     parser.add_argument('--log', type=str, default='get_subs.log',help=ht8)
     parser.add_argument('--debug', action='store_true',help=ht9)
     
+    parser.add_argument('--infile', type=str, default='pdbids.txt',help=ht9)
+    parser.add_argument('--opdbdir', type=str, default='mmcif_files', help=ht9)
+    parser.add_argument('--cctype', type=str, default='organic',help=ht9)
+    parser.add_argument('--ojson', type=str, default='binding_sites.json',help=ht9)
 
 
     args = parser.parse_args()
@@ -141,8 +146,42 @@ if __name__ == '__main__':
     protonate=args.protonate
     debug=args.debug
 
+    infile=args.infile 
+    cctype=args.cctype
+    ojson=args.ojson
+    opdbdir=args.opdbdir
+    can_extract=True
+    
+    if runtype=='fetch' or runtype=='site':
+       #only testing now, this should be done by infile 
+       #pdbids=['5fgk','148l','154l','1bir']
+       pdbids=[]
+       if(os.path.exists(infile)):
 
-    if runtype=='extract':
+          file = open(infile, "r")
+          lines = file.readlines()
+          file.close()
+          for l in lines: 
+              p=l.strip().split(',')
+              pdbids.extend(p)
+
+          fetcher=fetch_json_mmcif(pdbids,
+                                   pdb_outdir=opdbdir,
+                                   json_out=ojson,
+                                   moltype=cctype)
+             
+          binding_sites,injson=fetcher.run()
+          inpath=opdbdir
+          intype='cif'
+          if(injson is not None): can_extract=True
+          else: can_extract=False
+          
+       else:  
+          can_extract=False
+          print('Cannot locate %s'%(infile))  
+    
+    
+    if runtype=='extract' or (runtype=='site' and can_extract):
        
        old_stdout = sys.stdout
        log_file = open(args.log,"w")
