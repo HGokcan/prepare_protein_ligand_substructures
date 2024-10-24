@@ -63,7 +63,7 @@ python ../../prep_src/get_substructures.py --run fetch --infile pdbids.txt \
        --opdbdir mmcif_files --ojson sites.json --cctype organic
 ```
 
-## Cap proteins
+## Cap proteins with ACE and NME
 Run as:
 ```
 python ../../prep_src/get_substructures.py --run cap --inpdb 1bir.pdb
