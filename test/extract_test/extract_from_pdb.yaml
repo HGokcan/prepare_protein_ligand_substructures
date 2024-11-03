@@ -1,0 +1,10 @@
+runtype: 'extract' #run type
+intype: 'pdb' #input type
+indir: 'pdb_files' #input folder
+injson: 'test.json' #input json
+outdir: 'pdb_extract_final_results' #output directory 
+protonate: True
+debug: False
+cctype: 'organic'
+logfile: 'extract_from_pdb.log'
+

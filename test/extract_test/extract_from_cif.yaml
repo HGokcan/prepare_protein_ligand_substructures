@@ -1,0 +1,10 @@
+runtype: 'extract' #run type
+intype: 'cif' #input structure type
+indir: 'mmcif_files' #input folder
+injson: 'test.json' #input json
+outdir: 'cif_extract_final_results' #output directory
+protonate: True
+debug: False
+cctype: 'organic'
+logfile: 'extract_from_cif.log'
+

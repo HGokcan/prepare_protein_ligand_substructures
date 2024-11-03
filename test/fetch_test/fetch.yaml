@@ -1,0 +1,8 @@
+runtype: 'fetch' #run type
+infile: pdbids.txt #input with pdbids
+outpdbdir: mmcif_files #output directory for fetching
+outjson: sites.json #output json file for binding site information
+cctype: 'organic' #only organic ligands
+logfile: 'fetch.log'
+protonate: True
+debug: False
