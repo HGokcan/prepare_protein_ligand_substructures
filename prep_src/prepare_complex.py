@@ -42,6 +42,17 @@ class prepare_protein():
            self.cmplxdir=cmplxdir 
                            
         self.disulfs=disulfs
+
+    def remove_Hprime(self,infile):
+                
+       file = open(infile, "r")
+       lines = file.readlines()
+       file.close()
+       new_lines=[l for l in lines if "H'" not in l]
+       file = open(infile, "w")
+       file.writelines(new_lines)
+       file.close()       
+
         
     def replace_resname(self,infile,oldres=None,newres=None,remcap=False,newresno=None):
                 
@@ -184,7 +195,7 @@ class prepare_protein():
            saver=biopython_tools(inputf=pdbn,pdbpath=pdbp)
            saveinp=[resids,rl]
            pdbout=saver.save_pdb(structure,sel_res=saveinp)    
-                           
+           #print('saved out',pdbout)                
            cap_run_success=True
            #if we had disulfides we need to add caps again
            if(self.disulfs is not None and 'CYX' in name_list[i]):
@@ -232,7 +243,9 @@ class prepare_protein():
         
         
         if(os.path.exists(cplxFile) and not noligfound):
-
+           #omega adds H atom to C, remove that 
+           self.remove_Hprime(cplxFile)
+           
            substructures=self.split_resid(cplxFile,splitlist=None)
 
            if(len(substructures)==0):
@@ -241,13 +254,19 @@ class prepare_protein():
            titrater=titrate_resids(substructures,self.disulfs,self.outdir)
            newfiles=titrater.run()
            
+           #split by single residue
+           newfiles2=[]      
+           for x in newfiles:
+               parser=biopython_tools(x.split('.')[0])
+               opdb=parser.split_res()
+               if(len(opdb)!=0): newfiles2.extend(opdb)
+                 
+           if(len(newfiles2)!=0): newfiles.extend(newfiles2)
            
            for x in newfiles: 
                infnames=[x,ligFile]
-               #print('combining',self.cmplxdir)
                combiner=omega_tools(infnames=infnames,cmplxdir=self.cmplxdir)
                cdict,have_problem=combiner.combine_pdb()
-               #print('have_problem',have_problem)
                  
                if(have_problem): have_problems.append(x)
                if(len(list(charges.keys()))==0):
