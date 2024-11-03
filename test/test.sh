@@ -1,32 +1,26 @@
 cd extract_test
 
-python ../../prep_src/get_substructures.py --intype cif --json test.json --indir mmcif_files \
-       --outdir cif_extract_final_results --log extract_from_cif.log
-python ../../prep_src/get_substructures.py --intype pdb --json test.json --indir pdb_files \
-       --outdir pdb_extract_final_results --log extract_from_pdb.log
-
+#from cif file
+python ../../prep_src/get_substructures.py --config extract_from_cif.yaml
+#from pdb file
+python ../../prep_src/get_substructures.py --config extract_from_pdb.yaml
 cd ../
 
 cd capping_test
 
-python ../../prep_src/get_substructures.py --run cap --inpdb 1bir.pdb
-python ../../prep_src/get_substructures.py --run cap --inpdb 1bir_2GP_106_A.pdb
-python ../../prep_src/get_substructures.py --run cap --inpdb 3lau_OFI_1_A.pdb
-
+python ../../prep_src/get_substructures.py --config cap_single.yaml
+python ../../prep_src/get_substructures.py --config cap_multiple.yaml
 cd ../
 
 cd fetch_test/
 
-python ../../prep_src/get_substructures.py --run fetch --infile pdbids.txt \
-       --opdbdir mmcif_files --ojson sites.json --cctype organic
+python ../../prep_src/get_substructures.py --config fetch.yaml
 
 cd ../
 
 cd fetch_and_extract_test
 
-python ../../prep_src/get_substructures.py --run site --infile pdbids.txt \
-       --opdbdir mmcif_files --ojson sites.json --cctype organic \
-       --outdir cif_extract_final_results --log extract_from_cif.log
+python ../../prep_src/get_substructures.py --config fetch_and_extract.yaml
 
 cd ../
 
