@@ -6,6 +6,7 @@ from Bio.PDB import PDBParser
 from Bio.PDB.PDBIO import PDBIO
 from Bio.PDB import Select
 
+from cap_w_pymol import cap_w_pymol
 
 full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM', 
                        'GLU', 'GLH', 'HIS', 'HIE', 'HID',
@@ -17,7 +18,7 @@ full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM',
 #find if we want current residue
 class NotDisordered(Select):
     def accept_atom(self, atom):
-        if(atom.get_name().strip()!='OXT'):
+        if(atom.get_name().strip()!='OXT' and atom.get_name().strip()!="H'"):
            return not atom.is_disordered() or atom.get_altloc() == "A"
         else: return False   
         
@@ -34,10 +35,10 @@ class ResidueSelect(Select):
     def accept_residue(self, residue):        
         if(is_select(residue,self.selected_resid_list)):
            for atom in residue:
-               if(not atom.is_disordered() or atom.get_altloc() == "A"):
-                  #print(residue.get_full_id(),file=sys.stdout , flush=True)
+               if((not atom.is_disordered() or atom.get_altloc() == "A") and atom.get_name().strip()!="H'"):
+                  #print(residue.get_full_id(),atom.get_name().strip(),file=sys.stdout , flush=True)
                   return True
-               elif(not atom.is_disordered() or atom.get_altloc() == "B"):
+               elif((not atom.is_disordered() or atom.get_altloc() == "B") and atom.get_name().strip()!="H'"):
                   #print(residue.get_full_id(),file=sys.stdout , flush=True)  
                   return True
                else: 
@@ -60,6 +61,63 @@ class biopython_tools():
         self.save2pdb=save2pdb
         self.resid_info=[]
 
+    def split_res(self):
+        caps=['ACE','NME']
+        structure=self.parse_pdb()
+        resids = structure.get_residues()
+        resid_list=list(resids)
+        fcyx=[]
+        cyx_res=[]
+        outpdbs=[]
+        capped_pdbs=[]
+        
+        resn=[r for r in resid_list if r.get_resname() not in caps]
+        if(len(resn)>1):
+           for i,r in enumerate(resid_list):
+               if(r.get_resname() not in caps):
+       
+                  ftail=r.get_resname()+str(r.get_full_id()[3][1])
+                  if(i==1): spltxt=ftail   
+
+                  if(r.get_resname()=='CYX'):
+                     cyx_res.append(r)
+                     fcyx.append(r.get_resname()+str(r.get_full_id()[3][1]))
+          
+                  else:   
+                     oname=self.inputf.split(spltxt)[0]+ftail+'.pdb'
+                     if(not os.path.exists(oname)):
+                        #print(r.get_resname(),r.get_full_id()[3][1],oname)
+                        io=PDBIO()
+                        io.set_structure(structure)
+                        io.save(oname, ResidueSelect(resids,[r]))
+                        if(os.path.exists(oname)): outpdbs.append(oname)
+  
+  
+           if(len(cyx_res)>1):   
+              ftail='_'.join(fcyx)
+              oname=self.inputf.split(spltxt)[0]+ftail+'.pdb'
+              #print(oname)
+              if(not os.path.exists(oname)):
+                 io=PDBIO()
+                 io.set_structure(structure)       
+                 io.save(oname, ResidueSelect(resids,cyx_res)) 
+                 if(os.path.exists(oname)): outpdbs.append(oname)    
+
+           #Now cap them  
+           for pdbout in  outpdbs:
+               #print('Capping:',pdbout) 
+               capper=cap_w_pymol(inpdb=pdbout)
+               otmp,cap_run_success=capper.run()  
+               if(cap_run_success):
+                   os.rename(otmp,pdbout)
+                   capped_pdbs.append(pdbout)
+               else:
+                   print('Error: capping unsuccessful for substructure: %s'%(pdbout.split('/')[-1]),file=sys.stdout , flush=True)
+
+
+        return capped_pdbs
+        
+    
     def get_resid_info(self):
 
         #get residues, their chain ids and numbers
