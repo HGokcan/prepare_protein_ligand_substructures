@@ -87,6 +87,116 @@
         ],
         "ligand": 0
     },
+    "3lau_OFI_1_A_final_ALA160": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "3lau_OFI_1_A_final_LEU161": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "3lau_OFI_1_A_final_LYN162": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "3lau_OFI_1_A_final_LYS162": {
+        "complex": [
+            1,
+            1
+        ],
+        "protein": [
+            1,
+            1
+        ],
+        "ligand": 0
+    },
+    "3lau_OFI_1_A_final_GLH211": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "3lau_OFI_1_A_final_TYR212": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "3lau_OFI_1_A_final_ALA213": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "3lau_OFI_1_A_final_PRO214": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "3lau_OFI_1_A_final_LEU215": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "3lau_OFI_1_A_final_GLU211": {
+        "complex": [
+            -1,
+            -1
+        ],
+        "protein": [
+            -1,
+            -1
+        ],
+        "ligand": 0
+    },
     "1bir_2GP_107_B_final_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46": {
         "complex": [
             -2,
@@ -286,6 +396,149 @@
         "ligand": -2
     },
     "1bir_2GP_107_B_final_ASN98": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_TYR38": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_PRO39": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_HIE40": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_LYS41": {
+        "complex": [
+            -1,
+            -1
+        ],
+        "protein": [
+            1,
+            1
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_TYR42": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_ASN43": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_ASN44": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_TYR45": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_GLU46": {
+        "complex": [
+            -3,
+            -3
+        ],
+        "protein": [
+            -1,
+            -1
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_HID40": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_HIP40": {
+        "complex": [
+            -1,
+            -1
+        ],
+        "protein": [
+            1,
+            1
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_LYN41": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_107_B_final_GLH46": {
         "complex": [
             -2,
             -2
@@ -505,7 +758,216 @@
         ],
         "ligand": -2
     },
+    "1bir_2GP_106_A_final_TYR38": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_PRO39": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_HIE40": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_LYS41": {
+        "complex": [
+            -1,
+            -1
+        ],
+        "protein": [
+            1,
+            1
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_TYR42": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_ASN43": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_ASN44": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_TYR45": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_GLU46": {
+        "complex": [
+            -3,
+            -3
+        ],
+        "protein": [
+            -1,
+            -1
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_HID40": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_HIP40": {
+        "complex": [
+            -1,
+            -1
+        ],
+        "protein": [
+            1,
+            1
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_LYN41": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_GLH46": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_ASN98": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_ASN99": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
+    "1bir_2GP_106_A_final_ALA100": {
+        "complex": [
+            -2,
+            -2
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": -2
+    },
     "2ayt_GOL_402_A_final_GLN30-ALA31-ILE32": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_402_A_final_GLN30": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_402_A_final_ALA31": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_402_A_final_ILE32": {
         "complex": [
             0,
             0
@@ -604,6 +1066,83 @@
         ],
         "ligand": 0
     },
+    "2ayt_GOL_401_A_final_ASH80": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_final_ARG81": {
+        "complex": [
+            1,
+            1
+        ],
+        "protein": [
+            1,
+            1
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_final_ASP80": {
+        "complex": [
+            -1,
+            -1
+        ],
+        "protein": [
+            -1,
+            -1
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_final_GLH139": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_final_ILE140": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_final_TRP141": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_final_GLU139": {
+        "complex": [
+            -1,
+            -1
+        ],
+        "protein": [
+            -1,
+            -1
+        ],
+        "ligand": 0
+    },
     "2ayt_GOL_403_A_final_THR145-THR146-SER147-CYX148-GLY149-TYR150-CYX151": {
         "complex": [
             0,
@@ -616,6 +1155,72 @@
         "ligand": 0
     },
     "2ayt_GOL_403_A_final_VAL190": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_final_THR145": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_final_THR146": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_final_SER147": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_final_GLY149": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_final_TYR150": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_final_CYX148_CYX151": {
         "complex": [
             0,
             0
@@ -700,6 +1305,39 @@
         "protein": [
             0,
             0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_400_B_final_ASH80": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_400_B_final_ARG81": {
+        "complex": [
+            1,
+            1
+        ],
+        "protein": [
+            1,
+            1
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_400_B_final_ASP80": {
+        "complex": [
+            -1,
+            -1
+        ],
+        "protein": [
+            -1,
+            -1
         ],
         "ligand": 0
     }
