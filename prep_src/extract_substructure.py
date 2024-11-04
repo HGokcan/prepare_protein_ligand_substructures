@@ -23,6 +23,7 @@ class extract_substructure():
                        protonate=False,
                        final_out='final_substructures',
                        input_type='cif',
+                       mindir='minimized_fragments',
                        debug=False):
                        
         self.injson=injson
@@ -50,6 +51,7 @@ class extract_substructure():
         self.final_out=final_out
         if(not os.path.exists(self.final_out)): os.mkdir(self.final_out)
         self.input_type=input_type
+        self.mindir=mindir
            
 
     def save_filtered(self):
@@ -394,7 +396,9 @@ class extract_substructure():
        _odir1=None
        _odir2=None
        
-       if(self.protonate): charge_dict=dict()
+       if(self.protonate): 
+          charge_dict=dict()
+          charge_dict_min=dict()
        
        
        #To make sure we do not run same 
@@ -536,8 +540,8 @@ class extract_substructure():
                 
                       if self.protonate:
                          #print('protonating',outf)
-                         prot_prepper=prepare_protein(outf,disulfs=disulf_pairs,ligname=ligname)
-                         charges,prtdir,onlylig,noligfound,have_problem,_odir1,_odir2=prot_prepper.run()
+                         prot_prepper=prepare_protein(outf,disulfs=disulf_pairs,ligname=ligname,mindir=self.mindir)
+                         charges,prtdir,onlylig,noligfound,have_problem,_odir1,_odir2,charges_min=prot_prepper.run()
 
                          if self.debug:
                             if(onlylig or noligfound):
@@ -547,7 +551,10 @@ class extract_substructure():
                          else:
                             charge_dict.update(charges)  
 
-
+                         if(len(list(charge_dict_min.keys()))==0):
+                            charge_dict_min=charges_min
+                         else:
+                            charge_dict_min.update(charges_min) 
 
 
 
@@ -561,6 +568,14 @@ class extract_substructure():
                             separators=(',', ': '),sort_keys=False)
 
 
+          if(len(charge_dict_min.keys())!=0):
+             fname=self.mindir.split('/')[-1] #self.inpdb.split('/')[-1].split('.')[0]
+             fileToSave=self.mindir+'/'+fname+'_charges.json'
+          
+             with open(fileToSave, "w") as outfile: 
+                  json.dump(charge_dict_min, outfile, ensure_ascii=True, indent=4, 
+                            separators=(',', ': '),sort_keys=False)
+                            
        return _odir1,_odir2
        
     def run(self):
@@ -583,7 +598,8 @@ class extract_substructure():
             shutil.move(_odir2,self.final_out)
 
     
-
+        if(self.mindir is not None):
+            shutil.move(self.mindir,self.final_out)
     
     
 

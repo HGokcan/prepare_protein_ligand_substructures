@@ -67,6 +67,7 @@ if __name__ == '__main__':
                                     protonate=settings.protonate,
                                     final_out=settings.outdir,
                                     input_type=settings.intype,
+                                    mindir=settings.mindir,
                                     debug=settings.debug)
        prepper.run()
  

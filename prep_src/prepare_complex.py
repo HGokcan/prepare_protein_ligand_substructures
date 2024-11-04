@@ -7,6 +7,7 @@ from omega_tools import omega_tools
 from biopython_tools import biopython_tools
 from titrate_resids import titrate_resids
 from ambertools import prep_w_amber
+from rdkit_tools import rdkit_tools
 
 full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM', 
                        'GLU', 'GLH', 'HIS', 'HIE', 'HID',
@@ -20,6 +21,7 @@ full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM',
 class prepare_protein():
     def __init__(self, inpdb,ligname=None,
                        outdir=None,cmplxdir=None,
+                       mindir='minimized_fragments',
                        disulfs=None):
                        
         self.inpdb=inpdb
@@ -42,7 +44,12 @@ class prepare_protein():
            self.cmplxdir='substructure_complexes'
         else:
            self.cmplxdir=cmplxdir 
-                           
+
+        self.mindir=mindir
+        if not os.path.exists(self.mindir): os.mkdir(self.mindir)
+
+            
+                                      
         self.disulfs=disulfs
 
     def remove_Hprime(self,infile):
@@ -267,6 +274,7 @@ class prepare_protein():
     def run(self):
       
         charges=dict()
+        charges_min=dict()
         have_problems=[]
 
 
@@ -330,14 +338,41 @@ class prepare_protein():
            
            for x in newfiles: 
                infnames=[x,ligFile]
+
                combiner=omega_tools(infnames=infnames,cmplxdir=self.cmplxdir)
                cdict,have_problem=combiner.combine_pdb()
-                 
+               
                if(have_problem): have_problems.append(x)
                if(len(list(charges.keys()))==0):
                   charges=cdict
                else:
-                  charges.update(cdict)   
+                  charges.update(cdict) 
+                          
+               if(not have_problem):                                 
+                  #NOW MINIMIZE THINGS
+                  xnew=self.mindir+'/'+x.split('/')[-1]
+                  shutil.copy(x,xnew) 
+                  ligFile_new=self.mindir+'/'+ligFile.split('/')[-1]
+                  shutil.copy(ligFile,ligFile_new) 
+                                            
+                  #first minimize complex with rdkit MMFF
+                  #print('min in',xnew,ligFile_new)
+                  #print('\n')
+                  minimizer=rdkit_tools(inpdb=xnew,ligsdf=ligFile_new)
+                  minpdb=minimizer.run_min()
+                  if(os.path.exists(minpdb)):
+                     #split minimized structure to protein and ligand files
+                     oe_prepper=omega_tools(inpdb=minpdb,ligname=self.ligname,cmplxdir=self.mindir,addH=False,debug=False)
+                     proteinpdb,ligandsdf,onlylig,noligfound,cdict_min,have_problem=oe_prepper.prep_prot() 
+                   
+                     #we can remove original ligand sdf since we dont need now
+                     if(os.path.exists(ligFile_new)) : os.remove(ligFile_new)
+                  
+                     if(len(list(charges_min.keys()))==0):
+                        charges_min=cdict_min
+                     else:
+                        charges_min.update(cdict_min)                
+  
                   
            #os.remove(cplxFile)             
 
@@ -346,7 +381,7 @@ class prepare_protein():
         
         
         
-        return charges,self.cmplxdir,onlylig,noligfound,have_problems,self.outdir, self.cmplxdir
+        return charges,self.cmplxdir,onlylig,noligfound,have_problems,self.outdir, self.cmplxdir,charges_min
         
   
   

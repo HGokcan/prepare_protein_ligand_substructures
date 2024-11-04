@@ -26,6 +26,7 @@ class run_settings():
         self.outpdbdir='mmcif_files'
         self.log='get_subs.log'
         self.inpdbs=None
+        self.mindir='minimized_fragments'
 
 
     def read(self):
@@ -50,7 +51,7 @@ class run_settings():
         if('outjson' in config.keys()): self.outjson=config['outjson']
         if('outpdbdir' in config.keys()): self.outpdbdir=config['outpdbdir']
         if('logfile' in config.keys()): self.log=config['logfile']
-        
+        if('mindir' in config.keys()): self.mindir=config['mindir']        
         
         if('inpdb' in config.keys()): 
            pdbs=config['inpdb']

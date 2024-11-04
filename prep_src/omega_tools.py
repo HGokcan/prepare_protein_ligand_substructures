@@ -33,18 +33,33 @@ class omega_tools():
             
     def prep_prot(self):
 
-        cplxFile=self.inpdb.split('.')[0].split('_capped')[0]+'.pdb' # Only protein
-        #cplxFile=self.inpdb.split('.')[0]+'.pdb' # Only protein
-
+        filelist=self.inpdb.split('.')[0].split('_')
+        if('capped' in filelist):
+           cplxFile=self.inpdb.split('.')[0].split('_capped')[0]+'.pdb' # Only protein
+           #cplxFile=self.inpdb.split('.')[0]+'.pdb' # Only protein
+        elif('complex' in filelist):
+           cplxFile=self.inpdb.split('.')[0].split('_complex')[0]+'.pdb'
+        
+        aa_total_chg=None
+        oe_total_chg=None
+        aa_pdbchg=None
+        oe_pdbchg=None
+        ligchg=None
+        have_problem=False
+                
         onlylig=False
         noligfound=False
         
         ligFile=None
 
-        if(self.ligname is not None):
+        if(self.ligname is not None and 'capped' in filelist):
            ligFile=self.inpdb.split('.')[0].split('_capped')[0]+'_ligand.sdf'  
 
-           
+        elif(self.ligname is not None and 'complex' in filelist):
+           ligFile=self.inpdb.split('.')[0].split('_complex')[0]+'_ligand.sdf'  
+        
+        #print('omega files',self.inpdb,ligFile,cplxFile)     
+                 
         altProcess = "occupancy" #itf.GetString("-alts")
         keepAlts = (altProcess != "a")
         highestOcc = (altProcess == "occupancy")
@@ -193,10 +208,23 @@ class omega_tools():
                 oechem.OEWriteMolecule(oms2, lig)
                 oms2.close()
                 
+                #if('complex' in filelist):
+                #print('computing lig charge')
+                ligchg=oechem.OENetCharge(lig)
+                #print('ligchg',ligchg)
+                
         else:
             if not onlylig:
                 oechem.OEWriteMolecule(oms1, outmol)
     
+        #print('computing charge1')
+        oe_pdbchg=oechem.OENetCharge(protComplex)
+        #print('oe_pdbchg',oe_pdbchg)
+        aa_pdbchg=self.get_pdb_charge(protComplex)
+        #print('aa_pdbchg',aa_pdbchg)
+        oe_total_chg=oechem.OENetCharge(inmol)
+        #print('oe_total_chg',oe_total_chg)
+        
         oms1.close()
         
         if(onlylig):
@@ -206,9 +234,28 @@ class omega_tools():
            if(os.path.exists(ligFile)): os.remove(ligFile)   
 
         #now we are done remove temporary pdb from pymol
-        if(self.ligname is not None): 
+        if(self.ligname is not None and 'capped' in filelist): 
            os.remove(self.inpdb)
 
+     
+        if not placeHyd:
+           if(oe_pdbchg is None or oe_total_chg is None or 
+              aa_pdbchg is None or ligchg is None): 
+                  have_problem=True  
+                  return cplxFile,ligFile,onlylig,True,None,True
+           else:   
+             aa_total_chg=aa_pdbchg+ligchg
+             mykey=self.inpdb.split('/')[-1].split('.')[0].split('_complex')[0]
+             #mykey=self.infnames[0].split('/')[-1].split('.')[0]
+             x={'complex':[aa_total_chg,oe_total_chg],
+                'protein':[aa_pdbchg,oe_pdbchg],
+                'ligand':ligchg}
+
+             chg_dict={mykey:x}
+             #print('chg_dict',chg_dict)
+             return cplxFile,ligFile,onlylig,noligfound,chg_dict,have_problem
+          
+                   
         return cplxFile,ligFile,onlylig,noligfound
 
     def get_pdb_charge(self,oemol):
@@ -222,8 +269,9 @@ class omega_tools():
             chg=chg+aa_charge_dict[rname]
             
         return chg 
+     
         
-    def combine_pdb(self): 
+    def combine_pdb(self,otype='sdf'): 
 
        chg_dict=dict() 
        have_problem=False
@@ -234,7 +282,7 @@ class omega_tools():
        pdbchg=None 
        ligchg=None
 
-       outfname=self.cmplxdir+'/'+self.infnames[0].split('/')[-1].split('.')[0]+'_complex.sdf'
+       outfname=self.cmplxdir+'/'+self.infnames[0].split('/')[-1].split('.')[0]+'_complex.'+otype
        
        omol = oechem.OEGraphMol()
        for fname in self.infnames:
