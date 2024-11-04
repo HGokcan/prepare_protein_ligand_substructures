@@ -12,7 +12,7 @@ aa_charge_dict = {'ALA': 0, 'ASN': 0, 'CYS': 0, 'CYX': 0, 'CYM':-1,
 
 class omega_tools():
     def __init__(self, inpdb=None, ligname=None,infnames=[],
-                 cmplxdir=None,
+                 cmplxdir=None,addH=False,
                  debug=False):
                        
         self.inpdb=inpdb
@@ -21,7 +21,8 @@ class omega_tools():
            ligname=inpdb.split('/')[-1].split('_')[1]
         
         self.ligname=ligname 
-        self.infnames=infnames  
+        self.infnames=infnames 
+        self.addH=addH
 
         if(cmplxdir is None):
            if not os.path.exists('substructure_complexes'): os.mkdir('substructure_complexes')
@@ -32,7 +33,8 @@ class omega_tools():
             
     def prep_prot(self):
 
-        cplxFile=self.inpdb.split('.')[0].split('_capped')[0]+'_final.pdb' # Only protein
+        cplxFile=self.inpdb.split('.')[0].split('_capped')[0]+'.pdb' # Only protein
+        #cplxFile=self.inpdb.split('.')[0]+'.pdb' # Only protein
 
         onlylig=False
         noligfound=False
@@ -50,7 +52,7 @@ class omega_tools():
     
         allSites = True 
         otherModel = False 
-        placeHyd = True 
+        placeHyd = self.addH 
     
         watProcessName = "fullsearch" 
         waterProcess=oechem.OEPlaceHydrogensWaterProcessing_FullSearch

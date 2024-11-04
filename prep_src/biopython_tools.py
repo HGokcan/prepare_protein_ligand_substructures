@@ -107,7 +107,7 @@ class biopython_tools():
            for pdbout in  outpdbs:
                #print('Capping:',pdbout) 
                capper=cap_w_pymol(inpdb=pdbout)
-               otmp,cap_run_success=capper.run()  
+               otmp,cap_run_success,conn=capper.run()  
                if(cap_run_success):
                    os.rename(otmp,pdbout)
                    capped_pdbs.append(pdbout)

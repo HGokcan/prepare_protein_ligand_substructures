@@ -233,9 +233,10 @@ class titrate_resids():
         newfiles=[]
         
         titrated=[]
+        add_h_pdb=[]
         for opdb in self.substructures:
             opdb_res=opdb.split('.')[0].split('_')[-1].split('-')         
-
+            
             #first check for CYX
             cyxres=[x for x in opdb_res if x[:3]=='CYX']
       
@@ -243,6 +244,9 @@ class titrate_resids():
                self.replace_cys_cyx(opdb)               
             
             protsubs=[x for x in opdb_res if x[:3] in prot_state_keys and x[:3]!='CYX']
+            
+            #if(len(protsubs)==0 and len(cyxres)==0): print('titrating %s\n'%(opdb))
+            
             opdb_newfiles=[]
             
             for i,ii in enumerate(protsubs):
@@ -290,7 +294,8 @@ class titrate_resids():
 
                else:
                   os.remove(opdb)
-      
+          
+                             
         return newfiles
 
 

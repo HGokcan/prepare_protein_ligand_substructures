@@ -1,10 +1,12 @@
 import sys,os
 import numpy as np
+import shutil
 
 from cap_w_pymol import cap_w_pymol
 from omega_tools import omega_tools
 from biopython_tools import biopython_tools
 from titrate_resids import titrate_resids
+from ambertools import prep_w_amber
 
 full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM', 
                        'GLU', 'GLH', 'HIS', 'HIE', 'HID',
@@ -54,13 +56,15 @@ class prepare_protein():
        file.close()       
 
         
-    def replace_resname(self,infile,oldres=None,newres=None,remcap=False,newresno=None):
+    def replace_resname(self,infile,oldres=None,newres=None,remcap=False,newresno=None,connects=None):
                 
        file = open(infile, "r")
        lines = file.readlines()
        file.close()
        new_lines = []
-           
+       
+
+             
        #for line in cyx_sg:
        for ii,xx in enumerate(self.disulfs):
            #SSBOND   1 CYS A   26    CYS A   84
@@ -78,7 +82,7 @@ class prepare_protein():
            
            lastl=line.strip().split()[-1].strip()
            
-           if(lastl!='H'):
+           if(lastl!='H' and 'OXT' not in line and 'END' not in line and 'MASTER' not in line):
            
               if(not remcap):
                  nline=line
@@ -95,15 +99,59 @@ class prepare_protein():
                       else:   
                          nline=line.replace(oldres, newres)      
                  new_lines.append(nline)
+                 
+
+                     
+                    
                       
               else:
-                 if('NME' not in line and 'ACE' not in line):
+                 if('NME' not in line and 'ACE' not in line and 'END' not in line):
                     nline=line
                     new_lines.append(nline)
 
-              if('END' in line): new_lines.append(line)
- 
-       
+              #if('END' in line or 'CONECT' in line): new_lines.append(line)
+
+       if(connects is not None):
+          ace_conn=connects[0] 
+          nme_conn=connects[1]
+          #nme-N with C [12, 'ALA', '11', 'I']
+          #ace-C with N [8, 'SER', '9', 'I']
+          con_rec=[]
+          for ace in ace_conn:
+              acen=ace[0]
+              resncon=ace[1]
+              resicon=ace[2]
+              connch=ace[-1]
+              #ATOM      1  C   ACE I   8
+              #ATOM      7  N   SER I   9
+              aceline='C   ACE %s%4s'%(connch,acen)
+              resline='N   %3s %s%4s'%(resncon,connch,resicon)
+              aidx=[l.strip().split()[1] for l in new_lines if aceline in l][0]
+              ridx=[l.strip().split()[1] for l in new_lines if resline in l][0]
+              conr='CONECT  %3s  %3s\n'%(str(aidx),str(ridx))
+              #print(conr)
+              new_lines.append(conr)
+              con_rec.append(conr)
+
+          for nme in nme_conn:
+              nmen=nme[0]
+              resncon=nme[1]
+              resicon=nme[2]
+              connch=nme[-1]
+              #ATOM      1  C   ACE I   8
+              #ATOM      7  N   SER I   9
+              nmeline='N   NME %s%4s'%(connch,nmen)
+              resline='C   %3s %s%4s'%(resncon,connch,resicon)
+              aidx=[l.strip().split()[1] for l in new_lines if nmeline in l][0]
+              ridx=[l.strip().split()[1] for l in new_lines if resline in l][0]
+              conr='CONECT  %3s  %3s\n'%(str(aidx),str(ridx))
+              #print(conr)
+              con_rec.append(conr)
+              new_lines.append(conr)
+                            
+
+       new_lines.append('END\n')
+                     
        file = open(infile, "w")
        file.writelines(new_lines)
        file.close()
@@ -201,9 +249,11 @@ class prepare_protein():
            if(self.disulfs is not None and 'CYX' in name_list[i]):
                self.replace_resname(pdbout,remcap=True) #remove H atoms
                capper=cap_w_pymol(inpdb=pdbout)
-               otmp,cap_run_success=capper.run()
+               otmp,cap_run_success,conn=capper.run()
                
                if(cap_run_success):
+                  #update connectivity for caps
+                  self.replace_resname(otmp,remcap=False,connects=connects)
                   os.rename(otmp,pdbout)
                else:
                   print('Error: capping unsuccessful for substructure with CYX: %s'%(pdbout.split('/')[-1]),file=sys.stdout , flush=True)
@@ -219,32 +269,47 @@ class prepare_protein():
         charges=dict()
         have_problems=[]
 
+
         #CAP with ACE and NME
         if(self.ligname is not None):
            capper=cap_w_pymol(self.inpdb)
-           inputFile,cap_run_success=capper.run()
+           inputFile,cap_run_success,connects=capper.run()
+           
            
            if not cap_run_success: 
               print('Error: capping unsuccessful for substructure %s'%(self.inpdb.split('/')[-1]),file=sys.stdout , flush=True)
               return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir
+           #else:
+           #   ace_connects=connects[0]
+           #   nme_connects=connects[1]
+           #   for iace in ace_connects: print('ace-C with N',iace)
+           #   print('\n')
+           #   for inme in nme_connects: print('nme-N with C',inme)
+              
+              
         else:
            inputFile=self.inpdb
 
         if(inputFile is None):
            return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir   
-         
-        try:    
-           oe_prepper=omega_tools(inpdb=inputFile,ligname=self.ligname,debug=False)
-           cplxFile,ligFile,onlylig,noligfound=oe_prepper.prep_prot()          
 
+                 
+        try:    
+           self.replace_resname(inputFile,remcap=False,connects=connects)
+           #shutil.copy(inputFile,inputFile.split('.')[0]+'_after_replace.pdb')
+           
+           oe_prepper=omega_tools(inpdb=inputFile,ligname=self.ligname,addH=True,debug=False)
+           cplxFile,ligFile,onlylig,noligfound=oe_prepper.prep_prot()         
+           #shutil.copy(cplxFile,cplxFile.split('.')[0]+'_after_omega.pdb')
+           
         except:
-           print('Error adding H atom with omega for %s'%(inputFile),file=sys.stdout , flush=True) 
+           print('Error handling with omega for %s'%(inputFile),file=sys.stdout , flush=True) 
            return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir  
-        
+                
         
         if(os.path.exists(cplxFile) and not noligfound):
            #omega adds H atom to C, remove that 
-           self.remove_Hprime(cplxFile)
+           #self.remove_Hprime(cplxFile)
            
            substructures=self.split_resid(cplxFile,splitlist=None)
 
@@ -274,7 +339,7 @@ class prepare_protein():
                else:
                   charges.update(cdict)   
                   
-           os.remove(cplxFile)             
+           #os.remove(cplxFile)             
 
         if(not noligfound):
            os.rename(ligFile,self.outdir+'/'+ligFile.split('/')[-1])

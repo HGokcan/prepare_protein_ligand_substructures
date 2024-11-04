@@ -229,6 +229,7 @@ class extract_substructure():
         proline_resi=[i for i,r in enumerate(resid_list) if r.get_resname()=='PRO']
 
         sites=[] 
+        missing_residue=False
         for i,ss in enumerate(original_sites):
 
             x=ss[0]
@@ -242,9 +243,10 @@ class extract_substructure():
             prev=21 x=24 space=3 add x-1=23,x-2=22
             prev=21 x=25 space=4 add x-1=24,x-2=23,x-3=22
             '''
+            
             if(i!=0 and int(x) in rnums):
                 space=int(x)-prev_res
-
+                 
                 if( (1<space<=4) and (y==prev_chn) ):
                     
                     if(space==4):
@@ -255,7 +257,9 @@ class extract_substructure():
                           if(a1 not in sites  and (int(x)-3) in rnums and 
                              myname_1[0] in full_protein_residues): 
                               sites.append(a1)
-                                    
+
+                       else:  missing_residue=True   
+                                                                                     
                     if(space>=3):
                        myname_2=[r.get_resname() for r in resid_list if r.get_full_id()[3][1]==int(x)-2 and r.get_full_id()[2]==y]
                        if(len(myname_2)!=0):
@@ -264,7 +268,9 @@ class extract_substructure():
                            if(a2 not in sites  and (int(x)-2) in rnums and 
                                myname_2[0] in full_protein_residues): 
                                sites.append(a2)
-                    
+                               
+                       else:  missing_residue=True 
+                                                  
                     if(space>=2):        
                        myname_3=[r.get_resname() for r in resid_list if r.get_full_id()[3][1]==int(x)-1 and r.get_full_id()[2]==y]
                        if(len(myname_3)!=0):
@@ -273,7 +279,8 @@ class extract_substructure():
                           if(a3 not in sites  and (int(x)-1) in rnums and 
                               myname_3[0] in full_protein_residues): 
                               sites.append(a3)
- 
+                              
+                       else:  missing_residue=True 
             
             if(int(x) in rnums):
                prev_res=int(x)
@@ -295,8 +302,9 @@ class extract_substructure():
                if(_rprev not in sites): sites.append(_rprev)
                if(_rnext not in sites): sites.append(_rnext)   
         
+        #print('missing_residue',missing_residue)
         
-        return sites
+        return sites,missing_residue
                         
     def get_siteinfo(self,indict,rnums,rchain,resid_list,lidx,ligname):
 
@@ -345,7 +353,9 @@ class extract_substructure():
                 
         #Now add missing spaces between close residues 
         #so that we wont have clashes when we add caps
-        sites=self.add_missing_spaces(original_sites,rnums,resid_list)
+        sites,missing_residue=self.add_missing_spaces(original_sites,rnums,resid_list)
+        if missing_residue: return None, None, None
+        
         original_sites=self.sort_sites(sites)
         
         if self.debug:                
@@ -494,40 +504,48 @@ class extract_substructure():
                 
                    #information from json dict for residues that interacts with the ligand above
                    _a,_b,_c=self.get_siteinfo(val,rnums,rchain,resid_list,lidx,ligname)
-                   r_indices2=_a
-                   include_site_idx=_b
-                   disulf_pairs=_c
-                   r_indices.extend(r_indices2)
+                   
+                   if(_a is None and _b is None and _c is None): 
+                      print("Missing residue in %s for site %s"%(pdbid,key),file=sys.stdout , flush=True)
+                      missing_residue=True
+                   
+                   if(_a is not None and _b is not None and _c is not None):
+                      
+                      r_indices2=_a
+                      include_site_idx=_b
+                      disulf_pairs=_c
+                      r_indices.extend(r_indices2)
+                   
+                   
+                      #update json data if necessary
+                      if( (len(r_indices)-1) != len(val['binding_site'])):
 
-                   #update json data if necessary
-                   if( (len(r_indices)-1) != len(val['binding_site'])):
+                         json_sites_list=[x for j,x in enumerate(val['binding_site']) if x in include_site_idx]
+                         self.json_data[k][key]['binding_site']= json_sites_list
+                         self.filtered=True
 
-                      json_sites_list=[x for j,x in enumerate(val['binding_site']) if x in include_site_idx]
-                      self.json_data[k][key]['binding_site']= json_sites_list
-                      self.filtered=True
-
-                   saveinp=[resid_list,r_indices,resids,structure,pdbid,site_name,self.otype,self.outdir]
-                   saver=biopython_tools(inputf=saveinp)
-                   outf=saver.save_out()
+                      saveinp=[resid_list,r_indices,resids,structure,pdbid,site_name,self.otype,self.outdir]
+                      saver=biopython_tools(inputf=saveinp)
+                      outf=saver.save_out()
                 
-                   if self.debug:
-                      tmpres=[resid_list[i] for i in r_indices]
-                      for tmp in tmpres: 
-                          print('      %6s %3s %5s'%(tmp.get_full_id()[3][1],tmp.get_full_id()[2],tmp.get_resname()),file=sys.stdout , flush=True)
-                      print('\n',file=sys.stdout , flush=True)
-                
-                   if self.protonate:
-                      #print('protonating')
-                      prot_prepper=prepare_protein(outf,disulfs=disulf_pairs,ligname=ligname)
-                      charges,prtdir,onlylig,noligfound,have_problem,_odir1,_odir2=prot_prepper.run()
-
                       if self.debug:
-                         if(onlylig or noligfound):
-                            print('   Error handling site %s'%(site_name),file=sys.stdout , flush=True)
-                      if(len(list(charge_dict.keys()))==0):
-                         charge_dict=charges
-                      else:
-                         charge_dict.update(charges)  
+                         tmpres=[resid_list[i] for i in r_indices]
+                         for tmp in tmpres: 
+                             print('      %6s %3s %5s'%(tmp.get_full_id()[3][1],tmp.get_full_id()[2],tmp.get_resname()),file=sys.stdout , flush=True)
+                         print('\n',file=sys.stdout , flush=True)
+                
+                      if self.protonate:
+                         #print('protonating',outf)
+                         prot_prepper=prepare_protein(outf,disulfs=disulf_pairs,ligname=ligname)
+                         charges,prtdir,onlylig,noligfound,have_problem,_odir1,_odir2=prot_prepper.run()
+
+                         if self.debug:
+                            if(onlylig or noligfound):
+                               print('   Error handling site %s'%(site_name),file=sys.stdout , flush=True)
+                         if(len(list(charge_dict.keys()))==0):
+                            charge_dict=charges
+                         else:
+                            charge_dict.update(charges)  
 
 
 

@@ -34,6 +34,7 @@ class prep_w_amber():
     
        #write tleap file 
        if os.path.exists("tleap.in"): os.remove("tleap.in")
+       
         
        in_file = open("tleap.in", 'a')
        in_file.write(ff_p)
@@ -50,8 +51,10 @@ class prep_w_amber():
        
        outfiles=['P.top','P.rst']
        
-       os.remove('tleap.in')
-       os.remove('tleap.log') 
+       if(not os.path.exists('P.rst')): os.rename('tleap.log',opdbf.split('.')[0]+'_tleap.log')
+       
+       if os.path.exists("tleap.in"): os.remove('tleap.in')
+       if os.path.exists("tleap.log"): os.remove('tleap.log') 
        if os.path.exists("leap.log"): os.remove("leap.log")
         
        if not os.path.exists('P.rst') or not os.path.exists('P.top'): 
@@ -87,11 +90,11 @@ class prep_w_amber():
 
        
        opdbf=self.pdb4amber_it()
-       
+
        #add missing atoms
        _o=self.tleap_it(opdbf)
        if(len(_o)==0): return False
-         
+  
        top=_o[0]  
        rst=_o[1]
        
@@ -102,9 +105,10 @@ class prep_w_amber():
        #generate PDB from topology and rst files        
        apdb='ambpdb -ext -p protein2.top -c P.rst > protein.pdb'
        p=sp.call(apdb,shell=True)
-
+       
        os.rename('protein.pdb',self.inpdb)
-
+       #print(self.inpdb,opdbf)
+       
        #clean thing up
        if os.path.exists(opdbf): os.remove(opdbf) 
        os.remove('P.top')
