@@ -18,6 +18,7 @@ class rdkit_tools():
                  maxIts=500,
                  maxDispl=0.0,
                  forceConstant=1.e4,
+                 prevdir='substructures',
                  debug=False):
                        
         self.inpdb=inpdb
@@ -28,13 +29,15 @@ class rdkit_tools():
         
         if(inpdb is not None):
             self.prot=Chem.MolFromPDBFile(inpdb, removeHs=False)
+            self.minpdb=inpdb.split('.')[0]+'_complex.pdb'  
         else:
             self.prot=None
-            print('RDKIT cannot read %s'%(inpdb))
+            print('RDKIT cannot read %s'%(prevdir+'/'+inpdb.split('/')[-1]))
 
         if(ligsdf is not None):
              suppl = Chem.SDMolSupplier(ligsdf,removeHs=False)
              self.lig=suppl[0]
+             #self.lig=Chem.MolFromPDBFile(ligsdf, removeHs=False)
              
              self.lign=ligsdf.split('/')[-1].split('_')[1]      #ligand 3-letter name
              self.ligr=int(ligsdf.split('/')[-1].split('_')[2]) #ligand residue number
@@ -45,7 +48,7 @@ class rdkit_tools():
             self.lign='UNL'    
             self.ligr=1
             self.ligch='A'
-            print('RDKIT cannot read %s'%(ligsdf))
+            print('RDKIT cannot read %s'%(prevdir+'/'+ligsdf.split('/')[-1]))
              
          
         self.PLcomplex=None                 
@@ -64,9 +67,12 @@ class rdkit_tools():
               
            
            else:
-              print('RDKIT cannot combine %s and %s'%(inpdb,ligsdf))
+              print('RDKIT cannot combine %s and %s'%(prevdir+'/'+inpdb.split('/')[-1],prevdir+'/'+ligsdf.split('/')[-1]))
+              os.remove(inpdb)
+              os.remove(ligsdf)
               
-           self.minpdb=inpdb.split('.')[0]+'_complex.pdb'          
+              
+                    
     
 
     def get_pos_fix_idx(self,pr,rn,an):
