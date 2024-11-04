@@ -13,7 +13,8 @@ full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM',
                        'HIP', 'LEU', 'MET', 'PRO', 'THR', 
                        'TYR', 'ARG', 'ASP', 'ASH', 'GLN', 
                        'GLY', 'ILE', 'LYS', 'LYN', 'PHE', 
-                       'SER', 'TRP', 'VAL', 'NME', 'ACE']
+                       'SER', 'TRP', 'VAL', 'NME', 'ACE',
+                       'HOH','WAT']
                        
 #find if we want current residue
 class NotDisordered(Select):
@@ -70,6 +71,15 @@ class biopython_tools():
         cyx_res=[]
         outpdbs=[]
         capped_pdbs=[]
+        #protein_organics_aimnet_defined_batch_65/substructures/7lje_Y2P_1701_A_HID1451-PRO1452
+        spltxt=self.inputf.split('/')[-1].split('.')[0].split('_')[-1].split('-')[0]+'-'
+        #7kdo_H73_201_A_WAT
+        havewat=False
+        if(self.inputf.split('/')[-1].split('.')[0].split('_')[-1].split('-')[0]=='WAT'):
+           spltxt='_WAT'
+           havewat=True
+           
+        #print('spltxt-0',spltxt,file=sys.stdout , flush=True)
         
         resn=[r for r in resid_list if r.get_resname() not in caps]
         if(len(resn)>1):
@@ -77,14 +87,16 @@ class biopython_tools():
                if(r.get_resname() not in caps):
        
                   ftail=r.get_resname()+str(r.get_full_id()[3][1])
-                  if(i==1): spltxt=ftail   
 
                   if(r.get_resname()=='CYX'):
                      cyx_res.append(r)
                      fcyx.append(r.get_resname()+str(r.get_full_id()[3][1]))
           
                   else:   
+                     
                      oname=self.inputf.split(spltxt)[0]+ftail+'.pdb'
+                     if(havewat): oname=self.inputf.split(spltxt)[0]+'_'+ftail+'.pdb'
+                     
                      if(not os.path.exists(oname)):
                         #print(r.get_resname(),r.get_full_id()[3][1],oname)
                         io=PDBIO()
@@ -96,6 +108,7 @@ class biopython_tools():
            if(len(cyx_res)>1):   
               ftail='_'.join(fcyx)
               oname=self.inputf.split(spltxt)[0]+ftail+'.pdb'
+              if(havewat): oname=self.inputf.split(spltxt)[0]+'_'+ftail+'.pdb'
               #print(oname)
               if(not os.path.exists(oname)):
                  io=PDBIO()
