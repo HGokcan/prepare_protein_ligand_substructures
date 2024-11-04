@@ -271,7 +271,7 @@ class omega_tools():
         return chg 
      
         
-    def combine_pdb(self,otype='sdf'): 
+    def combine_pdb(self,otype='pdb'): 
 
        chg_dict=dict() 
        have_problem=False

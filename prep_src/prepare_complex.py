@@ -286,7 +286,7 @@ class prepare_protein():
            
            if not cap_run_success: 
               print('Error: capping unsuccessful for substructure %s'%(self.inpdb.split('/')[-1]),file=sys.stdout , flush=True)
-              return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir
+              return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir,charges_min
            #else:
            #   ace_connects=connects[0]
            #   nme_connects=connects[1]
@@ -299,7 +299,7 @@ class prepare_protein():
            inputFile=self.inpdb
 
         if(inputFile is None):
-           return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir   
+           return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir,charges_min   
 
                  
         try:    
@@ -312,7 +312,7 @@ class prepare_protein():
            
         except:
            print('Error handling with omega for %s'%(inputFile),file=sys.stdout , flush=True) 
-           return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir  
+           return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir,charges_min  
                 
         
         if(os.path.exists(cplxFile) and not noligfound):
@@ -322,7 +322,7 @@ class prepare_protein():
            substructures=self.split_resid(cplxFile,splitlist=None)
 
            if(len(substructures)==0):
-               return charges,self.cmplxdir,onlylig,noligfound,have_problems,self.outdir, self.cmplxdir
+               return charges,self.cmplxdir,onlylig,noligfound,have_problems,self.outdir, self.cmplxdir,charges_min
                
            titrater=titrate_resids(substructures,self.disulfs,self.outdir)
            newfiles=titrater.run()
@@ -339,7 +339,7 @@ class prepare_protein():
            for x in newfiles: 
                infnames=[x,ligFile]
 
-               combiner=omega_tools(infnames=infnames,cmplxdir=self.cmplxdir)
+               combiner=omega_tools(infnames=infnames,ligname=self.ligname,cmplxdir=self.cmplxdir)
                cdict,have_problem=combiner.combine_pdb()
                
                if(have_problem): have_problems.append(x)
@@ -358,11 +358,14 @@ class prepare_protein():
                   #first minimize complex with rdkit MMFF
                   #print('min in',xnew,ligFile_new)
                   #print('\n')
-                  minimizer=rdkit_tools(inpdb=xnew,ligsdf=ligFile_new)
+                  minimizer=rdkit_tools(inpdb=xnew,ligsdf=ligFile_new,
+                                        prevdir=x.split('/')[-2])
+                                        
                   minpdb=minimizer.run_min()
                   if(os.path.exists(minpdb)):
                      #split minimized structure to protein and ligand files
-                     oe_prepper=omega_tools(inpdb=minpdb,ligname=self.ligname,cmplxdir=self.mindir,addH=False,debug=False)
+                     oe_prepper=omega_tools(inpdb=minpdb,ligname=self.ligname,
+                                            cmplxdir=self.mindir,addH=False,debug=False)
                      proteinpdb,ligandsdf,onlylig,noligfound,cdict_min,have_problem=oe_prepper.prep_prot() 
                    
                      #we can remove original ligand sdf since we dont need now
