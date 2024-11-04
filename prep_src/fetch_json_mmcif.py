@@ -11,7 +11,8 @@ full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM',
                        'HIP', 'LEU', 'MET', 'PRO', 'THR', 
                        'TYR', 'ARG', 'ASP', 'ASH', 'GLN', 
                        'GLY', 'ILE', 'LYS', 'LYN', 'PHE', 
-                       'SER', 'TRP', 'VAL', 'NME', 'ACE']
+                       'SER', 'TRP', 'VAL', 'NME', 'ACE',
+                       'HOH','WAT']
 
 def aimnet_handled_list():  
    #Get lists of chemical components that can be handled  

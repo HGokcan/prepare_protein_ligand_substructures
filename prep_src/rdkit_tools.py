@@ -11,7 +11,8 @@ full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM',
                        'HIP', 'LEU', 'MET', 'PRO', 'THR', 
                        'TYR', 'ARG', 'ASP', 'ASH', 'GLN', 
                        'GLY', 'ILE', 'LYS', 'LYN', 'PHE', 
-                       'SER', 'TRP', 'VAL', 'NME', 'ACE']
+                       'SER', 'TRP', 'VAL', 'NME', 'ACE',
+                       'HOH','WAT']
 
 class rdkit_tools():
     def __init__(self, inpdb=None, ligsdf=None,

@@ -100,7 +100,8 @@ class prepare_protein():
                     if(oldres in line):
                       if(newresno is not None): 
                          if(len(line.strip().split())>5):
-                            lrno=line.strip().split()[5]
+                            #lrno=line.strip().split()[5]
+                            lrno=line[22:26].strip()
                             if(lrno==newresno):
                                nline=line.replace(oldres, newres)  
                       else:   
@@ -239,18 +240,18 @@ class prepare_protein():
        if(len(wat_idx)!=0):
           split_list.append(wat_idx) 
           name_list.append(['WAT'])  
-          name_list2.append(['WAT'])     
+          name_list2.append(['WAT'])   
 
        for i,rl in enumerate(split_list):
 
            tailf='-'.join(name_list2[i])
            pdbp=mainpdb.split('/')[0]
            pdbn=mainpdb.split('/')[-1].split('.')[0]+'_'+tailf
-                                
+                   
            saver=biopython_tools(inputf=pdbn,pdbpath=pdbp)
            saveinp=[resids,rl]
            pdbout=saver.save_pdb(structure,sel_res=saveinp)    
-           #print('saved out',pdbout)                
+               
            cap_run_success=True
            #if we had disulfides we need to add caps again
            if(self.disulfs is not None and 'CYX' in name_list[i]):
@@ -356,8 +357,6 @@ class prepare_protein():
                   shutil.copy(ligFile,ligFile_new) 
                                             
                   #first minimize complex with rdkit MMFF
-                  #print('min in',xnew,ligFile_new)
-                  #print('\n')
                   minimizer=rdkit_tools(inpdb=xnew,ligsdf=ligFile_new,
                                         prevdir=x.split('/')[-2])
                                         

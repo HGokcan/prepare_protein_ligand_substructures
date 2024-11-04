@@ -14,7 +14,8 @@ full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM',
                        'HIP', 'LEU', 'MET', 'PRO', 'THR', 
                        'TYR', 'ARG', 'ASP', 'ASH', 'GLN', 
                        'GLY', 'ILE', 'LYS', 'LYN', 'PHE', 
-                       'SER', 'TRP', 'VAL', 'NME', 'ACE']
+                       'SER', 'TRP', 'VAL', 'NME', 'ACE',
+                       'HOH','WAT']
 
 class extract_substructure():
     def __init__(self, injson,outdir=None,
@@ -77,8 +78,8 @@ class extract_substructure():
                 distances.append(np.sqrt(np.sum(diff_vector * diff_vector)))
        
         distances=np.array(distances)        
-        if(len(distances[distances<=rcut])==0): return False
-        else: return True 
+        if(len(distances[distances<=rcut])==0): return False,distances
+        else: return True,distances 
     
     def get_liginfo(self,indict,rnums,rchain):
         #ligand/ion information from json dict
@@ -212,7 +213,9 @@ class extract_substructure():
             nidx=[i for i,x in enumerate(rnums) if (rchain[i]==_b and x==_a)]
 
             #find out if this residue is actually close enough
-            isclose=self.is_neighbor(resid_list[lidx[0]],resid_list[nidx[0]],self.cutoff)
+            isclose,distances=self.is_neighbor(resid_list[lidx[0]],resid_list[nidx[0]],self.cutoff)
+            #if(resid_list[nidx[0]].get_resname()=='HOH'):
+            #  print('WAT',isclose,distances,resid_list[nidx[0]].get_full_id()[3][1],resid_list[nidx[0]].get_full_id()[2],file=sys.stdout , flush=True )
             
             if(isclose or  [str((_a-1)),_b] in existing_rnum_rch):
 
@@ -245,8 +248,8 @@ class extract_substructure():
             prev=21 x=24 space=3 add x-1=23,x-2=22
             prev=21 x=25 space=4 add x-1=24,x-2=23,x-3=22
             '''
-            
-            if(i!=0 and int(x) in rnums):
+            #print('y',y,'z',z,file=sys.stdout , flush=True)
+            if(i!=0 and int(x) in rnums and z!='HOH'):
                 space=int(x)-prev_res
                  
                 if( (1<space<=4) and (y==prev_chn) ):
