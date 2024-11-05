@@ -481,14 +481,18 @@ class rdkit_tools():
         #update residue information  
         if(self.lig is not None):  
            mol=Chem.MolFromPDBFile(self.minpdb, removeHs=False)
-           for i,atom in enumerate(mol.GetAtoms()):
-               if(atom.GetPDBResidueInfo().GetResidueName().strip()=='UNL'):
-                  atom.GetPDBResidueInfo().SetResidueName(self.lign)
-                  atom.GetPDBResidueInfo().SetResidueNumber(self.ligr)
-                  atom.GetPDBResidueInfo().SetChainId(self.ligch)
+           if(mol is not None):
+              for i,atom in enumerate(mol.GetAtoms()):
+                  if(atom.GetPDBResidueInfo().GetResidueName().strip()=='UNL'):
+                     atom.GetPDBResidueInfo().SetResidueName(self.lign)
+                     atom.GetPDBResidueInfo().SetResidueNumber(self.ligr)
+                     atom.GetPDBResidueInfo().SetChainId(self.ligch)
 
-           Chem.MolToPDBFile(mol, self.minpdb)
-        
+              Chem.MolToPDBFile(mol, self.minpdb)
+              
+
+           else:
+              if(os.path.exists(self.minpdb)): os.remove(self.minpdb)        
             
     def run_min(self):
     
