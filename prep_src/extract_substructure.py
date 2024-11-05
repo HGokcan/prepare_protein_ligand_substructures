@@ -205,18 +205,20 @@ class extract_substructure():
         include_site_idx=[]
         existing_rnum_rch=[]
         rnames=[x.get_resname() for x in resid_list]
+
         for j,x in enumerate(sites):
             _a=int(x[0]) #resnum of site
             _b=x[1] #chain of site
 
             #find our index within the structure we parsed
-            nidx=[i for i,x in enumerate(rnums) if (rchain[i]==_b and x==_a)]
+            nidx=[i for i,xx in enumerate(rnums) if (rchain[i]==_b and xx==_a)]
+            
+            nidx=[i for i,xx in enumerate(rnums) if (rchain[i]==_b and xx==_a)]
+            
 
             #find out if this residue is actually close enough
             isclose,distances=self.is_neighbor(resid_list[lidx[0]],resid_list[nidx[0]],self.cutoff)
-            #if(resid_list[nidx[0]].get_resname()=='HOH'):
-            #  print('WAT',isclose,distances,resid_list[nidx[0]].get_full_id()[3][1],resid_list[nidx[0]].get_full_id()[2],file=sys.stdout , flush=True )
-            
+
             if(isclose or  [str((_a-1)),_b] in existing_rnum_rch):
 
                 _rno=rnums[nidx[0]]
@@ -318,8 +320,20 @@ class extract_substructure():
         ligchain=resid_list[lidx[0]].get_full_id()[2]
         ligsite=[ligname,ligresno,ligchain]
         
+        full_prot_sites=[]
+        for i,r in enumerate(rnums):
+            ss=[rnames[i],str(r),rchain[i]]
+            full_prot_sites.append(ss)
+        
         #information from json dict for residues that interacts with the ligand above
-        original_sites0= [ [x[1],x[2],x[0]] for x in indict['binding_site'] if ((x[0]==ligname and x==ligsite) or x[0] in full_protein_residues)]
+        original_sites0=[]
+        for x in indict['binding_site']:
+            if ( ( (x[0]==ligname and x==ligsite) or x[0] in full_protein_residues) and
+                   x in full_prot_sites):
+                   original_sites0.append([x[1],x[2],x[0]])
+            
+        #original_sites0= [ [x[1],x[2],x[0]] for x in indict['binding_site'] if ((x[0]==ligname and x==ligsite) or x[0] in full_protein_residues)]
+
         if self.debug:                 
            print('\n',file=sys.stdout , flush=True)
            print('before original loop sort',file=sys.stdout , flush=True)
