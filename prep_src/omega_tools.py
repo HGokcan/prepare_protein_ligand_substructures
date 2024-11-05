@@ -12,7 +12,7 @@ aa_charge_dict = {'ALA': 0, 'ASN': 0, 'CYS': 0, 'CYX': 0, 'CYM':-1,
 
 class omega_tools():
     def __init__(self, inpdb=None, ligname=None,infnames=[],
-                 cmplxdir=None,addH=False,
+                 cmplxdir=None,addH=False,keydir=None,
                  debug=False):
                        
         self.inpdb=inpdb
@@ -23,6 +23,7 @@ class omega_tools():
         self.ligname=ligname 
         self.infnames=infnames 
         self.addH=addH
+        self.keydir=keydir
 
         if(cmplxdir is None):
            if not os.path.exists('substructure_complexes'): os.mkdir('substructure_complexes')
@@ -36,10 +37,14 @@ class omega_tools():
         filelist=self.inpdb.split('.')[0].split('_')
         if('capped' in filelist):
            cplxFile=self.inpdb.split('.')[0].split('_capped')[0]+'.pdb' # Only protein
-           #cplxFile=self.inpdb.split('.')[0]+'.pdb' # Only protein
+           
         elif('complex' in filelist):
            cplxFile=self.inpdb.split('.')[0].split('_complex')[0]+'.pdb'
         
+        if (self.keydir is not None):
+           cplxFile=cplxFile.split('.')[0]+'_protein.pdb'
+           
+           
         aa_total_chg=None
         oe_total_chg=None
         aa_pdbchg=None
@@ -246,6 +251,8 @@ class omega_tools():
            else:   
              aa_total_chg=aa_pdbchg+ligchg
              mykey=self.inpdb.split('/')[-1].split('.')[0].split('_complex')[0]
+             if(self.keydir is not None):
+                mykey=self.keydir+'/'+mykey
              #mykey=self.infnames[0].split('/')[-1].split('.')[0]
              x={'complex':[aa_total_chg,oe_total_chg],
                 'protein':[aa_pdbchg,oe_pdbchg],
