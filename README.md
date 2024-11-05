@@ -44,6 +44,10 @@ Same applies for protein charge array (eg. protein:[-2 -2] not protein:[-1 -2])
   Additionally some fragments can have clashes without minimization after addition of H atoms and caps.
   Minimization, however, lets us have all possible fragments (multiple amino acids and single) and reduces the possibility of a clash.
   
+  There is also a dictionary for charges. Complex and protein charges are given in an array and the 1st and 2nd values in this array must
+  be equal to each other (eg. should be  complex:[-1 -1] not complex:[-1 0], or should be protein:[-2 -2] not protein:[-1 -2]).
+  The main keys in this dictionary will point to the folder/structure_name which will make it easier to match keys with files.
+  
   ![fragmentation after min workflow](min-fragment-how.png)
   
   **1.** Lets say binding site residues are
