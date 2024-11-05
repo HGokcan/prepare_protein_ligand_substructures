@@ -1,4 +1,4 @@
-import sys,os
+import sys,os,shutil
 
 from Bio.PDB.MMCIFParser import MMCIFParser
 from Bio.PDB.mmcifio import MMCIFIO
@@ -15,11 +15,18 @@ full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM',
                        'GLY', 'ILE', 'LYS', 'LYN', 'PHE', 
                        'SER', 'TRP', 'VAL', 'NME', 'ACE',
                        'HOH','WAT']
-                       
+
+full_protein_residues2=['ALA', 'ASN', 'CYS', 'CYX', 'CYM', 
+                       'GLU', 'GLH', 'HIS', 'HIE', 'HID',
+                       'HIP', 'LEU', 'MET', 'PRO', 'THR', 
+                       'TYR', 'ARG', 'ASP', 'ASH', 'GLN', 
+                       'GLY', 'ILE', 'LYS', 'LYN', 'PHE', 
+                       'SER', 'TRP', 'VAL', 'HOH','WAT']
+                                              
 #find if we want current residue
 class NotDisordered(Select):
     def accept_atom(self, atom):
-        if(atom.get_name().strip()!='OXT' and atom.get_name().strip()!="H'"):
+        if(atom.get_name().strip()!='OXT'):
            return not atom.is_disordered() or atom.get_altloc() == "A"
         else: return False   
         
@@ -36,10 +43,12 @@ class ResidueSelect(Select):
     def accept_residue(self, residue):        
         if(is_select(residue,self.selected_resid_list)):
            for atom in residue:
-               if((not atom.is_disordered() or atom.get_altloc() == "A") and atom.get_name().strip()!="H'"):
+               #if((not atom.is_disordered() or atom.get_altloc() == "A") and atom.get_name().strip()!="H'"):
+               if((not atom.is_disordered() or atom.get_altloc() == "A")):
                   #print(residue.get_full_id(),atom.get_name().strip(),file=sys.stdout , flush=True)
                   return True
-               elif((not atom.is_disordered() or atom.get_altloc() == "B") and atom.get_name().strip()!="H'"):
+               #elif((not atom.is_disordered() or atom.get_altloc() == "B") and atom.get_name().strip()!="H'"):
+               elif((not atom.is_disordered() or atom.get_altloc() == "B")):
                   #print(residue.get_full_id(),file=sys.stdout , flush=True)  
                   return True
                else: 
@@ -61,6 +70,57 @@ class biopython_tools():
         
         self.save2pdb=save2pdb
         self.resid_info=[]
+        
+    def wrt_connect(self,infile,connects=None):
+                
+       file = open(infile, "r")
+       lines = file.readlines()
+       file.close()
+       new_lines=[l for l in lines if ('END' not in l and 'MASTER' not in l)]
+       if(connects is not None):
+          ace_conn=connects[0] 
+          nme_conn=connects[1]
+          #nme-N with C [12, 'ALA', '11', 'I']
+          #ace-C with N [8, 'SER', '9', 'I']
+          con_rec=[]
+          for ace in ace_conn:
+              acen=ace[0]
+              resncon=ace[1]
+              resicon=ace[2]
+              connch=ace[-1]
+              #ATOM      1  C   ACE I   8
+              #ATOM      7  N   SER I   9
+              aceline='C   ACE %s%4s'%(connch,acen)
+              resline='N   %3s %s%4s'%(resncon,connch,resicon)
+              aidx=[l.strip().split()[1] for l in lines if aceline in l][0]
+              ridx=[l.strip().split()[1] for l in lines if resline in l][0]
+              conr='CONECT  %3s  %3s\n'%(str(aidx),str(ridx))
+              #print(conr)
+              new_lines.append(conr)
+              con_rec.append(conr)
+
+          for nme in nme_conn:
+              nmen=nme[0]
+              resncon=nme[1]
+              resicon=nme[2]
+              connch=nme[-1]
+              #ATOM      1  C   ACE I   8
+              #ATOM      7  N   SER I   9
+              nmeline='N   NME %s%4s'%(connch,nmen)
+              resline='C   %3s %s%4s'%(resncon,connch,resicon)
+              aidx=[l.strip().split()[1] for l in lines if nmeline in l][0]
+              ridx=[l.strip().split()[1] for l in lines if resline in l][0]
+              conr='CONECT  %3s  %3s\n'%(str(aidx),str(ridx))
+              #print(conr)
+              con_rec.append(conr)
+              new_lines.append(conr)
+                            
+
+       new_lines.append('END\n')
+                     
+       file = open(infile, "w")
+       file.writelines(new_lines)
+       file.close()
 
     def split_res(self):
         caps=['ACE','NME']
@@ -71,20 +131,27 @@ class biopython_tools():
         cyx_res=[]
         outpdbs=[]
         capped_pdbs=[]
-        #protein_organics_aimnet_defined_batch_65/substructures/7lje_Y2P_1701_A_HID1451-PRO1452
-        spltxt=self.inputf.split('/')[-1].split('.')[0].split('_')[-1].split('-')[0]+'-'
-        #7kdo_H73_201_A_WAT
+
+        spltxt=self.inputf.split('/')[-1].split('_complex')[0].split('_')[-1].split('-')[0]+'-'
+
         havewat=False
-        if(self.inputf.split('/')[-1].split('.')[0].split('_')[-1].split('-')[0]=='WAT'):
+        if(self.inputf.split('/')[-1].split('_complex')[0].split('_')[-1].split('-')[0]=='WAT'):
            spltxt='_WAT'
            havewat=True
-           
-        #print('spltxt-0',spltxt,file=sys.stdout , flush=True)
+         
+        mydir=self.inputf.split('_complex')[0]
+        if(not os.path.exists(mydir)): os.mkdir(mydir)
         
-        resn=[r for r in resid_list if r.get_resname() not in caps]
+        resn=[r for r in resid_list if (r.get_resname() not in caps and r.get_resname() in full_protein_residues2)]
+        ligres=[r for r in resid_list if (r.get_resname() not in full_protein_residues)]
+
+        mainsel=[ligres[0] for i,r in enumerate(resid_list) if(r.get_resname() not in full_protein_residues and len(ligres)!=0) ]        
+ 
         if(len(resn)>1):
+           
            for i,r in enumerate(resid_list):
-               if(r.get_resname() not in caps):
+
+               if(r.get_resname() not in caps and r.get_resname() in full_protein_residues2):
        
                   ftail=r.get_resname()+str(r.get_full_id()[3][1])
 
@@ -93,42 +160,62 @@ class biopython_tools():
                      fcyx.append(r.get_resname()+str(r.get_full_id()[3][1]))
           
                   else:   
+                     #complex
+                     if(len(ligres)!=0):
+                        selres=[r]
+                        selres.append(ligres[0])
+                        
+                        oname=self.inputf.split(spltxt)[0]+ftail+'_complex.pdb'
+                        if(havewat): oname=self.inputf.split(spltxt)[0]+'_'+ftail+'_complex.pdb'
                      
-                     oname=self.inputf.split(spltxt)[0]+ftail+'.pdb'
-                     if(havewat): oname=self.inputf.split(spltxt)[0]+'_'+ftail+'.pdb'
-                     
-                     if(not os.path.exists(oname)):
-                        #print(r.get_resname(),r.get_full_id()[3][1],oname)
-                        io=PDBIO()
-                        io.set_structure(structure)
-                        io.save(oname, ResidueSelect(resids,[r]))
-                        if(os.path.exists(oname)): outpdbs.append(oname)
-  
-  
+                        if(not os.path.exists(oname)):
+                           io=PDBIO()
+                           io.set_structure(structure)
+                           io.save(oname, ResidueSelect(resids,selres))
+                           if(os.path.exists(oname)): 
+                              destf=mydir+'/'+oname.split('/')[-1]
+                              os.rename(oname,destf)
+                              if(destf not in outpdbs): outpdbs.append(destf)
+                        
+                          
            if(len(cyx_res)>1):   
               ftail='_'.join(fcyx)
-              oname=self.inputf.split(spltxt)[0]+ftail+'.pdb'
-              if(havewat): oname=self.inputf.split(spltxt)[0]+'_'+ftail+'.pdb'
-              #print(oname)
-              if(not os.path.exists(oname)):
-                 io=PDBIO()
-                 io.set_structure(structure)       
-                 io.save(oname, ResidueSelect(resids,cyx_res)) 
-                 if(os.path.exists(oname)): outpdbs.append(oname)    
+                   
+              #complex
+              if(len(ligres)!=0):
+                 cyx_res.append(ligres[0])
+                 oname=self.inputf.split(spltxt)[0]+ftail+'_complex.pdb'
+                 if(havewat): oname=self.inputf.split(spltxt)[0]+'_'+ftail+'_complex.pdb'
 
+                 if(not os.path.exists(oname)):
+                    io=PDBIO()
+                    io.set_structure(structure)    
+                    io.save(oname, ResidueSelect(resids,cyx_res)) 
+                    if(os.path.exists(oname)): #outpdbs.append(oname)  
+                        destf=mydir+'/'+oname.split('/')[-1]
+                        os.rename(oname,destf)
+                        if(destf not in outpdbs): outpdbs.append(destf) 
+                                       
            #Now cap them  
            for pdbout in  outpdbs:
-               #print('Capping:',pdbout) 
+
                capper=cap_w_pymol(inpdb=pdbout)
                otmp,cap_run_success,conn=capper.run()  
-               if(cap_run_success):
+               if(cap_run_success):             
+                   self.wrt_connect(otmp,connects=conn)
                    os.rename(otmp,pdbout)
                    capped_pdbs.append(pdbout)
                else:
                    print('Error: capping unsuccessful for substructure: %s'%(pdbout.split('/')[-1]),file=sys.stdout , flush=True)
-
-
-        return capped_pdbs
+                   os.remove(pdbout)
+                   
+        destf=mydir+'/'+self.inputf.split('/')[-1]+'.pdb'
+        os.rename(self.inputf+'.pdb',destf)
+        capped_pdbs.append(destf)
+        
+        folder=self.inputf.split('/')[-1].split('_complex')[0] 
+        
+        return capped_pdbs,folder
         
     
     def get_resid_info(self):
