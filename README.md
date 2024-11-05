@@ -8,17 +8,6 @@ python prep_src/get_substructures.py --config config.yaml
 ```
 Please check folder **test/extract_test/** for more details.
 
-Outputs will be under final_substructures (or directory given with outdir) which will have following subfolders
-
-            
-* **binding_site_pdbs/**      will have extracted substructures without H atoms
-              
-* **substructures/**          will have protein fragments (pdb) and ligand (sdf)
-              
-* **substructure_complexes/** will have fragment-ligand complexes (sdf) and a dictionary containing charges for complex, protein, and ligand. 
-Complex charges are given in an array and the 1st and 2nd values in this array must be equal to each other (eg. complex:[-1 -1] not complex:[-1 0]).
-Same applies for protein charge array (eg. protein:[-2 -2] not protein:[-1 -2]) 
-                                     
 * Currently can handle structure that doesnt have any unnatural amino acid such as selenomethionine (MSE), so stick to structures that doesnt have them
 
 * Structures that have covalently bound ligands cannot be handled since their preparation will require parametrization for ambertools. 
@@ -37,6 +26,116 @@ If you find any, you can update this file to make sure the pdb structure is skip
      
      The chemical names are obtained from chemical component dictionary for PDB (under prep_src/pdbx_types_chemical_components_dict).
      These dictionaries also have information if Aimnet2 can handle them.
+     
+
+**Outputs will be under final_substructures (or directory given with outdir) which will have following subfolders**
+
+            
+* **binding_site_pdbs/**      will have extracted substructures without H atoms
+              
+* **substructures/**          will have protein fragments (pdb) and ligand (sdf)
+              
+* **substructure_complexes/** will have fragment-ligand complexes and a dictionary containing charges for complex, protein, and ligand. 
+Complex charges are given in an array and the 1st and 2nd values in this array must be equal to each other (eg. complex:[-1 -1] not complex:[-1 0]).
+Same applies for protein charge array (eg. protein:[-2 -2] not protein:[-1 -2])
+
+* **minimized_fragments (or directory given with mindir)** will have minimized complexes, and amino acids and ligands in the respective complex folder.
+  These structures are better candidates for Aimnet calculations since substructure_complexes doesnt have single amino acid fragments.
+  Additionally some fragments can have clashes without minimization after addition of H atoms and caps.
+  Minimization, however, lets us have all possible fragments (multiple amino acids and single) and reduces the possibility of a clash.
+  
+  ![fragmentation after min workflow](min-fragment-how.png)
+  
+  **1.** Lets say binding site residues are
+     
+      ASP25-GLY26  PHE70-ALA71-VAL72
+      These will first generate 3 fragments
+         fragment 1: ASP25-GLY26
+         fragment 2: ASH25-GLY26
+         fragment 3: PHE70-ALA71-VAL72
+       
+     After fragments are generated, I perform minimization with 
+     RDKIT-MMFF. I apply;      
+
+      a. Positional constraints to 
+
+          Protein backbones (including caps): Calpha, Cbeta, C, N
+          Ligand heavy atoms (I observed without constraints, ligand moves around)
+   
+      b. Torsional constraints to side chains of
+
+          GLU/GLH and ASP/ASH:  
+            improper CCOO for charged/neutral, and improper COOH for neutral ones
+             carboxyl isnt flat after min so I apply this constraint
+  
+          GLN and ASN:
+             improper NH2 isnt flat with MMFF, so I make sure that I get flat
+       
+          HIE/HID/HIP:
+             ring and improper torsions are not flat with MMFF,so I make sure that I get flat 
+           
+          ARG:
+             improper torsions are not flat with MMFF,so I make sure that I get flat        
+       
+      c. WAT is free to move
+   
+      d. Minimize with RDKIT, 500 steps with MMFF 
+     
+  **2.** Using minimized complexes, I split them into single amino acids
+  
+       fragment 1: ASP25-GLY26 (parent fragment)
+                   i.  ASP25 (child fragment)
+                   ii. GLY26 (child fragment)
+                   
+       fragment 2: ASH25-GLY26 (parent fragment)
+                   i.  ASH25 (child fragment)
+                   ii. GLY26 (child fragment)
+                                     
+       fragment 3: PHE70-ALA71-VAL72  (parent fragment)
+                   i.  PHE70 (child fragment)
+                   ii. ALA71 (child fragment)   
+                  iii. VAL72 (child fragment)  
+       
+  As you can see we have GLY26 both from fragment 1&2. Since these 
+  can have different conformation due to minimization with different protonation states of ASP,
+  I keep both of them. 
+  To ensure that, I generate folders per parent fragment and put any structure
+  that corresponds to it (parent and childeren) under it. Such as
+  
+           PDBID_LIG_RES_CHAIN_ASP25-GLY26/
+                All the following are obtained from parent fragment
+                   PDBID_LIG_RES_CHAIN_ASP25-GLY26 complex
+  
+                -PDBID_LIG_RES_CHAIN_ASP25-GLY26 (complex, protein, ligand) (parent)
+                -PDBID_LIG_RES_CHAIN_ASP25 (complex, protein, ligand) (child)
+                -PDBID_LIG_RES_CHAIN_GLY26 (complex, protein, ligand) (child)
+
+           PDBID_LIG_RES_CHAIN_ASH25-GLY26/
+                All the following are obtained from parent fragment
+                   PDBID_LIG_RES_CHAIN_ASH25-GLY26 complex
+  
+                -PDBID_LIG_RES_CHAIN_ASH25-GLY26 (complex, protein, ligand) (parent)
+                -PDBID_LIG_RES_CHAIN_ASH25 (complex, protein, ligand) (child)
+                -PDBID_LIG_RES_CHAIN_GLY26 (complex, protein, ligand) (child)
+  
+       
+  As a result the charge dictionary keys also involve the directory.
+  For example;
+        
+           "PDBID_LIG_RES_CHAIN_ASP25-GLY26/PDBID_LIG_RES_CHAIN_ASP25-GLY26"
+           "PDBID_LIG_RES_CHAIN_ASP25-GLY26/PDBID_LIG_RES_CHAIN_ASP25"
+           "PDBID_LIG_RES_CHAIN_ASP25-GLY26/PDBID_LIG_RES_CHAIN_GLY26"
+           
+           "PDBID_LIG_RES_CHAIN_ASH25-GLY26/PDBID_LIG_RES_CHAIN_ASH25-GLY26"
+           "PDBID_LIG_RES_CHAIN_ASH25-GLY26/PDBID_LIG_RES_CHAIN_ASH25"
+           "PDBID_LIG_RES_CHAIN_ASH25-GLY26/PDBID_LIG_RES_CHAIN_GLY26"
+           
+           and so on
+
+              
+         
+                                     
+
 
 ## Fetch dictionary and extract substructures using pdb ids
 
