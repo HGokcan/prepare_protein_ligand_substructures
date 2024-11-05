@@ -128,7 +128,10 @@ class cap_w_pymol():
                #print('new_ace',new_ace,is_first_name[i],str(x),is_first_ch[i])
                ace_connect.append([new_ace[-1],is_first_name[i],str(x),is_first_ch[i]])
                prev_resids_ace=[ss for ss in resids_ace]
-        
+               
+               stored.list=[]
+
+                       
            for i,x in enumerate(is_last):
                                
                if self.debug: print('add nme to C-',x,is_last_ch[i],is_last_name[i],file=sys.stdout , flush=True)
@@ -144,9 +147,11 @@ class cap_w_pymol():
                
                #print('new_nme',new_nme,is_last_name[i],str(x),is_last_ch[i])
                nme_connect.append([new_nme[-1],is_last_name[i],str(x),is_last_ch[i]])
-               
                prev_resids_nme=[ss for ss in resids_nme]
-                             
+               
+               stored.list=[]
+               
+                                            
         except:
            print('Error during capping: %s'%(current_cap),file=sys.stdout , flush=True)
            run_success=False
@@ -157,11 +162,17 @@ class cap_w_pymol():
            cmd.save(outpdb)
            
         cmd.set('pdb_use_ter_records',1)
+
         
+        cmd.remove('selected_ace')
+        cmd.remove('selected_nme')
+        cmd.remove('selected_oxt')
+                
         cmd.select('selected','all')
         cmd.remove('selected')
+
         cmd.delete(self.inpdb)
-        
+        cmd.delete('all')
         stored.list=[]
         
         connects=[ace_connect,nme_connect]
