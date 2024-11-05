@@ -1,5 +1,7 @@
 import sys,os
 import subprocess as sp
+from parmed.tools import addPDB,parmout
+from parmed.amber import AmberParm
 
 #for this to work install ambertools to conda env
 
@@ -62,21 +64,36 @@ class prep_w_amber():
        else:
           return outfiles   
        
-       
     def parm_it(self,top):
+
+        top2='protein2.top'
+        parm = AmberParm(top)
+        action = addPDB(parm,self.inpdb)
+        action.execute()
+        action = parmout(parm,top2)
+        action.execute()
+
+        if not os.path.exists(top2):
+          return None
+          
+        return top2 
+                  
+    def parm_it0(self,top):
     
        top2='protein2.top'
        #parm it to add original PDB info (residue number etc) to topology
        prm1='parm '+top+' \n'
        prm2='addPDB '+self.inpdb+' \n'
        prm3='outparm '+top2+' \n'
+       prm4='quit\n'
 
        in_file=open('parmin.in','a')
        in_file.write(prm1)
        in_file.write(prm2)
        in_file.write(prm3)
+       in_file.write(prm4)
        in_file.close()
-       p = sp.call('parmed -i parmin.in > parmed.log', shell=True)  
+       p = sp.call('parmed -i parmin.in --logfile parmed.log', shell=True)  
 
        os.remove('parmin.in')
        os.remove('parmed.log') 
