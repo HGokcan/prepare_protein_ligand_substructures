@@ -90,10 +90,13 @@ class rdkit_tools():
        else:
           return False  
 
-    def get_his_hd2(self,i,pr,rn,in_idx):
-        his1=['ND1','CG','CD2','HD2']
-        in_idx.append(i)
-        if(len(in_idx)==4): 
+    def get_his_hd1(self,i,pr,rn,in_idx):
+
+        his1=['HE1','CE1','ND1','HD1']
+                
+        if(pr.strip() in his1):
+          in_idx.append(i)
+          if(len(in_idx)==4): 
             a1=int(in_idx[0])
             a2=int(in_idx[1])
             a3=int(in_idx[2])
@@ -101,9 +104,66 @@ class rdkit_tools():
     
             deg=Chem.rdMolTransforms.GetDihedralDeg(self.PLcomplex.GetConformer(0),a1,a2,a3,a4)
             #print(rn,pr,in_idx,deg)
-            in_idx.append(float(deg))     
+            in_idx.append(float(deg))
+                 
         return in_idx  
-                              
+        
+    def get_his_he2(self,i,pr,rn,in_idx):
+
+        his1=['HE1','CE1','NE2','HE2']
+                
+        if(pr.strip() in his1):
+          in_idx.append(i)
+          if(len(in_idx)==4): 
+            a1=int(in_idx[0])
+            a2=int(in_idx[1])
+            a3=int(in_idx[2])
+            a4=int(in_idx[3])
+    
+            deg=Chem.rdMolTransforms.GetDihedralDeg(self.PLcomplex.GetConformer(0),a1,a2,a3,a4)
+            #print(rn,pr,in_idx,deg)
+            in_idx.append(float(deg))
+                 
+        return in_idx  
+        
+        
+    def get_his_hd2(self,i,pr,rn,in_idx):
+    
+        #his1=['ND1','CG','CD2','HD2']
+        his1=['HE1','CE1','CD2','HD2']
+        
+        if(pr.strip() in his1):
+          in_idx.append(i)
+          if(len(in_idx)==4): 
+            a1=int(in_idx[0])
+            a2=int(in_idx[1])
+            a3=int(in_idx[2])
+            a4=int(in_idx[3])
+    
+            deg=Chem.rdMolTransforms.GetDihedralDeg(self.PLcomplex.GetConformer(0),a1,a2,a3,a4)
+            #print(rn,pr,in_idx,deg)
+            in_idx.append(float(deg))
+                 
+        return in_idx  
+        
+    def get_arg_he(self,i,pr,rn,in_idx):
+
+        argn=['NH1','CZ','NH2','HE']
+        
+        if(pr.strip() in argn):
+          in_idx.append(i)
+          if(len(in_idx)==4): 
+            a1=int(in_idx[0])
+            a2=int(in_idx[1])
+            a3=int(in_idx[2])
+            a4=int(in_idx[3])
+    
+            deg=Chem.rdMolTransforms.GetDihedralDeg(self.PLcomplex.GetConformer(0),a1,a2,a3,a4)
+            #print(rn,pr,in_idx,deg)
+            in_idx.append(float(deg)) 
+                
+        return in_idx  
+                                     
     def get_oed_idx(self,i,pr,rn,in_idx):
        
         glun=['CG','CD','OE1','OE2']
@@ -113,6 +173,8 @@ class rdkit_tools():
     
         his1=['CG','ND1','CE1','NE2']
         hisn=['HIS','HIE','HID','HIP']
+        
+        argn=['CZ','NH1','HH11','HH12']
         
         if ( (rn.strip()=='GLU' or rn.strip()=='GLH') and
               pr.strip() in glun ):
@@ -167,7 +229,20 @@ class rdkit_tools():
                 deg=Chem.rdMolTransforms.GetDihedralDeg(self.PLcomplex.GetConformer(0),a1,a2,a3,a4)
                 #print(rn,pr,in_idx,deg)
                 in_idx.append(float(deg)) 
+
+        elif ( rn.strip()=='ARG' and pr.strip() in argn ):
+              
+             in_idx.append(i)
+             if(len(in_idx)==4): 
+                a1=int(in_idx[0])
+                a2=int(in_idx[1])
+                a3=int(in_idx[2])
+                a4=int(in_idx[3])
         
+                deg=Chem.rdMolTransforms.GetDihedralDeg(self.PLcomplex.GetConformer(0),a1,a2,a3,a4)
+                #print(rn,pr,in_idx,deg)
+                in_idx.append(float(deg)) 
+                        
         elif ( rn.strip() in hisn and pr.strip() in his1 ):
               
              in_idx.append(i)
@@ -192,6 +267,8 @@ class rdkit_tools():
         asnn=['OD1','CG','ND2','HD22']
         hisn=['HIS','HIE','HID','HIP']
         his2=['CG','CD2','NE2','CE1']
+        
+        argn=['CZ','NH2','HH21','HH22']
             
         if(rn.strip()=='GLH' and pr.strip() in glun):
            in_idx.append(i)     
@@ -242,7 +319,20 @@ class rdkit_tools():
                 deg=Chem.rdMolTransforms.GetDihedralDeg(self.PLcomplex.GetConformer(0),a1,a2,a3,a4)
                 #print(rn,pr,in_idx,deg)
                 in_idx.append(float(deg)) 
-                
+
+        elif ( rn.strip()=='ARG' and pr.strip() in argn ):
+              
+             in_idx.append(i)
+             if(len(in_idx)==4): 
+                a1=int(in_idx[0])
+                a2=int(in_idx[1])
+                a3=int(in_idx[2])
+                a4=int(in_idx[3])
+        
+                deg=Chem.rdMolTransforms.GetDihedralDeg(self.PLcomplex.GetConformer(0),a1,a2,a3,a4)
+                #print(rn,pr,in_idx,deg)
+                in_idx.append(float(deg)) 
+                                
         elif ( rn.strip() in hisn and pr.strip() in his2 ):
               
              in_idx.append(i)
@@ -264,7 +354,11 @@ class rdkit_tools():
        fix_tor_indices=[]
        oed_idx=[]
        oedh_idx=[]
-       his_hd2_idx=[]  
+       his_hd2_idx=[] #for all HIS
+       his_he2_idx=[] #for HIE and HIP
+       his_hd1_idx=[] #for HID and HIP
+         
+       arg_he_idx=[]
    
        hisn=['HIS','HIE','HID','HIP']
        
@@ -286,7 +380,7 @@ class rdkit_tools():
                      fix_tor_indices.append(oedh_idx)
                      oedh_idx=[]    
                    
-           if( rn.strip()=='ASP' or rn.strip()=='ASH' ):
+           elif( rn.strip()=='ASP' or rn.strip()=='ASH' ):
                oed_idx=self.get_oed_idx(i,pr,rn,oed_idx)
                if(len(oed_idx)==5): 
                    fix_tor_indices.append(oed_idx)
@@ -297,7 +391,7 @@ class rdkit_tools():
                      fix_tor_indices.append(oedh_idx)
                      oedh_idx=[]    
 
-           if( rn.strip()=='ASN'):
+           elif( rn.strip()=='ASN'):
                oed_idx=self.get_oed_idx(i,pr,rn,oed_idx)
                if(len(oed_idx)==5): 
                    fix_tor_indices.append(oed_idx)
@@ -307,7 +401,7 @@ class rdkit_tools():
                    fix_tor_indices.append(oedh_idx)
                    oedh_idx=[]  
            
-           if( rn.strip()=='GLN'):
+           elif( rn.strip()=='GLN'):
                oed_idx=self.get_oed_idx(i,pr,rn,oed_idx)
                if(len(oed_idx)==5): 
                    fix_tor_indices.append(oed_idx)
@@ -316,8 +410,24 @@ class rdkit_tools():
                if(len(oedh_idx)==5):
                    fix_tor_indices.append(oedh_idx)
                    oedh_idx=[]  
-           
-           if( rn.strip() in hisn):
+ 
+           elif( rn.strip()=='ARG'):
+               oed_idx=self.get_oed_idx(i,pr,rn,oed_idx)
+               if(len(oed_idx)==5): 
+                   fix_tor_indices.append(oed_idx)
+                   oed_idx=[]   
+               oedh_idx=self.get_oedh_idx(i,pr,rn,oedh_idx)
+               if(len(oedh_idx)==5):
+                   fix_tor_indices.append(oedh_idx)
+                   oedh_idx=[]  
+                   
+               arg_he_idx=self.get_arg_he(i,pr,rn,arg_he_idx)    
+               if(len(arg_he_idx)==5):
+                   fix_tor_indices.append(arg_he_idx)
+                   arg_he_idx=[]   
+                   
+                                                                   
+           elif( rn.strip() in hisn):
                oed_idx=self.get_oed_idx(i,pr,rn,oed_idx)
                if(len(oed_idx)==5): 
                    fix_tor_indices.append(oed_idx)
@@ -331,7 +441,18 @@ class rdkit_tools():
                if(len(his_hd2_idx)==5):
                    fix_tor_indices.append(his_hd2_idx)
                    his_hd2_idx=[]  
-                  
+
+               if(rn.strip()=='HID' or rn.strip()=='HIP' or rn.strip()=='HIS'):
+                  his_hd1_idx=self.get_his_hd1(i,pr,rn,his_hd1_idx)    
+                  if(len(his_hd1_idx)==5):
+                      fix_tor_indices.append(his_hd1_idx)
+                      his_hd1_idx=[]  
+               if(rn.strip()=='HIE' or rn.strip()=='HIP' or rn.strip()=='HIS'):    
+                  his_he2_idx=self.get_his_he2(i,pr,rn,his_he2_idx)    
+                  if(len(his_he2_idx)==5):
+                      fix_tor_indices.append(his_he2_idx)
+                      his_he2_idx=[]  
+                                                        
        return fix_pos_indices,fix_tor_indices
     
     def minimize_mmff(self,pos_indices=[],tor_indices=[]):
