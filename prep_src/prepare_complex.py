@@ -317,8 +317,6 @@ class prepare_protein():
                 
         
         if(os.path.exists(cplxFile) and not noligfound):
-           #omega adds H atom to C, remove that 
-           #self.remove_Hprime(cplxFile)
            
            substructures=self.split_resid(cplxFile,splitlist=None)
 
@@ -327,15 +325,7 @@ class prepare_protein():
                
            titrater=titrate_resids(substructures,self.disulfs,self.outdir)
            newfiles=titrater.run()
-           
-           #split by single residue
-           newfiles2=[]      
-           for x in newfiles:
-               parser=biopython_tools(x.split('.')[0])
-               opdb=parser.split_res()
-               if(len(opdb)!=0): newfiles2.extend(opdb)
-                 
-           if(len(newfiles2)!=0): newfiles.extend(newfiles2)
+
            
            for x in newfiles: 
                infnames=[x,ligFile]
@@ -360,22 +350,33 @@ class prepare_protein():
                   minimizer=rdkit_tools(inpdb=xnew,ligsdf=ligFile_new,
                                         prevdir=x.split('/')[-2])
                                         
-                  minpdb=minimizer.run_min()
+                  minpdb=minimizer.run_min()    
+                  #we can remove original ligand sdf since we dont need now
+                  if(os.path.exists(ligFile_new)) : os.remove(ligFile_new)
+                  if(os.path.exists(xnew)) : os.remove(xnew)
+                  
                   if(os.path.exists(minpdb)):
-                     #split minimized structure to protein and ligand files
-                     oe_prepper=omega_tools(inpdb=minpdb,ligname=self.ligname,
-                                            cmplxdir=self.mindir,addH=False,debug=False)
-                     proteinpdb,ligandsdf,onlylig,noligfound,cdict_min,have_problem=oe_prepper.prep_prot() 
-                   
-                     #we can remove original ligand sdf since we dont need now
-                     if(os.path.exists(ligFile_new)) : os.remove(ligFile_new)
-                  
-                     if(len(list(charges_min.keys()))==0):
-                        charges_min=cdict_min
-                     else:
-                        charges_min.update(cdict_min)                
-  
-                  
+                     newfiles2=[]
+
+                     parser=biopython_tools(minpdb.split('.')[0])
+                     opdb,minsubdir=parser.split_res()
+
+                     for oo in opdb:
+                         ooc=oo.split('.')[0].split('_')[-1]
+                         if(ooc=='complex'): 
+                            newfiles2.append(oo)
+
+                     #now split ligand-protein                                     
+                     for mypdb in newfiles2:
+                        oe_prepper=omega_tools(inpdb=mypdb,ligname=self.ligname,
+                                               cmplxdir=self.mindir,addH=False,keydir=minsubdir,debug=False)
+                        proteinpdb,ligandsdf,onlylig,noligfound,cdict_min,have_problem=oe_prepper.prep_prot() 
+
+                        if(len(list(charges_min.keys()))==0):
+                           charges_min=cdict_min
+                        else:
+                           charges_min.update(cdict_min)                
+                                       
            #os.remove(cplxFile)             
 
         if(not noligfound):
