@@ -164,9 +164,9 @@ class cap_w_pymol():
         cmd.set('pdb_use_ter_records',1)
 
         
-        cmd.remove('selected_ace')
-        cmd.remove('selected_nme')
-        cmd.remove('selected_oxt')
+        #cmd.remove('selected_ace')
+        #cmd.remove('selected_nme')
+        #cmd.remove('selected_oxt')
                 
         cmd.select('selected','all')
         cmd.remove('selected')
