@@ -6,6 +6,7 @@ from extract_substructure import extract_substructure
 from fetch_json_mmcif import fetch_json_mmcif
 from settings import run_settings
 
+
 if __name__ == '__main__':
     import textwrap
     import sys
@@ -76,12 +77,18 @@ if __name__ == '__main__':
        log_file.close()  
        
     if settings.runtype=='cap':    
+    
+       from utils import add_ace_conn
+       
        if(settings.inpdbs is not None):
           from cap_w_pymol import cap_w_pymol
           for inpdb in settings.inpdbs:
              capper=cap_w_pymol(inpdb,debug=False)
-             inputFile,cap_run_success=capper.run()
-             print('Capped file : %s'%(inputFile))
+             inputFile,cap_run_success,conn=capper.run()
+             if(cap_run_success):  
+                add_ace_conn(inputFile,connects=conn)
+                print('Capped file : %s'%(inputFile))
+
        else:
           print('Please provide input pdb with inpdb: PDBFILE')   
     
