@@ -1,3 +1,16 @@
+## Requires:
+
+   all of the following should be installed in the conda env
+   
+   * ambertools
+   * biopython
+   * omega toolkit
+   * pymol api
+   * rdkit
+   * ase
+   * xtb-pyhton
+   * etc.
+     
 ## Extract Substructures (Peptide-Ligand complexes with caps and H atoms)
 
 ![Extraction workflow](extraction-how.png)
@@ -146,18 +159,7 @@ We can cap (ACE & NME) a pdb file or multiple pdb files.
 
 Please check **test/capping_test/**
 
-## Requires:
 
-   all of the following should be installed in the conda env
-   
-   * ambertools
-   * biopython
-   * omega toolkit
-   * pymol api
-   * rdkit
-   * ase
-   * xtb-pyhton
-   * etc.
 
 
  
