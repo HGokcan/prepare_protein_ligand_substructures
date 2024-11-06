@@ -154,6 +154,10 @@ Please check **test/capping_test/**
    * biopython
    * omega toolkit
    * pymol api
+   * rdkit
+   * ase
+   * xtb-pyhton
+   * etc.
 
 
  
