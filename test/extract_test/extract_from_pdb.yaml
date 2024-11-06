@@ -3,6 +3,7 @@ intype: 'pdb' #input type
 indir: 'pdb_files' #input folder
 injson: 'test.json' #input json
 outdir: 'pdb_extract_final_results' #output directory 
+mindir: 'minimized_fragments' #folder for minimized fragments
 protonate: True
 debug: False
 cctype: 'organic'
