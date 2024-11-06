@@ -68,7 +68,7 @@ Same applies for protein charge array (eg. protein:[-2 -2] not protein:[-1 -2])
      After fragments are generated, I perform minimization with 
      GFN-FF with XTB/ASE (fmax=0.1). I apply positional constraints to 
 
-          a. Protein backbones (including caps): Calpha, Cbeta, C, N
+          a. Protein backbones (including caps): Calpha, Cbeta, C
           b. Ligand heavy atoms (I observed without constraints, ligand moves around)
   
   
