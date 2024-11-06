@@ -1,4 +1,6 @@
-from pymol import editor, cmd,stored
+from pymol import editor
+from pymol import stored
+from pymol import cmd
 import sys,os
 import numpy as np
 
@@ -22,6 +24,9 @@ class cap_w_pymol():
         outpdb=self.inpdb.split('.')[0]+'_capped.pdb'
         run_success=True 
         
+        cmd.reinitialize('everything')
+                
+                
         cmd.load(self.inpdb)           
         cmd.select('selected','resn NME')
         cmd.remove('selected')
@@ -170,10 +175,12 @@ class cap_w_pymol():
                 
         cmd.select('selected','all')
         cmd.remove('selected')
-
+        
+        
         cmd.delete(self.inpdb)
         cmd.delete('all')
         stored.list=[]
+        
         
         connects=[ace_connect,nme_connect]
         
