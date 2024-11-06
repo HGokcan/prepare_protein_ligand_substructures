@@ -8,6 +8,7 @@ from biopython_tools import biopython_tools
 from titrate_resids import titrate_resids
 from ambertools import prep_w_amber
 from rdkit_tools import rdkit_tools
+from xtb_gfnn import xtb_gfnn
 
 full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM', 
                        'GLU', 'GLH', 'HIS', 'HIE', 'HID',
@@ -347,9 +348,12 @@ class prepare_protein():
                   shutil.copy(ligFile,ligFile_new) 
                                             
                   #first minimize complex with rdkit MMFF
-                  minimizer=rdkit_tools(inpdb=xnew,ligsdf=ligFile_new,
-                                        prevdir=x.split('/')[-2])
-                                        
+                  
+                  #minimizer=rdkit_tools(inpdb=xnew,ligsdf=ligFile_new,
+                  #                      prevdir=x.split('/')[-2])
+                  minimizer=xtb_gfnn(inpdb=xnew,ligsdf=ligFile_new,
+                                     prevdir=x.split('/')[-2])
+                                                          
                   minpdb=minimizer.run_min()    
                   #we can remove original ligand sdf since we dont need now
                   if(os.path.exists(ligFile_new)) : os.remove(ligFile_new)
