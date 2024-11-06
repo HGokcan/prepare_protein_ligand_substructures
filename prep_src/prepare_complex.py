@@ -262,7 +262,7 @@ class prepare_protein():
                
                if(cap_run_success):
                   #update connectivity for caps
-                  self.replace_resname(otmp,remcap=False,connects=connects)
+                  self.replace_resname(otmp,remcap=False,connects=conn)
                   os.rename(otmp,pdbout)
                else:
                   print('Error: capping unsuccessful for substructure with CYX: %s'%(pdbout.split('/')[-1]),file=sys.stdout , flush=True)

@@ -140,7 +140,7 @@ class titrate_resids():
         cyx_arr=[] 
         for line in lines:
             mylist=line.split()  
-            if(mylist[0]!='END' and mylist[0]!='TER'):
+            if(mylist[0]!='END' and mylist[0]!='TER' and len(mylist)>5):
                aidx=mylist[1].strip()
                aname=mylist[2].strip()
                rname=mylist[3].strip()
