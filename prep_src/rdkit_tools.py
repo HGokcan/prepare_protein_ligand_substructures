@@ -3,6 +3,11 @@ from rdkit import Chem
 from rdkit.Chem import AllChem
 from rdkit.Chem import rdForceFieldHelpers
 
+import ase, ase.io
+from xtb.ase.calculator import XTB
+from ase.optimize.bfgs import BFGS
+from ase.constraints import FixAtoms
+
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -19,6 +24,7 @@ class rdkit_tools():
                  maxIts=500,
                  maxDispl=0.0,
                  forceConstant=1.e4,
+                 fmax=0.1,accuracy=1.0,
                  prevdir='substructures',
                  debug=False):
                        
@@ -27,7 +33,9 @@ class rdkit_tools():
         self.maxIts=maxIts
         self.maxDispl=maxDispl
         self.forceConstant=forceConstant
-        
+        self.fmax=fmax
+        self.accuracy=accuracy
+                
         if(inpdb is not None):
             self.prot=Chem.MolFromPDBFile(inpdb, removeHs=False)
             self.minpdb=inpdb.split('.')[0]+'_complex.pdb'  
@@ -71,10 +79,7 @@ class rdkit_tools():
               print('RDKIT cannot combine %s and %s'%(prevdir+'/'+inpdb.split('/')[-1],prevdir+'/'+ligsdf.split('/')[-1]))
               os.remove(inpdb)
               os.remove(ligsdf)
-              
-              
-                    
-    
+
 
     def get_pos_fix_idx(self,pr,rn,an):
     
@@ -493,17 +498,58 @@ class rdkit_tools():
 
            else:
               if(os.path.exists(self.minpdb)): os.remove(self.minpdb)        
-            
+
+
+    def minimize_gfnff(self):
+    
+        atoms = ase.io.read(self.minpdb,read_arrays=True)
+        atomtypes=atoms.arrays['atomtypes']
+        resnames=atoms.arrays['residuenames']
+
+        backbones=['CA','C','CB']
+        backbone_idx=[i for i,a in enumerate(atomtypes) if (a.strip() in backbones and resnames[i] in full_protein_residues)]
+        ligatom_idx=[i for i,a in enumerate(resnames) if (a.strip()==self.lign and atoms[i].symbol!='H')]
+
+        fix_indices=[x for x in backbone_idx]
+        fix_indices.extend(ligatom_idx)
+        
+        pos_constraints = FixAtoms(indices=fix_indices)
+        atoms.set_constraint(pos_constraints)
+
+        print('\n',file=sys.stdout , flush=True)
+        print('  Optimizing: %s'%(self.minpdb.split('/')[-1]),file=sys.stdout , flush=True)
+        print('\n',file=sys.stdout , flush=True)
+        print('    Positional constraints:',file=sys.stdout , flush=True)
+        for i in fix_indices: 
+            print('      Res: %-5s Atom: %-5s'%(resnames[i],atomtypes[i]),file=sys.stdout , flush=True)
+        print('\n',file=sys.stdout , flush=True)   
+             
+        atoms.calc = XTB(method="GFNFF", accuracy=self.accuracy, cache_api=True)
+        opt = BFGS(atoms)
+        opt.run(fmax=self.fmax)
+        
+        print('%s'%('-'*50),file=sys.stdout , flush=True)
+        print('\n',file=sys.stdout , flush=True)
+        ase.io.write(self.minpdb, atoms)
+        
+                    
     def run_min(self):
     
         if(self.PLcomplex is not None):
            fix_pos_indices,fix_tor_indices=self.get_fix_indices()
-        
+           #short minimization with mmff
            self.minimize_mmff(pos_indices=fix_pos_indices,
                               tor_indices=fix_tor_indices)              
-    
-
-        
+           """
+           #min with gfnff
+           if(os.path.exists(self.minpdb)):
+              try:
+                self.minimize_gfnff()
+              except:
+                os.remove(self.minpdb)      
+           """
+                  
+                  
         return  self.minpdb
         
            
