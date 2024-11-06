@@ -69,7 +69,7 @@ Same applies for protein charge array (eg. protein:[-2 -2] not protein:[-1 -2])
      GFN-FF with XTB/ASE (fmax=0.1). I apply positional constraints to 
 
           a. Protein backbones (including caps): Calpha, Cbeta, C, N
-          b Ligand heavy atoms (I observed without constraints, ligand moves around)
+          b. Ligand heavy atoms (I observed without constraints, ligand moves around)
   
   
   **2.** Using minimized complexes, I split them into single amino acids
