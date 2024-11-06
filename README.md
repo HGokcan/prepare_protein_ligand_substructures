@@ -39,12 +39,19 @@ If you find any, you can update this file to make sure the pdb structure is skip
 Complex charges are given in an array and the 1st and 2nd values in this array must be equal to each other (eg. complex:[-1 -1] not complex:[-1 0]).
 Same applies for protein charge array (eg. protein:[-2 -2] not protein:[-1 -2])
 
-* **minimized_fragments (or directory given with mindir)** will have minimized complexes, and amino acids and ligands in the respective complex folder.
-  These structures are better candidates for Aimnet calculations since substructure_complexes doesnt have single amino acid fragments.
-  Additionally some fragments can have clashes without minimization after addition of H atoms and caps.
-  Minimization, however, lets us have all possible fragments (multiple amino acids and single) and reduces the possibility of a clash.
+* **minimized_fragments (or directory given with mindir)** will have minimized complexes, and amino acids and ligands in their respective complex folder.
   
-  There is also a dictionary for charges. Complex and protein charges are given in an array and the 1st and 2nd values in this array must
+  <ins>These structures are better candidates for Aimnet calculations</ins>. After minimization, which removes possible steric clashes,
+  a re-fragmentation is formed using minimized structures to get smaller single amino acid fragments, 
+  All minimizations are performed with **GFN-FF**. User's should make sure to add the following lines into their  /.bash_profile (or /.bashrc) to prevent
+  segmentation fault with **XTB** when number of threads are large etc.
+
+       export OMP_NUM_THREADS=1
+       export OMP_MAX_ACTIVE_LEVELS=1
+       export OMP_STACKSIZE=4G
+       ulimit -s unlimited
+  
+  <ins>This folder will also have a dictionary for charges</ins>. Complex and protein charges are given in an array and the 1st and 2nd values in this array must
   be equal to each other (eg. should be  complex:[-1 -1] not complex:[-1 0], or should be protein:[-2 -2] not protein:[-1 -2]).
   The main keys in this dictionary will point to the folder/structure_name which will make it easier to match keys with files.
   
@@ -59,32 +66,12 @@ Same applies for protein charge array (eg. protein:[-2 -2] not protein:[-1 -2])
          fragment 3: PHE70-ALA71-VAL72
        
      After fragments are generated, I perform minimization with 
-     RDKIT-MMFF. I apply;      
+     GFN-FF with XTB/ASE (fmax=0.1). I apply positional constraints to 
 
-      a. Positional constraints to 
-
-          Protein backbones (including caps): Calpha, Cbeta, C, N
-          Ligand heavy atoms (I observed without constraints, ligand moves around)
-   
-      b. Torsional constraints to side chains of
-
-          GLU/GLH and ASP/ASH:  
-            improper CCOO for charged/neutral, and improper COOH for neutral ones
-             carboxyl isnt flat after min so I apply this constraint
+          a. Protein backbones (including caps): Calpha, Cbeta, C, N
+          b Ligand heavy atoms (I observed without constraints, ligand moves around)
   
-          GLN and ASN:
-             improper NH2 isnt flat with MMFF, so I make sure that I get flat
-       
-          HIE/HID/HIP:
-             ring and improper torsions are not flat with MMFF,so I make sure that I get flat 
-           
-          ARG:
-             improper torsions are not flat with MMFF,so I make sure that I get flat        
-       
-      c. WAT is free to move
-   
-      d. Minimize with RDKIT, 500 steps with MMFF 
-     
+  
   **2.** Using minimized complexes, I split them into single amino acids
   
        fragment 1: ASP25-GLY26 (parent fragment)
@@ -124,7 +111,7 @@ Same applies for protein charge array (eg. protein:[-2 -2] not protein:[-1 -2])
   
        
   As a result the charge dictionary keys also involve the directory.
-  For example;
+  For example keys will have the following format;
         
            "PDBID_LIG_RES_CHAIN_ASP25-GLY26/PDBID_LIG_RES_CHAIN_ASP25-GLY26"
            "PDBID_LIG_RES_CHAIN_ASP25-GLY26/PDBID_LIG_RES_CHAIN_ASP25"
