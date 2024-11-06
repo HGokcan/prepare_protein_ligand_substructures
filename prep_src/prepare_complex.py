@@ -375,11 +375,14 @@ class prepare_protein():
                         oe_prepper=omega_tools(inpdb=mypdb,ligname=self.ligname,
                                                cmplxdir=self.mindir,addH=False,keydir=minsubdir,debug=False)
                         proteinpdb,ligandsdf,onlylig,noligfound,cdict_min,have_problem=oe_prepper.prep_prot() 
-
-                        if(len(list(charges_min.keys()))==0):
-                           charges_min=cdict_min
-                        else:
-                           charges_min.update(cdict_min)                
+                        if(noligfound):
+                           if(os.path.exists(proteinpdb)): os.remove(proteinpdb)
+                           if(os.path.exists(ligandsdf)): os.remove(ligandsdf)
+                        else:   
+                           if(len(list(charges_min.keys()))==0):
+                              charges_min=cdict_min
+                           else:
+                              charges_min.update(cdict_min)                
                                        
            #os.remove(cplxFile)             
 
