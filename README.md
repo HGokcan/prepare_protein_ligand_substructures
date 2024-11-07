@@ -47,14 +47,10 @@ If you find any, you can update this file to make sure the pdb structure is skip
 * **binding_site_pdbs/**      will have extracted substructures without H atoms
               
 * **substructures/**          will have protein fragments (pdb) and ligand (sdf)
-              
-* **substructure_complexes/** will have fragment-ligand complexes and a dictionary containing charges for complex, protein, and ligand. 
-Complex charges are given in an array and the 1st and 2nd values in this array must be equal to each other (eg. complex:[-1 -1] not complex:[-1 0]).
-Same applies for protein charge array (eg. protein:[-2 -2] not protein:[-1 -2])
 
 * **minimized_fragments (or directory given with mindir)** will have minimized complexes, and amino acids and ligands in their respective complex folder.
   
-  <ins>These structures are better candidates for Aimnet calculations</ins>. After minimization, which removes possible steric clashes,
+  <ins>These structures are candidates for Aimnet calculations</ins>. After minimization, which removes possible steric clashes,
   a re-fragmentation is formed using minimized structures to get smaller single amino acid fragments, 
   All minimizations are performed with **GFN-FF**. User's should make sure to add the following lines into their  /.bash_profile (or /.bashrc) to prevent
   segmentation fault with **XTB** when number of threads are large etc.
