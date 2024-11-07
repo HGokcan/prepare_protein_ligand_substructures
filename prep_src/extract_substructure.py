@@ -411,7 +411,6 @@ class extract_substructure():
     def extract(self):
   
        _odir1=None
-       _odir2=None
        
        if(self.protonate): 
           charge_dict=dict()
@@ -558,7 +557,7 @@ class extract_substructure():
                       if self.protonate:
                          #print('protonating',outf)
                          prot_prepper=prepare_protein(outf,disulfs=disulf_pairs,ligname=ligname,mindir=self.mindir)
-                         charges,prtdir,onlylig,noligfound,have_problem,_odir1,_odir2,charges_min=prot_prepper.run()
+                         charges,onlylig,noligfound,have_problem,_odir1,charges_min=prot_prepper.run()
 
                          if self.debug:
                             if(onlylig or noligfound):
@@ -576,15 +575,6 @@ class extract_substructure():
 
 
        if self.protonate:
-          if(len(charge_dict.keys())!=0):
-             fname=prtdir.split('/')[-1] #self.inpdb.split('/')[-1].split('.')[0]
-             fileToSave=prtdir+'/'+fname+'_charges.json'
-          
-             with open(fileToSave, "w") as outfile: 
-                  json.dump(charge_dict, outfile, ensure_ascii=True, indent=4, 
-                            separators=(',', ': '),sort_keys=False)
-
-
           if(len(charge_dict_min.keys())!=0):
              fname=self.mindir.split('/')[-1] #self.inpdb.split('/')[-1].split('.')[0]
              fileToSave=self.mindir+'/'+fname+'_charges.json'
@@ -593,11 +583,11 @@ class extract_substructure():
                   json.dump(charge_dict_min, outfile, ensure_ascii=True, indent=4, 
                             separators=(',', ': '),sort_keys=False)
                             
-       return _odir1,_odir2
+       return _odir1
        
     def run(self):
        
-        _odir1,_odir2=self.extract()
+        _odir1=self.extract()
    
         if(self.filtered): 
             new_jsonf=self.save_filtered()
@@ -611,9 +601,6 @@ class extract_substructure():
            
         if(_odir1 is not None):
             shutil.move(_odir1,self.final_out)
-        if(_odir2 is not None):
-            shutil.move(_odir2,self.final_out)
-
     
         if(self.mindir is not None):
             shutil.move(self.mindir,self.final_out)

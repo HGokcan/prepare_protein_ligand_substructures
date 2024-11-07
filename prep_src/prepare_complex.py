@@ -21,7 +21,7 @@ full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM',
                    
 class prepare_protein():
     def __init__(self, inpdb,ligname=None,
-                       outdir=None,cmplxdir=None,
+                       outdir=None,
                        mindir='minimized_fragments',
                        disulfs=None):
                        
@@ -39,12 +39,6 @@ class prepare_protein():
            self.outdir='substructures'
         else:
            self.outdir=outdir 
-           
-        if(cmplxdir is None):
-           if not os.path.exists('substructure_complexes'): os.mkdir('substructure_complexes')
-           self.cmplxdir='substructure_complexes'
-        else:
-           self.cmplxdir=cmplxdir 
 
         self.mindir=mindir
         if not os.path.exists(self.mindir): os.mkdir(self.mindir)
@@ -288,7 +282,7 @@ class prepare_protein():
            
            if not cap_run_success: 
               print('Error: capping unsuccessful for substructure %s'%(self.inpdb.split('/')[-1]),file=sys.stdout , flush=True)
-              return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir,charges_min
+              return charges,False,True,have_problems,self.outdir, charges_min
            #else:
            #   ace_connects=connects[0]
            #   nme_connects=connects[1]
@@ -301,7 +295,7 @@ class prepare_protein():
            inputFile=self.inpdb
 
         if(inputFile is None):
-           return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir,charges_min   
+           return charges,False,True,have_problems,self.outdir, charges_min   
 
                  
         try:    
@@ -314,7 +308,7 @@ class prepare_protein():
            
         except:
            print('Error handling with omega for %s'%(inputFile),file=sys.stdout , flush=True) 
-           return charges,self.cmplxdir,False,True,have_problems,self.outdir, self.cmplxdir,charges_min  
+           return charges,False,True,have_problems,self.outdir, charges_min  
                 
         
         if(os.path.exists(cplxFile) and not noligfound):
@@ -322,76 +316,65 @@ class prepare_protein():
            substructures=self.split_resid(cplxFile,splitlist=None)
 
            if(len(substructures)==0):
-               return charges,self.cmplxdir,onlylig,noligfound,have_problems,self.outdir, self.cmplxdir,charges_min
+               return charges,onlylig,noligfound,have_problems,self.outdir, charges_min
                
            titrater=titrate_resids(substructures,self.disulfs,self.outdir)
            newfiles=titrater.run()
 
            
            for x in newfiles: 
-               infnames=[x,ligFile]
-
-               combiner=omega_tools(infnames=infnames,ligname=self.ligname,cmplxdir=self.cmplxdir)
-               cdict,have_problem=combiner.combine_pdb()
+               infnames=[x,ligFile]                                 
+               #NOW MINIMIZE THINGS
+               xnew=self.mindir+'/'+x.split('/')[-1]
+               shutil.copy(x,xnew) 
+               ligFile_new=self.mindir+'/'+ligFile.split('/')[-1]
+               shutil.copy(ligFile,ligFile_new) 
+                                         
+               #first minimize complex with rdkit MMFF
                
-               if(have_problem): have_problems.append(x)
-               if(len(list(charges.keys()))==0):
-                  charges=cdict
-               else:
-                  charges.update(cdict) 
-                          
-               if(not have_problem):                                 
-                  #NOW MINIMIZE THINGS
-                  xnew=self.mindir+'/'+x.split('/')[-1]
-                  shutil.copy(x,xnew) 
-                  ligFile_new=self.mindir+'/'+ligFile.split('/')[-1]
-                  shutil.copy(ligFile,ligFile_new) 
-                                            
-                  #first minimize complex with rdkit MMFF
-                  
-                  #minimizer=rdkit_tools(inpdb=xnew,ligsdf=ligFile_new,
-                  #                      prevdir=x.split('/')[-2])
-                  minimizer=xtb_gfnn(inpdb=xnew,ligsdf=ligFile_new,
-                                     prevdir=x.split('/')[-2])
-                                                          
-                  minpdb=minimizer.run_min()    
-                  #we can remove original ligand sdf since we dont need now
-                  if(os.path.exists(ligFile_new)) : os.remove(ligFile_new)
-                  if(os.path.exists(xnew)) : os.remove(xnew)
-                  
-                  if(os.path.exists(minpdb)):
-                     newfiles2=[]
+               #minimizer=rdkit_tools(inpdb=xnew,ligsdf=ligFile_new,
+               #                      prevdir=x.split('/')[-2])
+               minimizer=xtb_gfnn(inpdb=xnew,ligsdf=ligFile_new,
+                                  prevdir=x.split('/')[-2])
+                                                       
+               minpdb=minimizer.run_min()    
+               #we can remove original ligand sdf since we dont need now
+               if(os.path.exists(ligFile_new)) : os.remove(ligFile_new)
+               if(os.path.exists(xnew)) : os.remove(xnew)
+               
+               if(os.path.exists(minpdb)):
+                  newfiles2=[]
 
-                     parser=biopython_tools(minpdb.split('.')[0])
-                     opdb,minsubdir=parser.split_res()
+                  parser=biopython_tools(minpdb.split('.')[0])
+                  opdb,minsubdir=parser.split_res()
 
-                     for oo in opdb:
-                         ooc=oo.split('.')[0].split('_')[-1]
-                         if(ooc=='complex'): 
-                            newfiles2.append(oo)
+                  for oo in opdb:
+                      ooc=oo.split('.')[0].split('_')[-1]
+                      if(ooc=='complex'): 
+                         newfiles2.append(oo)
 
-                     #now split ligand-protein                                     
-                     for mypdb in newfiles2:
-                        oe_prepper=omega_tools(inpdb=mypdb,ligname=self.ligname,
-                                               cmplxdir=self.mindir,addH=False,keydir=minsubdir,debug=False)
-                        proteinpdb,ligandsdf,onlylig,noligfound,cdict_min,have_problem=oe_prepper.prep_prot() 
-                        if(noligfound):
-                           if(os.path.exists(proteinpdb)): os.remove(proteinpdb)
-                           if(os.path.exists(ligandsdf)): os.remove(ligandsdf)
-                        else:   
-                           if(len(list(charges_min.keys()))==0):
-                              charges_min=cdict_min
-                           else:
-                              charges_min.update(cdict_min)                
-                                       
-           #os.remove(cplxFile)             
+                  #now split ligand-protein                                     
+                  for mypdb in newfiles2:
+                     oe_prepper=omega_tools(inpdb=mypdb,ligname=self.ligname,
+                                            cmplxdir=self.mindir,addH=False,
+                                            keydir=minsubdir,debug=False)
+                     proteinpdb,ligandsdf,onlylig,noligfound,cdict_min,have_problem=oe_prepper.prep_prot() 
+                     if(noligfound):
+                        if(os.path.exists(proteinpdb)): os.remove(proteinpdb)
+                        if(os.path.exists(ligandsdf)): os.remove(ligandsdf)
+                     else:   
+                        if(len(list(charges_min.keys()))==0):
+                           charges_min=cdict_min
+                        else:
+                           charges_min.update(cdict_min)                
+                                             
 
         if(not noligfound):
            os.rename(ligFile,self.outdir+'/'+ligFile.split('/')[-1])
         
         
         
-        return charges,self.cmplxdir,onlylig,noligfound,have_problems,self.outdir, self.cmplxdir,charges_min
+        return charges,onlylig,noligfound,have_problems,self.outdir, charges_min
         
   
   

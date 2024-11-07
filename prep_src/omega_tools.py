@@ -25,11 +25,7 @@ class omega_tools():
         self.addH=addH
         self.keydir=keydir
 
-        if(cmplxdir is None):
-           if not os.path.exists('substructure_complexes'): os.mkdir('substructure_complexes')
-           self.cmplxdir='substructure_complexes'
-        else:
-           self.cmplxdir=cmplxdir 
+        self.cmplxdir=cmplxdir 
            
             
     def prep_prot(self):
