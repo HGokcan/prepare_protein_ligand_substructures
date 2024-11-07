@@ -120,7 +120,7 @@ If you find any, you can update this file to make sure the pdb structure is skip
   
        
   As a result the charge dictionary keys also involve the directory.
-  For example keys will have the following format;
+  For example dictionary will have the following format;
         
            "PDBID_LIG_RES_CHAIN_ASP25-GLY26/PDBID_LIG_RES_CHAIN_ASP25-GLY26":{
                   "complex": [chg1,chg2],
