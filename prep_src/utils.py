@@ -1,4 +1,6 @@
 import sys,os
+from Bio.PDB.MMCIF2Dict import MMCIF2Dict
+from Bio.PDB import PDBParser
 
 full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM', 
                        'GLU', 'GLH', 'HIS', 'HIE', 'HID',
@@ -70,3 +72,49 @@ def add_ace_conn(infile,connects=None):
    file.close()
 
 
+
+def check_covalent(infile,ligname):
+
+   iscovalent=False
+   pdb_info = MMCIF2Dict(infile)
+   if('_entity_poly.pdbx_seq_one_letter_code' in pdb_info.keys()):
+       seq=str(pdb_info['_entity_poly.pdbx_seq_one_letter_code'])
+       seq2=seq.split('(')
+       if(len(seq2)>1): 
+           iscovalent=True
+           
+   if(not iscovalent):
+      if('_struct_conn.conn_type_id' in pdb_info.keys()):
+         x=pdb_info['_struct_conn.id']
+         y=pdb_info['_struct_conn.conn_type_id']
+         z=pdb_info['_struct_conn.ptnr1_label_comp_id']
+         w=pdb_info['_struct_conn.ptnr2_label_comp_id']
+         for i,c in enumerate(x):
+             yi=y[i]
+             if('covale' in c and 'covale' in yi):
+               if z[i]==ligname or w[i]==ligname:
+                   iscovalent=True
+                
+                
+   return iscovalent
+   
+def cap_connectivity(inpdb):     
+              
+    pdbparser = PDBParser(PERMISSIVE=1, QUIET=1)
+    structure = pdbparser.get_structure("structure", inpdb)
+    resids = structure.get_residues()
+    resid_list=list(resids)
+
+    ace_connect_res=[ [resid_list[i+1],r] for i,r in enumerate(resid_list) if r.get_resname()=='ACE' ]
+    nme_connect_res=[ [resid_list[i-1],r] for i,r in enumerate(resid_list) if r.get_resname()=='NME']
+
+    ace_connect=[ [str(x[1].get_full_id()[3][1]),x[0].get_resname(),str(x[0].get_full_id()[3][1]),x[0].get_full_id()[2]]  for i,x in enumerate(ace_connect_res)]
+    nme_connect=[ [str(x[1].get_full_id()[3][1]),x[0].get_resname(),str(x[0].get_full_id()[3][1]),x[0].get_full_id()[2]]  for i,x in enumerate(nme_connect_res)]
+    #for i in nme_connect: print(i)
+    connects=[ace_connect,nme_connect]
+    
+    return connects
+    
+    
+            
+                            

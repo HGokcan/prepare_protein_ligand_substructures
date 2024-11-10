@@ -144,6 +144,8 @@ class biopython_tools():
         
         resn=[r for r in resid_list if (r.get_resname() not in caps and r.get_resname() in full_protein_residues2)]
         ligres=[r for r in resid_list if (r.get_resname() not in full_protein_residues)]
+        
+        cyx_resids=[r for r in resid_list if (r.get_resname().split()=='CYX')]
 
         mainsel=[ligres[0] for i,r in enumerate(resid_list) if(r.get_resname() not in full_protein_residues and len(ligres)!=0) ]        
  
@@ -154,37 +156,44 @@ class biopython_tools():
                if(r.get_resname() not in caps and r.get_resname() in full_protein_residues2):
        
                   ftail=r.get_resname()+str(r.get_full_id()[3][1])
-
+                  
                   if(r.get_resname()=='CYX'):
                      cyx_res.append(r)
                      fcyx.append(r.get_resname()+str(r.get_full_id()[3][1]))
-          
+                     #print('fcyx',fcyx,file=sys.stdout , flush=True)
+                     
                   else:   
                      #complex
+                     #print('not cyx ftail',ftail.split('/')[-1],file=sys.stdout , flush=True)
                      if(len(ligres)!=0):
                         selres=[r]
                         selres.append(ligres[0])
                         
                         oname=self.inputf.split(spltxt)[0]+ftail+'_complex.pdb'
                         if(havewat): oname=self.inputf.split(spltxt)[0]+'_'+ftail+'_complex.pdb'
-                     
+                        #print('not cyx oname',oname.split('/')[-1],file=sys.stdout , flush=True) 
                         if(not os.path.exists(oname)):
                            io=PDBIO()
                            io.set_structure(structure)
                            io.save(oname, ResidueSelect(resids,selres))
                            if(os.path.exists(oname)): 
                               destf=mydir+'/'+oname.split('/')[-1]
-                              os.rename(oname,destf)
+                              #os.rename(oname,destf)
+                              shutil.move(oname,destf)
                               if(destf not in outpdbs): outpdbs.append(destf)
                         
                           
            if(len(cyx_res)>1):   
-              ftail='_'.join(fcyx)
-                   
+              ftail='-'.join(fcyx)
+   
               #complex
               if(len(ligres)!=0):
                  cyx_res.append(ligres[0])
+
+                 fresnames=self.inputf.split('/')[-1].split('.')[0].split('_')[-1].split('-')
+                 if(len(fresnames)==2): spltxt=ftail
                  oname=self.inputf.split(spltxt)[0]+ftail+'_complex.pdb'
+
                  if(havewat): oname=self.inputf.split(spltxt)[0]+'_'+ftail+'_complex.pdb'
 
                  if(not os.path.exists(oname)):
@@ -193,7 +202,8 @@ class biopython_tools():
                     io.save(oname, ResidueSelect(resids,cyx_res)) 
                     if(os.path.exists(oname)): #outpdbs.append(oname)  
                         destf=mydir+'/'+oname.split('/')[-1]
-                        os.rename(oname,destf)
+                        #os.rename(oname,destf)
+                        shutil.move(oname,destf)
                         if(destf not in outpdbs): outpdbs.append(destf) 
                                        
            #Now cap them  
@@ -203,14 +213,16 @@ class biopython_tools():
                otmp,cap_run_success,conn=capper.run()  
                if(cap_run_success):             
                    self.wrt_connect(otmp,connects=conn)
-                   os.rename(otmp,pdbout)
+                   #os.rename(otmp,pdbout)
+                   shutil.move(otmp,pdbout)
                    capped_pdbs.append(pdbout)
                else:
-                   print('Error: capping unsuccessful for substructure: %s'%(pdbout.split('/')[-1]),file=sys.stdout , flush=True)
+                   print('    Error: capping unsuccessful for substructure: %s'%(pdbout.split('/')[-1]),file=sys.stdout , flush=True)
                    os.remove(pdbout)
                    
         destf=mydir+'/'+self.inputf.split('/')[-1]+'.pdb'
-        os.rename(self.inputf+'.pdb',destf)
+        #os.rename(self.inputf+'.pdb',destf)
+        shutil.move(self.inputf+'.pdb',destf)
         capped_pdbs.append(destf)
         
         folder=self.inputf.split('/')[-1].split('_complex')[0] 
@@ -231,7 +243,101 @@ class biopython_tools():
         
         return  resids,resid_list,rnames,rchain,rnums
 
+    def repl_if_single_aa(self,structure,pdbin):
     
+        full_protein_residues3=['ALA', 'ASN', 'CYS', 'CYX', 'CYM', 
+                                'GLU', 'GLH', 'HIS', 'HIE', 'HID',
+                                'HIP', 'LEU', 'MET', 'PRO', 'THR', 
+                                'TYR', 'ARG', 'ASP', 'ASH', 'GLN', 
+                                'GLY', 'ILE', 'LYS', 'LYN', 'PHE', 
+                                'SER', 'TRP', 'VAL']
+                           
+        resids = structure.get_residues()
+        resid_list=list(resids)
+        resid_prot=[r for r in resid_list if r.get_resname().strip()!='HOH']
+        
+        pdbout=pdbin.split('.')[0]+'_not_solv.pdb'
+        io=PDBIO()
+        io.set_structure(structure)
+        io.save(pdbout, ResidueSelect(resids,resid_prot))
+        
+        pdbparser = PDBParser(PERMISSIVE=1, QUIET=1)
+        structure = pdbparser.get_structure("structure", pdbout)
+        resids = structure.get_residues()       
+        resid_list=list(resids)
+        #resid_prot=[r for r in resid_list if r.get_resname().strip()!='HOH']
+        
+        sep_res_info=[]
+        for i,r in enumerate(resid_list):
+            #print(i,r.get_resname().strip(),int(r.get_full_id()[3][1]),r.get_full_id()[2])
+            rno=int(r.get_full_id()[3][1])
+            rch=r.get_full_id()[2]
+            rn=r.get_resname().strip()
+            rinfo=[rno,rch]
+            rinfo_prev=['','']
+            rinfo_next=['','']
+        
+            if(i!=0):
+               rinfo_prev=[rno-1,rch]
+               rprev=resid_list[i-1]
+               rprevno=int(rprev.get_full_id()[3][1])
+               rprevch=rprev.get_full_id()[2]     
+               rprevn=rprev.get_resname().strip()
+               rprevinfo=[rprevno,rprevch] 
+               rprev_aa=True
+               if(rprevn.strip() not in full_protein_residues3): rprev_aa=False
+            else:  
+               rprevinfo=['',''] 
+               rprev_aa=False
+                  
+            if( i<(len(resid_list)-1) ):
+               rinfo_next=[rno+1,rch]
+               rnext=resid_list[i+1]
+               rnextno=int(rnext.get_full_id()[3][1])
+               rnextch=rnext.get_full_id()[2]   
+               rnextn=rnext.get_resname().strip()
+               rnextinfo=[rnextno,rnextch] 
+               rnextn_aa=True
+               if(rnextn.strip() not in full_protein_residues3): 
+                  rnextn_aa=False
+                  rnextinfo=['','']
+           
+            else: rnextn_aa=False
+                 
+            if rn in full_protein_residues3: 
+                if rinfo_prev!=rprevinfo and rinfo_next!=rnextinfo:
+                   rinfo=[rn,str(rno),rch]
+                   sep_res_info.append(rinfo)
+        
+       
+        if(len(sep_res_info)!=0):
+           file = open(pdbin, "r")
+           lines = file.readlines()
+           file.close()
+           newlines=[]  
+           for l in lines: 
+              lrno=l[22:26].strip() 
+              nl=l
+              for s in sep_res_info:
+                  x=s[0]
+                  y=s[1]
+                  z=s[2]
+                  
+                  if (x in l and y==lrno and z in l):
+                      nl=l.replace(x,'UNK')
+                      #print(nl)
+                    
+              newlines.append(nl)    
+             
+           file = open(pdbin, "w")
+           file.writelines(newlines)
+           file.close()    
+        
+        os.remove(pdbout)
+        
+        structure = pdbparser.get_structure("structure", pdbin)
+        return structure
+        
     def save_pdb(self,structure,sel_res=None):
     
         pdbout=os.path.join(self.pdbpath,self.inputf+'.pdb')
@@ -258,6 +364,10 @@ class biopython_tools():
         #inpdbfile=os.path.join(pdbout)
         inpdbfile=os.path.join(self.pdbpath,self.inputf+".pdb")
         structure = pdbparser.get_structure("structure", inpdbfile)
+        
+        structure=self.repl_if_single_aa(structure,inpdbfile)
+        
+        
         return structure
                         
     def parse_mmcif(self):
@@ -270,9 +380,10 @@ class biopython_tools():
         
         if self.save2pdb:
            pdbout=self.save_pdb(structure)
-           self.inputf=pdbout.split('/')[-1].split('.')[0]
-           structure=self.parse_pdb()
-               
+           structure=self.repl_if_single_aa(structure,pdbout)
+           
+           #self.inputf=pdbout.split('/')[-1].split('.')[0]
+           #structure=self.parse_pdb()
         
         return structure
              
@@ -296,7 +407,8 @@ class biopython_tools():
            io = MMCIFIO()
            io.set_structure(structure)
            io.save(cifout, ResidueSelect(resids,binding_site_res))
-           os.rename(cifout,outdir+'/'+cifout) #move file
+           #os.rename(cifout,outdir+'/'+cifout) #move file
+           shutil.move(cifout,outdir+'/'+cifout) #move file
            outf=outdir+'/'+cifout
         else:    
            #save pdb file for only selected residues
@@ -304,7 +416,8 @@ class biopython_tools():
            io=PDBIO()
            io.set_structure(structure)
            io.save(pdbout, ResidueSelect(resids,binding_site_res))           
-           os.rename(pdbout,outdir+'/'+pdbout) #move file
+           #os.rename(pdbout,outdir+'/'+pdbout) #move file
+           shutil.move(pdbout,outdir+'/'+pdbout) #move file
            outf=outdir+'/'+pdbout
            
            

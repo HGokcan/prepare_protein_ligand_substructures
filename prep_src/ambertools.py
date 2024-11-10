@@ -1,4 +1,4 @@
-import sys,os
+import sys,os,shutil
 import subprocess as sp
 from parmed.tools import addPDB,parmout
 from parmed.amber import AmberParm
@@ -53,7 +53,8 @@ class prep_w_amber():
        
        outfiles=['P.top','P.rst']
        
-       if(not os.path.exists('P.rst')): os.rename('tleap.log',opdbf.split('.')[0]+'_tleap.log')
+       #if(not os.path.exists('P.rst')): os.rename('tleap.log',opdbf.split('.')[0]+'_tleap.log')
+       if(not os.path.exists('P.rst')): shutil.move('tleap.log',opdbf.split('.')[0]+'_tleap.log')
        
        if os.path.exists("tleap.in"): os.remove('tleap.in')
        if os.path.exists("tleap.log"): os.remove('tleap.log') 
@@ -123,7 +124,8 @@ class prep_w_amber():
        apdb='ambpdb -ext -p protein2.top -c P.rst > protein.pdb'
        p=sp.call(apdb,shell=True)
        
-       os.rename('protein.pdb',self.inpdb)
+       #os.rename('protein.pdb',self.inpdb)
+       shutil.move('protein.pdb',self.inpdb)
        #print(self.inpdb,opdbf)
        
        #clean thing up

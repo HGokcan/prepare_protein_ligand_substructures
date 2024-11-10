@@ -63,12 +63,18 @@ if __name__ == '__main__':
        log_file = open(settings.log,"w")
        sys.stdout = log_file 
     
+       #print('settings.mindir',settings.mindir,file=sys.stdout , flush=True)
+       #print('settings.binding_site_pdbdir',settings.binding_site_pdbdir,file=sys.stdout , flush=True)
+       #print('settings.substructdir',settings.substructdir,file=sys.stdout , flush=True)
+       #print('settings.outdir',settings.outdir,file=sys.stdout , flush=True)
        prepper=extract_substructure(settings.injson,
                                     inpath=settings.inpath,
                                     protonate=settings.protonate,
-                                    final_out=settings.outdir,
                                     input_type=settings.intype,
                                     mindir=settings.mindir,
+                                    substructdir=settings.substructdir,
+                                    binding_site_pdbdir=settings.binding_site_pdbdir,
+                                    final_outdir=settings.outdir,
                                     debug=settings.debug)
        prepper.run()
  

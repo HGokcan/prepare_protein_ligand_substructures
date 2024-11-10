@@ -8,6 +8,7 @@ import shutil
 #from cap_w_pymol import cap_w_pymol
 from biopython_tools import biopython_tools
 from prepare_complex import prepare_protein
+from utils import check_covalent
 
 full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM', 
                        'GLU', 'GLH', 'HIS', 'HIE', 'HID',
@@ -16,15 +17,20 @@ full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM',
                        'GLY', 'ILE', 'LYS', 'LYN', 'PHE', 
                        'SER', 'TRP', 'VAL', 'NME', 'ACE',
                        'HOH','WAT']
-
+                                    
+                                    
 class extract_substructure():
     def __init__(self, injson,outdir=None,
                        otype='pdb',
                        inpath=None,
                        protonate=False,
-                       final_out='final_substructures',
                        input_type='cif',
                        mindir='minimized_fragments',
+                       substructdir='substructures',
+                       binding_site_pdbdir='binding_site_pdbs',
+                       final_outdir='final_substructures',
+                       
+                       
                        debug=False):
                        
         self.injson=injson
@@ -34,11 +40,20 @@ class extract_substructure():
         
         self.filtered=False
         self.cutoff=5.0
-        if outdir is None:
-           outdir='binding_site_pdbs'
-           if not os.path.exists(outdir): os.mkdir(outdir)
-           
-        self.outdir=outdir
+        
+        self.final_outdir=final_outdir
+        if(not os.path.exists(self.final_outdir)): os.mkdir(self.final_outdir)
+                 
+                 
+        self.mindir=mindir
+        if(not os.path.exists(self.mindir)): os.mkdir(self.mindir)
+        
+        self.substructdir=substructdir
+        if(not os.path.exists(self.substructdir)): os.mkdir(self.substructdir)
+         
+        self.binding_site_pdbdir=binding_site_pdbdir
+        if(not os.path.exists(self.binding_site_pdbdir)): os.mkdir(self.binding_site_pdbdir)
+        
         
         if(inpath is None):
            print('please provide path for input files with inpath',file=sys.stdout , flush=True)
@@ -49,14 +64,14 @@ class extract_substructure():
         self.otype=otype
         self.protonate=protonate
         self.debug=debug
-        self.final_out=final_out
-        if(not os.path.exists(self.final_out)): os.mkdir(self.final_out)
+        
+       
         self.input_type=input_type
-        self.mindir=mindir
+        
            
 
     def save_filtered(self):
-      savedir=self.final_out 
+      savedir=self.final_outdir 
       new_json_name=self.injson.split('/')[-1].split('.')[0]+"_filtered.json" 
       new_json=os.path.join(savedir,new_json_name)
        
@@ -97,13 +112,14 @@ class extract_substructure():
         _c=[y[2] for y in sites]
         _aa=[int(y[0]) for y in disulf_sites]
         _bb=[y[1] for y in disulf_sites]
-        
-        bdiff=[i for i,c in enumerate(_bb) if c not in _b ] 
+
+        bdiff=[c for i,c in enumerate(_bb) if c not in _b ] 
         chains=_b
+
         if(len(bdiff)>0): 
             chains.extend(bdiff)
         ch_types=list(np.sort(list(set(chains))))
-      
+
         _anew=[]
         _bnew=[]
         _cnew=[]  
@@ -163,7 +179,7 @@ class extract_substructure():
             if(resnames[nidx]=='CYS'):
                maincys=[str(resid_list[nidx].get_full_id()[3][1]),resid_list[nidx].get_full_id()[2],resid_list[nidx].get_resname()]   
                cysres=resid_list[nidx]
-               
+
                coord0= [atom.coord for atom in cysres if atom.get_name()=='SG'][0]
                for i,r in enumerate(cys_resids):
                    if(r!=cysres):
@@ -250,7 +266,7 @@ class extract_substructure():
             prev=21 x=24 space=3 add x-1=23,x-2=22
             prev=21 x=25 space=4 add x-1=24,x-2=23,x-3=22
             '''
-            #print('y',y,'z',z,file=sys.stdout , flush=True)
+
             if(i!=0 and int(x) in rnums and z!='HOH'):
                 space=int(x)-prev_res
                  
@@ -308,8 +324,6 @@ class extract_substructure():
                
                if(_rprev not in sites): sites.append(_rprev)
                if(_rnext not in sites): sites.append(_rnext)   
-        
-        #print('missing_residue',missing_residue)
         
         return sites,missing_residue
                         
@@ -485,8 +499,10 @@ class extract_substructure():
              
           print("PDBID: %s"%(pdbid),file=sys.stdout , flush=True)
           
-          if(os.path.exists(inpdbfile) and pdbid not in finished_list):
+
           
+          if(os.path.exists(inpdbfile) and pdbid not in finished_list):
+             
              if(self.input_type=='cif'):
                 # Parse the mmCIF file
                 parser=biopython_tools(pdbid,pdbpath=self.pdbpath,save2pdb=True)
@@ -506,72 +522,81 @@ class extract_substructure():
                 site_name=key
                 
                 ligname=site_name.split('_')[0]
-                lig_exists=True
-                if(site_name not in sites_in_struct):
-                    lig_exists=False
-                
-                #I dont want to extract amino-acid as organics
-                if ligname not in full_protein_residues and lig_exists:
+                iscovalent=False
+                if(self.input_type=='cif'):
+                   iscovalent=check_covalent(self.pdbpath+'/'+pdbid+'.cif',ligname)
+                   if(iscovalent):
+                      print(' Ligand %s is covalently bound. Skipping site %s.'%(ligname,site_name),file=sys.stdout , flush=True)
+               
+                if(not iscovalent):
+                   lig_exists=True
+                   if(site_name not in sites_in_struct):
+                       lig_exists=False
                    
-                   #ligand/ion information from json dict
-                   ligno,ligch,lidx=self.get_liginfo(val,rnums,rchain) 
-                   r_indices=lidx
-                   
-                   if self.debug: 
-                      print('\n',file=sys.stdout , flush=True)
-                      print('    %s\n'%("~"*50),file=sys.stdout , flush=True)
-                      print('    Getting site info for: %s \n'%(key),file=sys.stdout , flush=True)
-                
-                   #information from json dict for residues that interacts with the ligand above
-                   _a,_b,_c=self.get_siteinfo(val,rnums,rchain,resid_list,lidx,ligname)
-                   
-                   if(_a is None and _b is None and _c is None): 
-                      print("Missing residue in %s for site %s"%(pdbid,key),file=sys.stdout , flush=True)
-                      missing_residue=True
-                   
-                   if(_a is not None and _b is not None and _c is not None):
+                   #I dont want to extract amino-acid as organics
+                   if ligname not in full_protein_residues and lig_exists:
                       
-                      r_indices2=_a
-                      include_site_idx=_b
-                      disulf_pairs=_c
-                      r_indices.extend(r_indices2)
-                   
-                   
-                      #update json data if necessary
-                      if( (len(r_indices)-1) != len(val['binding_site'])):
-
-                         json_sites_list=[x for j,x in enumerate(val['binding_site']) if x in include_site_idx]
-                         self.json_data[k][key]['binding_site']= json_sites_list
-                         self.filtered=True
-
-                      saveinp=[resid_list,r_indices,resids,structure,pdbid,site_name,self.otype,self.outdir]
-                      saver=biopython_tools(inputf=saveinp)
-                      outf=saver.save_out()
-                
-                      if self.debug:
-                         tmpres=[resid_list[i] for i in r_indices]
-                         for tmp in tmpres: 
-                             print('      %6s %3s %5s'%(tmp.get_full_id()[3][1],tmp.get_full_id()[2],tmp.get_resname()),file=sys.stdout , flush=True)
+                      #ligand/ion information from json dict
+                      ligno,ligch,lidx=self.get_liginfo(val,rnums,rchain) 
+                      r_indices=lidx
+                      
+                      if self.debug: 
                          print('\n',file=sys.stdout , flush=True)
-                
-                      if self.protonate:
-                         #print('protonating',outf)
-                         prot_prepper=prepare_protein(outf,disulfs=disulf_pairs,ligname=ligname,mindir=self.mindir)
-                         charges,onlylig,noligfound,have_problem,_odir1,charges_min=prot_prepper.run()
-
+                         print('    %s\n'%("~"*50),file=sys.stdout , flush=True)
+                         print('    Getting site info for: %s \n'%(key),file=sys.stdout , flush=True)
+                   
+                      #information from json dict for residues that interacts with the ligand above
+                      _a,_b,_c=self.get_siteinfo(val,rnums,rchain,resid_list,lidx,ligname)
+                      
+                      if(_a is None and _b is None and _c is None): 
+                         print("Missing residue in %s for site %s"%(pdbid,key),file=sys.stdout , flush=True)
+                         missing_residue=True
+                      
+                      if(_a is not None and _b is not None and _c is not None):
+                         
+                         r_indices2=_a
+                         include_site_idx=_b
+                         disulf_pairs=_c
+                         r_indices.extend(r_indices2)
+                      
+                      
+                         #update json data if necessary
+                         if( (len(r_indices)-1) != len(val['binding_site'])):
+                   
+                            json_sites_list=[x for j,x in enumerate(val['binding_site']) if x in include_site_idx]
+                            self.json_data[k][key]['binding_site']= json_sites_list
+                            self.filtered=True
+                   
+                         saveinp=[resid_list,r_indices,resids,structure,pdbid,site_name,self.otype,self.binding_site_pdbdir]
+                         saver=biopython_tools(inputf=saveinp)
+                         outf=saver.save_out()
+                   
                          if self.debug:
-                            if(onlylig or noligfound):
-                               print('   Error handling site %s'%(site_name),file=sys.stdout , flush=True)
-                         if(len(list(charge_dict.keys()))==0):
-                            charge_dict=charges
-                         else:
-                            charge_dict.update(charges)  
-
-                         if(len(list(charge_dict_min.keys()))==0):
-                            charge_dict_min=charges_min
-                         else:
-                            charge_dict_min.update(charges_min) 
-
+                            tmpres=[resid_list[i] for i in r_indices]
+                            for tmp in tmpres: 
+                                print('      %6s %3s %5s'%(tmp.get_full_id()[3][1],tmp.get_full_id()[2],tmp.get_resname()),file=sys.stdout , flush=True)
+                            print('\n',file=sys.stdout , flush=True)
+                   
+                         if self.protonate:
+                            
+                            prot_prepper=prepare_protein(outf,disulfs=disulf_pairs,ligname=ligname,
+                                                         outdir=self.final_outdir,
+                                                         mindir=self.mindir,
+                                                         substructdir=self.substructdir)
+                            charges,onlylig,noligfound,have_problem,_odir1,charges_min=prot_prepper.run()
+                   
+                            if self.debug:
+                               if(onlylig or noligfound):
+                                  print('   Error handling site %s'%(site_name),file=sys.stdout , flush=True)
+                            if(len(list(charge_dict.keys()))==0):
+                               charge_dict=charges
+                            else:
+                               charge_dict.update(charges)  
+                   
+                            if(len(list(charge_dict_min.keys()))==0):
+                               charge_dict_min=charges_min
+                            else:
+                               charge_dict_min.update(charges_min) 
 
 
        if self.protonate:
@@ -592,20 +617,21 @@ class extract_substructure():
         if(self.filtered): 
             new_jsonf=self.save_filtered()
             #if(os.path.exists(new_jsonf)):
-            #   destf=os.path.join(self.final_out,new_jsonf)
+            #   destf=os.path.join(self.final_outdir,new_jsonf)
             #   os.rename(new_jsonf,destf)
         
+        """
         #now move directories
-        srcdir=self.outdir #'binding_site_pdbs'
-        shutil.move(srcdir,self.final_out)
+        srcdir=self.binding_site_pdbdir #'binding_site_pdbs'
+        shutil.move(srcdir,self.final_outdir)
            
         if(_odir1 is not None):
-            shutil.move(_odir1,self.final_out)
+            shutil.move(_odir1,self.final_outdir)
     
         if(self.mindir is not None):
-            shutil.move(self.mindir,self.final_out)
+            shutil.move(self.mindir,self.final_outdir)
     
-    
+        """    
 
     
     

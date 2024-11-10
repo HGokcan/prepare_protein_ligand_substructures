@@ -246,7 +246,8 @@ class titrate_resids():
                     leaper=prep_w_amber(pdb)
                     leap_success=leaper.run()
                     if(leap_success):
-                       os.rename(pdb,outpdbf)
+                       #os.rename(pdb,outpdbf)
+                       shutil.move(pdb,outpdbf)
                        newmolf=outpdbf                                       
                        if(os.path.exists(newmolf)):  newfiles.append(newmolf)
                            
@@ -309,14 +310,16 @@ class titrate_resids():
                       
             if(len(cyxres)!=0):
                 self.get_cyx_connect(opdb) #add connect to pdb 
-                os.rename(opdb,self.outdir+'/'+opdb.split('/')[-1])
+                #os.rename(opdb,self.outdir+'/'+opdb.split('/')[-1])
+                shutil.move(opdb,self.outdir+'/'+opdb.split('/')[-1])
                 newmolf=self.outdir+'/'+opdb.split('/')[-1]                
                 newfiles.append(newmolf)
                 
             if os.path.exists(opdb):
                ores=[x[:3] for x in opdb_res]
                if('HIS' not in ores):        
-                  os.rename(opdb,self.outdir+'/'+opdb.split('/')[-1])
+                  #os.rename(opdb,self.outdir+'/'+opdb.split('/')[-1])
+                  shutil.move(opdb,self.outdir+'/'+opdb.split('/')[-1])
                   newmolf=self.outdir+'/'+opdb.split('/')[-1]
                   newfiles.append(newmolf)
 

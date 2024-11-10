@@ -43,7 +43,7 @@ class run_settings():
         if('intype' in config.keys()): self.intype=config['intype']    
         if('indir' in config.keys()): self.inpath=config['indir']                   
         if('injson' in config.keys()): self.injson=config['injson']          
-        if('outdir' in config.keys()): self.outdir=config['outdir']         
+               
         if('protonate' in config.keys()): self.protonate=config['protonate']         
         if('debug' in config.keys()): self.debug=config['debug']        
         if('infile' in config.keys()): self.infile=config['infile']          
@@ -51,8 +51,29 @@ class run_settings():
         if('outjson' in config.keys()): self.outjson=config['outjson']
         if('outpdbdir' in config.keys()): self.outpdbdir=config['outpdbdir']
         if('logfile' in config.keys()): self.log=config['logfile']
-        if('mindir' in config.keys()): self.mindir=config['mindir']        
         
+        
+        if('outdir' in config.keys()): self.outdir=config['outdir']  
+        if('mindir' in config.keys()): 
+           mindir=config['mindir']
+        else:
+           mindir='minimized_fragments'   
+        self.mindir=os.path.join(self.outdir,mindir)
+                   
+        if('substructdir' in config.keys()): 
+           substructdir=config['substructdir']
+        else:
+           substructdir='substructures'   
+        self.substructdir=os.path.join(self.outdir,substructdir)
+        
+        if('binding_site_pdbs' in config.keys()): 
+           binding_site_pdbdir=config['binding_site_pdbs']
+        else:
+           binding_site_pdbdir='binding_site_pdbs'   
+        self.binding_site_pdbdir=os.path.join(self.outdir,binding_site_pdbdir)
+        
+                
+                   
         if('inpdb' in config.keys()): 
            pdbs=config['inpdb']
            if(type(pdbs)==str): self.inpdbs=[pdbs]

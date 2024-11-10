@@ -107,8 +107,8 @@ class fetch_json_mmcif():
             if('DOCTYPE html SYSTEM' not in text):
                  open(fname , 'wb').write(r.content)
                  if(not os.path.exists(self.pdb_outdir)): os.mkdir(self.pdb_outdir)
-                 os.rename(fname,self.pdb_outdir+'/'+fname)
-                 
+                 #os.rename(fname,self.pdb_outdir+'/'+fname)
+                 shutil.move(fname,self.pdb_outdir+'/'+fname)
             else:
                  return False
         except: 

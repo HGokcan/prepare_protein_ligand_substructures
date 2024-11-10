@@ -23,6 +23,7 @@ class prepare_protein():
     def __init__(self, inpdb,ligname=None,
                        outdir=None,
                        mindir='minimized_fragments',
+                       substructdir='substructures',
                        disulfs=None):
                        
         self.inpdb=inpdb
@@ -33,12 +34,8 @@ class prepare_protein():
         self.prot_states={'ASP':'ASH','GLU':'GLH','LYS':'LYN',
                           'HIS':['HIE','HID','HIP'],
                           'CYS':'CYM'} #CYX for disulfide bridge, CYM for unprotonated
-                              
-        if(outdir is None):
-           if not os.path.exists('substructures'): os.mkdir('substructures')
-           self.outdir='substructures'
-        else:
-           self.outdir=outdir 
+            
+        self.substructdir= substructdir                     
 
         self.mindir=mindir
         if not os.path.exists(self.mindir): os.mkdir(self.mindir)
@@ -58,15 +55,13 @@ class prepare_protein():
        file.close()       
 
         
-    def replace_resname(self,infile,oldres=None,newres=None,remcap=False,newresno=None,connects=None):
-                
+    def replace_resname(self,infile,oldres=None,newres=None,remcap=False,newresno=None,connects=None,removeH=True):
+                   
        file = open(infile, "r")
        lines = file.readlines()
        file.close()
        new_lines = []
-       
-
-             
+       #print('infile',infile,file=sys.stdout , flush=True)
        #for line in cyx_sg:
        for ii,xx in enumerate(self.disulfs):
            #SSBOND   1 CYS A   26    CYS A   84
@@ -84,9 +79,10 @@ class prepare_protein():
            
            lastl=line.strip().split()[-1].strip()
            
-           if(lastl!='H' and 'OXT' not in line and 'END' not in line and 'MASTER' not in line):
+           if('OXT' not in line and 'END' not in line and 'MASTER' not in line):
+             if((removeH and lastl!='H') or (not removeH)):
            
-              if(not remcap):
+               if(not remcap):
                  nline=line
                  if('CH3 NME' in line):
                       nline=line.replace('CH3 NME', 'C   NME')
@@ -102,12 +98,8 @@ class prepare_protein():
                       else:   
                          nline=line.replace(oldres, newres)      
                  new_lines.append(nline)
-                 
-
-                     
-                    
-                      
-              else:
+   
+               else:
                  if('NME' not in line and 'ACE' not in line and 'END' not in line):
                     nline=line
                     new_lines.append(nline)
@@ -132,11 +124,11 @@ class prepare_protein():
               aidx=[l.strip().split()[1] for l in new_lines if aceline in l][0]
               ridx=[l.strip().split()[1] for l in new_lines if resline in l][0]
               conr='CONECT  %3s  %3s\n'%(str(aidx),str(ridx))
-              #print(conr)
               new_lines.append(conr)
               con_rec.append(conr)
 
           for nme in nme_conn:
+              
               nmen=nme[0]
               resncon=nme[1]
               resicon=nme[2]
@@ -144,14 +136,14 @@ class prepare_protein():
               #ATOM      1  C   ACE I   8
               #ATOM      7  N   SER I   9
               nmeline='N   NME %s%4s'%(connch,nmen)
+              #print('nmeline',nmeline,file=sys.stdout , flush=True)
               resline='C   %3s %s%4s'%(resncon,connch,resicon)
+              #print('resline',resline,file=sys.stdout , flush=True)
               aidx=[l.strip().split()[1] for l in new_lines if nmeline in l][0]
               ridx=[l.strip().split()[1] for l in new_lines if resline in l][0]
               conr='CONECT  %3s  %3s\n'%(str(aidx),str(ridx))
-              #print(conr)
               con_rec.append(conr)
-              new_lines.append(conr)
-                            
+              new_lines.append(conr)                         
 
        new_lines.append('END\n')
                      
@@ -163,18 +155,24 @@ class prepare_protein():
 
        substructures=[]
        inpf=mainpdb.split('/')[-1].split('.')[0]
-       inpt=mainpdb.split('/')[0]
+       #print('inpf',inpf,file=sys.stdout , flush=True)
+       #inpt=mainpdb.split('/')[0]
+       inpt=mainpdb.split(inpf)[0]
        parser=biopython_tools(inpf,pdbpath=inpt)
        structure=parser.parse_pdb()
        res_reader=biopython_tools(structure)
        resids,resid_list,rnames,rchain,rnums=res_reader.get_resid_info()
        
-       resid_list_pair=[[rr.get_full_id()[3][1],rr.get_full_id()[2]] for i,rr in enumerate(resid_list)]
+       tmp=[[rr.get_full_id()[3][1],rr.get_full_id()[2]] for i,rr in enumerate(resid_list)]#residue number
 
+       resid_list_pair=[[rr.get_full_id()[3][1],rr.get_full_id()[2]] for i,rr in enumerate(resid_list)]
+       rcys=[[rr.get_full_id()[3][1],rr.get_full_id()[2]] for i,rr in enumerate(resid_list) if rr.get_resname()=='CYS']#residue number
+       
        ace_idx=[i for i,r in enumerate(resid_list) if r.get_resname()=='ACE']
        nme_idx=[i for i,r in enumerate(resid_list) if r.get_resname()=='NME']
        wat_idx=[r for i,r in enumerate(resid_list) if (r.get_resname()=='HOH' or r.get_resname()=='WAT')]
-       
+       #print('ace_idx',ace_idx,file=sys.stdout , flush=True)
+       #print('nme_idx',nme_idx,file=sys.stdout , flush=True)
        split_list=[]
        name_list=[]
        name_list2=[]
@@ -204,6 +202,7 @@ class prepare_protein():
                       
                       addidx=resid_list_pair.index(_ds2)
                       rno_list.append(resid_list[addidx])
+                  
 
                   if(_ds2 in rcys): 
                       addidx=resid_list_pair.index(_ds1)
@@ -216,7 +215,7 @@ class prepare_protein():
            for x in rno_list:
                xname=x.get_resname()
                xpair=[str(x.get_full_id()[3][1]),x.get_full_id()[2],xname]
-
+               #print('xpair',xpair,file=sys.stdout , flush=True)
                for a in self.disulfs: 
                    if xpair in a: 
                       xname='CYX'
@@ -240,27 +239,51 @@ class prepare_protein():
        for i,rl in enumerate(split_list):
 
            tailf='-'.join(name_list2[i])
-           pdbp=mainpdb.split('/')[0]
+           
+           #pdbp=mainpdb.split('/')[0]
            pdbn=mainpdb.split('/')[-1].split('.')[0]+'_'+tailf
-                   
+           pdbp= mainpdb.split(mainpdb.split('/')[-1].split('.')[0])[0]     
            saver=biopython_tools(inputf=pdbn,pdbpath=pdbp)
            saveinp=[resids,rl]
+
            pdbout=saver.save_pdb(structure,sel_res=saveinp)    
-               
+           #shutil.copy(pdbout,pdbout.split('.')[0]+'_after_split.pdb')    
            cap_run_success=True
            #if we had disulfides we need to add caps again
            if(self.disulfs is not None and 'CYX' in name_list[i]):
-               self.replace_resname(pdbout,remcap=True) #remove H atoms
+               tailfres=pdbout.split('/')[-1].split('.')[0].split('CYX')[-1]
+               headpdb=pdbout.split('CYX')[0] #6we3_EDO_1904_A_CYX1618.pdb
+
+               #print(x,file=sys.stdout , flush=True)
+               #print('pdbout',pdbout.split('/')[-1],file=sys.stdout , flush=True)
+               #print('tailfres',tailfres,file=sys.stdout , flush=True)
+               #print('headpdb',headpdb.split('/')[-1],file=sys.stdout , flush=True)
+               #print('self.disulfs',self.disulfs,file=sys.stdout , flush=True)
+               _aaa=['CYX'+dx[0][0]+'-CYX'+dx[1][0] for i,dx in enumerate(self.disulfs) for j,y in enumerate(dx) if tailfres in y]
+               #print('_aaa',_aaa,file=sys.stdout , flush=True)               
+               if(len(_aaa)!=0):
+                  myrealn=_aaa[0] #['CYX'+dx[0][0]+'-CYX'+dx[1][0] for i,dx in enumerate(self.disulfs) for j,y in enumerate(dx) if tailfres in y][0]
+                  newcyxpdb=headpdb+myrealn+'.pdb'
+                  shutil.move(pdbout,newcyxpdb)
+                  pdbout=newcyxpdb
+               
+               #else: myrealn='CYX'+tailfres
+
+               #print('pdbout',pdbout,file=sys.stdout , flush=True)
+               self.replace_resname(pdbout,oldres='CYS',newres='CYX',remcap=True,removeH=False) #remove H atoms
+
                capper=cap_w_pymol(inpdb=pdbout)
                otmp,cap_run_success,conn=capper.run()
-               
+
                if(cap_run_success):
                   #update connectivity for caps
-                  self.replace_resname(otmp,remcap=False,connects=conn)
-                  os.rename(otmp,pdbout)
+                  self.replace_resname(otmp,remcap=False,connects=conn,removeH=False)
+                  shutil.move(otmp,pdbout)
+
                else:
-                  print('Error: capping unsuccessful for substructure with CYX: %s'%(pdbout.split('/')[-1]),file=sys.stdout , flush=True)
-           if(cap_run_success):
+                  print('    Error: capping unsuccessful for substructure with CYX: %s'%(pdbout.split('/')[-1]),file=sys.stdout , flush=True)
+           if(cap_run_success and pdbout not in substructures):
+              #print('pdbout1',pdbout.split('/')[-1],file=sys.stdout , flush=True)
               substructures.append(pdbout)
 
        
@@ -279,28 +302,26 @@ class prepare_protein():
            capper=cap_w_pymol(self.inpdb)
            inputFile,cap_run_success,connects=capper.run()
            
+           #shutil.copy(inputFile,inputFile.split('.')[0]+'_after_replace.pdb')           
            
            if not cap_run_success: 
-              print('Error: capping unsuccessful for substructure %s'%(self.inpdb.split('/')[-1]),file=sys.stdout , flush=True)
-              return charges,False,True,have_problems,self.outdir, charges_min
-           #else:
-           #   ace_connects=connects[0]
-           #   nme_connects=connects[1]
-           #   for iace in ace_connects: print('ace-C with N',iace)
-           #   print('\n')
-           #   for inme in nme_connects: print('nme-N with C',inme)
-              
+              print('    Error: capping unsuccessful for substructure %s'%(self.inpdb.split('/')[-1]),file=sys.stdout , flush=True)
+              return charges,False,True,have_problems,self.substructdir, charges_min
+            
+           #print('inputFile',inputFile,file=sys.stdout , flush=True)   
+           #print('connects',connects,file=sys.stdout , flush=True)
+           #print('cap_run_success',cap_run_success,file=sys.stdout , flush=True)   
+           self.replace_resname(inputFile,remcap=False,connects=connects)
               
         else:
+           
            inputFile=self.inpdb
 
         if(inputFile is None):
-           return charges,False,True,have_problems,self.outdir, charges_min   
+           return charges,False,True,have_problems,self.substructdir, charges_min   
 
                  
         try:    
-           self.replace_resname(inputFile,remcap=False,connects=connects)
-           #shutil.copy(inputFile,inputFile.split('.')[0]+'_after_replace.pdb')
            
            oe_prepper=omega_tools(inpdb=inputFile,ligname=self.ligname,addH=True,debug=False)
            cplxFile,ligFile,onlylig,noligfound=oe_prepper.prep_prot()         
@@ -308,17 +329,15 @@ class prepare_protein():
            
         except:
            print('Error handling with omega for %s'%(inputFile),file=sys.stdout , flush=True) 
-           return charges,False,True,have_problems,self.outdir, charges_min  
+           return charges,False,True,have_problems,self.substructdir, charges_min  
                 
         
         if(os.path.exists(cplxFile) and not noligfound):
-           
            substructures=self.split_resid(cplxFile,splitlist=None)
-
            if(len(substructures)==0):
-               return charges,onlylig,noligfound,have_problems,self.outdir, charges_min
+               return charges,onlylig,noligfound,have_problems,self.substructdir, charges_min
                
-           titrater=titrate_resids(substructures,self.disulfs,self.outdir)
+           titrater=titrate_resids(substructures,self.disulfs,self.substructdir)
            newfiles=titrater.run()
 
            
@@ -334,18 +353,28 @@ class prepare_protein():
                
                #minimizer=rdkit_tools(inpdb=xnew,ligsdf=ligFile_new,
                #                      prevdir=x.split('/')[-2])
+               #print('inpdb',xnew,file=sys.stdout , flush=True)
                minimizer=xtb_gfnn(inpdb=xnew,ligsdf=ligFile_new,
                                   prevdir=x.split('/')[-2])
                                                        
-               minpdb=minimizer.run_min()    
+               minpdb=minimizer.run_min()  
+               if(self.disulfs is not None and os.path.exists(minpdb)):
+                  mincyx=[y[0] for x in self.disulfs for y in x if y[0] in minpdb]
+                  if(len(mincyx)!=0):
+                     self.replace_resname(minpdb,oldres='CYS',newres='CYX',remcap=False,removeH=False)
+                  #print('self.disulfs',self.disulfs,file=sys.stdout , flush=True)
+               #shutil.copy(minpdb,minpdb.split('.')[0]+'_after_min.pdb')
+               #print('minpdb',minpdb,file=sys.stdout , flush=True)  
                #we can remove original ligand sdf since we dont need now
                if(os.path.exists(ligFile_new)) : os.remove(ligFile_new)
                if(os.path.exists(xnew)) : os.remove(xnew)
                
                if(os.path.exists(minpdb)):
                   newfiles2=[]
-
-                  parser=biopython_tools(minpdb.split('.')[0])
+                  minpdbn=minpdb.split('.')[0]
+                  minpdbp=minpdb.split(minpdbn)[0]
+                  #parser=biopython_tools(minpdb.split('.')[0])
+                  parser=biopython_tools(minpdbn,pdbpath=minpdbp)
                   opdb,minsubdir=parser.split_res()
 
                   for oo in opdb:
@@ -370,11 +399,11 @@ class prepare_protein():
                                              
 
         if(not noligfound):
-           os.rename(ligFile,self.outdir+'/'+ligFile.split('/')[-1])
+           #os.rename(ligFile,self.substructdir+'/'+ligFile.split('/')[-1])
+           shutil.move(ligFile,self.substructdir+'/'+ligFile.split('/')[-1])
         
         
-        
-        return charges,onlylig,noligfound,have_problems,self.outdir, charges_min
+        return charges,onlylig,noligfound,have_problems,self.substructdir, charges_min
         
   
   
