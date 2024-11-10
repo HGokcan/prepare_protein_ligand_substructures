@@ -1,4 +1,4 @@
-import sys,os
+import sys,os,shutil
 from Bio.PDB.MMCIF2Dict import MMCIF2Dict
 from Bio.PDB import PDBParser
 
@@ -97,23 +97,101 @@ def check_covalent(infile,ligname):
                 
                 
    return iscovalent
-   
-def cap_connectivity(inpdb):     
-              
-    pdbparser = PDBParser(PERMISSIVE=1, QUIET=1)
-    structure = pdbparser.get_structure("structure", inpdb)
+  
+def check_cap_lig_nums(inpdb,structure):
+
     resids = structure.get_residues()
     resid_list=list(resids)
+    rnums=[int(r.get_full_id()[3][1]) for r in resid_list]
+    acenums=[int(r.get_full_id()[3][1]) for r in resid_list if r.get_resname()=='ACE']
+    nmenums=[int(r.get_full_id()[3][1]) for r in resid_list if r.get_resname()=='NME']
+    
+    new_ligrno=None
+    LIG=[r for r in resid_list if r.get_resname().strip() not in full_protein_residues and r.get_resname().strip()!='HOH']
+    #print('LIG',LIG,file=sys.stdout , flush=True)
+    if(len(LIG)!=0):
+       ligres=LIG[0]
+       ligname=ligres.get_resname().strip()
+       ligrno=int(ligres.get_full_id()[3][1])
+       ligresnumber=ligrno
+       exist_res=[x for x in acenums if x==int(ligrno)]
+       if(len(exist_res)>0):
+          largest_rno=max(rnums)
+          new_ligrno=largest_rno+1
+          ligresnumber=new_ligrno
+    
+    if(new_ligrno is not None):
+       print('    Ligand and a cap has same residue number',file=sys.stdout , flush=True)
+       print('      replacing ligand residue number from %d to %d in %s'%(ligrno,new_ligrno,inpdb.split('/')[-1]),file=sys.stdout , flush=True)
+       #shutil.copy(inpdb,inpdb.split('.')[0]+'_0.pdb')
+       file = open(inpdb, "r")
+       lines = file.readlines()
+       file.close()
+       newlines=[]
+       for l in lines:
+           nl=l
+           if(ligname in l):
+              lrno=l[22:26].strip()
+              nl=l.replace(lrno,str(new_ligrno))
+           newlines.append(nl)
+       
+       file = open(inpdb, "w")
+       file.writelines(newlines)
+       file.close() 
 
-    ace_connect_res=[ [resid_list[i+1],r] for i,r in enumerate(resid_list) if r.get_resname()=='ACE' ]
-    nme_connect_res=[ [resid_list[i-1],r] for i,r in enumerate(resid_list) if r.get_resname()=='NME']
+       pdbparser = PDBParser(PERMISSIVE=1, QUIET=1)
+       structure = pdbparser.get_structure("structure", inpdb)
+       resids = structure.get_residues()
+       resid_list=list(resids)
+       
+    
+
+    return  resids,resid_list,ligresnumber
+    
+          
+def cap_connectivity(inpdb):     
+              
+    #shutil.copy(inpdb,inpdb.split('.')[0]+"_conn_bef.pdb")          
+    pdbparser = PDBParser(PERMISSIVE=1, QUIET=1)
+    structure = pdbparser.get_structure("structure", inpdb)
+    
+    
+    resids,resid_list,ligresnumber=check_cap_lig_nums(inpdb,structure)
+     
+    ace_connect_res=[]          
+    for i,r in enumerate(resid_list) :
+        if r.get_resname()=='ACE':
+            if(resid_list[i+1].get_resname() in full_protein_residues):
+                rr=resid_list[i+1]  
+                #print('resid_list[i+1]',rr.get_resname(),rr.get_full_id(),file=sys.stdout , flush=True)
+            elif(resid_list[i+2].get_resname() in full_protein_residues):  
+                rr=resid_list[i+2]
+                #print('resid_list[i+2]',rr.get_resname(),rr.get_full_id(),file=sys.stdout , flush=True)
+            ace_connect_res.append([rr,r])    
+
+    nme_connect_res=[]          
+    for i,r in enumerate(resid_list) :
+        if r.get_resname()=='NME':
+            if(resid_list[i-1].get_resname() in full_protein_residues):
+                rr=resid_list[i-1]  
+                #print('resid_list[i-1]',rr.get_resname(),rr.get_full_id(),file=sys.stdout , flush=True)
+            elif(resid_list[i-2].get_resname() in full_protein_residues):  
+                rr=resid_list[i-2]
+                #print('resid_list[i-2]',rr.get_resname(),rr.get_full_id(),file=sys.stdout , flush=True)
+            nme_connect_res.append([rr,r])    
+                                                       
+    #ace_connect_res=[ [resid_list[i+1],r] for i,r in enumerate(resid_list) if r.get_resname()=='ACE' ]
+    #nme_connect_res=[ [resid_list[i-1],r] for i,r in enumerate(resid_list) if r.get_resname()=='NME']
 
     ace_connect=[ [str(x[1].get_full_id()[3][1]),x[0].get_resname(),str(x[0].get_full_id()[3][1]),x[0].get_full_id()[2]]  for i,x in enumerate(ace_connect_res)]
+    #for i in ace_connect: print('ace_connect',i,file=sys.stdout , flush=True)
     nme_connect=[ [str(x[1].get_full_id()[3][1]),x[0].get_resname(),str(x[0].get_full_id()[3][1]),x[0].get_full_id()[2]]  for i,x in enumerate(nme_connect_res)]
-    #for i in nme_connect: print(i)
+    #for i in nme_connect: print('nme_connect',i,file=sys.stdout , flush=True)
     connects=[ace_connect,nme_connect]
-    
-    return connects
+
+    #shutil.copy(inpdb,inpdb.split('.')[0]+"_conn_after.pdb") 
+        
+    return connects,ligresnumber
     
     
             

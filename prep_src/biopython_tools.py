@@ -210,7 +210,7 @@ class biopython_tools():
            for pdbout in  outpdbs:
 
                capper=cap_w_pymol(inpdb=pdbout)
-               otmp,cap_run_success,conn=capper.run()  
+               otmp,cap_run_success,conn,ligresnumber=capper.run()  
                if(cap_run_success):             
                    self.wrt_connect(otmp,connects=conn)
                    #os.rename(otmp,pdbout)

@@ -235,11 +235,11 @@ class cap_w_pymol():
         if(run_success and outpdb is not None):
           if(os.path.exists(outpdb)):
             #shutil.copy(outpdb,outpdb.split('.')[-1]+'_cap2.pdb')
-            connects=cap_connectivity(outpdb)
+            connects,ligresnumber=cap_connectivity(outpdb)
 
 
            
-        return outpdb,run_success,connects           
+        return outpdb,run_success,connects,ligresnumber           
         
         
         

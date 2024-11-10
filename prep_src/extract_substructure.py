@@ -578,7 +578,7 @@ class extract_substructure():
                             print('\n',file=sys.stdout , flush=True)
                    
                          if self.protonate:
-                            
+                            #print('outf',outf,file=sys.stdout , flush=True)
                             prot_prepper=prepare_protein(outf,disulfs=disulf_pairs,ligname=ligname,
                                                          outdir=self.final_outdir,
                                                          mindir=self.mindir,

@@ -22,7 +22,7 @@ full_protein_residues=['ALA', 'ASN', 'CYS', 'CYX', 'CYM',
     
 class xtb_gfnn():
     def __init__(self, inpdb=None, ligsdf=None,
-                 fmax=0.1,accuracy=2.0,
+                 fmax=0.1,accuracy=2.0,lig_resno=None,
                  prevdir='substructures',
                  debug=False):
                        
@@ -37,13 +37,16 @@ class xtb_gfnn():
             self.minpdb=inpdb.split('.')[0]+'_complex.pdb'  
         else:
             self.prot=None
-            print('RDKIT cannot read %s'%(prevdir+'/'+inpdb.split('/')[-1]))
+            print('    RDKIT cannot read %s'%(prevdir+'/'+inpdb.split('/')[-1]))
 
         if(ligsdf is not None):
              suppl = Chem.SDMolSupplier(ligsdf,removeHs=False)
              self.lig=suppl[0]             
              self.lign=ligsdf.split('/')[-1].split('_')[1]      #ligand 3-letter name
-             self.ligr=int(ligsdf.split('/')[-1].split('_')[2]) #ligand residue number
+             if(lig_resno is None):
+                self.ligr=int(ligsdf.split('/')[-1].split('_')[2]) #ligand residue number
+             else:
+                self.ligr=int(lig_resno)   
              self.ligch=ligsdf.split('/')[-1].split('_')[3]     #ligand chain id
 
         else:
@@ -51,7 +54,7 @@ class xtb_gfnn():
             self.lign='UNL'    
             self.ligr=1
             self.ligch='A'
-            print('RDKIT cannot read %s'%(prevdir+'/'+ligsdf.split('/')[-1]))
+            print('    RDKIT cannot read %s'%(prevdir+'/'+ligsdf.split('/')[-1]))
              
         self.rn_rno=[]
         self.chain_ids=[] 
@@ -77,7 +80,7 @@ class xtb_gfnn():
               Chem.MolToPDBFile(self.PLcomplex, self.complexpdb)
                          
            else:
-              print('RDKIT cannot combine %s and %s'%(prevdir+'/'+inpdb.split('/')[-1],prevdir+'/'+ligsdf.split('/')[-1]))
+              print('    RDKIT cannot combine %s and %s'%(prevdir+'/'+inpdb.split('/')[-1],prevdir+'/'+ligsdf.split('/')[-1]))
               os.remove(inpdb)
               os.remove(ligsdf)
 

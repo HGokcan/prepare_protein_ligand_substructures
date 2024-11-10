@@ -90,7 +90,7 @@ if __name__ == '__main__':
           from cap_w_pymol import cap_w_pymol
           for inpdb in settings.inpdbs:
              capper=cap_w_pymol(inpdb,debug=False)
-             inputFile,cap_run_success,conn=capper.run()
+             inputFile,cap_run_success,conn,ligresnumber=capper.run()
              if(cap_run_success):  
                 add_ace_conn(inputFile,connects=conn)
                 print('Capped file : %s'%(inputFile))

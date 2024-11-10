@@ -1,4 +1,4 @@
-import sys,os
+import sys,os,shutil
 from openeye import oechem
 from openeye import oespruce
 #for this to work install omegatoolkit to conda env and make sure to have license
@@ -57,9 +57,20 @@ class omega_tools():
            ligFile=self.inpdb.split('.')[0].split('_capped')[0]+'_ligand.sdf'  
 
         elif(self.ligname is not None and 'complex' in filelist):
-           ligFile=self.inpdb.split('.')[0].split('_complex')[0]+'_ligand.sdf'  
-        
-        #print('omega files',self.inpdb,ligFile,cplxFile)     
+           ligFile=self.inpdb.split('.')[0].split('_complex')[0]+'_ligand.sdf' 
+           
+            
+        """  
+        if(self.addH):
+           inpdbcopy=cplxFile.split('.')[0]+'_capped_complex.pdb'
+           shutil.copy(self.inpdb,inpdbcopy)
+           print('omega files copy self.inpdb',inpdbcopy,file=sys.stdout , flush=True)
+           
+           print('omega files self.inpdb',self.inpdb,file=sys.stdout , flush=True)  
+           print('omega files ligFile',ligFile,file=sys.stdout , flush=True)  
+           print('omega files cplxFile',cplxFile,file=sys.stdout , flush=True)     
+           print('\n',file=sys.stdout , flush=True)   
+        """
                  
         altProcess = "occupancy" #itf.GetString("-alts")
         keepAlts = (altProcess != "a")
@@ -235,10 +246,11 @@ class omega_tools():
            if(os.path.exists(ligFile)): os.remove(ligFile)   
 
         #now we are done remove temporary pdb from pymol
+        #shutil.copy(self.inpdb,self.inpdb.split('.')[0]+'_after_omega.pdb')
         if(self.ligname is not None and 'capped' in filelist): 
            os.remove(self.inpdb)
 
-     
+
         if not placeHyd:
            if(oe_pdbchg is None or oe_total_chg is None or 
               aa_pdbchg is None or ligchg is None): 
@@ -257,8 +269,13 @@ class omega_tools():
              chg_dict={mykey:x}
              #print('chg_dict',chg_dict)
              return cplxFile,ligFile,onlylig,noligfound,chg_dict,have_problem
-          
-                   
+         
+        """  
+        if(self.addH):
+            cplxFile_copy=cplxFile.split('.')[0]+'_capped_protein_H.pdb'
+            print('omega files copy cplxFile',cplxFile,file=sys.stdout , flush=True)
+            shutil.copy(cplxFile,cplxFile_copy)
+        """                             
         return cplxFile,ligFile,onlylig,noligfound
 
     def get_pdb_charge(self,oemol):

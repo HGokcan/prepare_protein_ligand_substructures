@@ -155,7 +155,9 @@ class prepare_protein():
 
        substructures=[]
        inpf=mainpdb.split('/')[-1].split('.')[0]
-       #print('inpf',inpf,file=sys.stdout , flush=True)
+       #print('mainpdb',mainpdb,file=sys.stdout , flush=True)
+       #import shutil
+       #shutil.copy(mainpdb,mainpdb.split('.')[0]+'_before_split.pdb')
        #inpt=mainpdb.split('/')[0]
        inpt=mainpdb.split(inpf)[0]
        parser=biopython_tools(inpf,pdbpath=inpt)
@@ -273,7 +275,7 @@ class prepare_protein():
                self.replace_resname(pdbout,oldres='CYS',newres='CYX',remcap=True,removeH=False) #remove H atoms
 
                capper=cap_w_pymol(inpdb=pdbout)
-               otmp,cap_run_success,conn=capper.run()
+               otmp,cap_run_success,conn,ligresnumber=capper.run()
 
                if(cap_run_success):
                   #update connectivity for caps
@@ -296,11 +298,16 @@ class prepare_protein():
         charges_min=dict()
         have_problems=[]
 
-
+        cap_ligresnum=None
+        #print('self.inpdb',self.inpdb,file=sys.stdout , flush=True)
+        starting_pdb=self.inpdb.split('.')[0]+'_starting.pdb'
+        shutil.copy(self.inpdb,starting_pdb)
+        
+        
         #CAP with ACE and NME
         if(self.ligname is not None):
            capper=cap_w_pymol(self.inpdb)
-           inputFile,cap_run_success,connects=capper.run()
+           inputFile,cap_run_success,connects,cap_ligresnum=capper.run()
            
            #shutil.copy(inputFile,inputFile.split('.')[0]+'_after_replace.pdb')           
            
@@ -310,9 +317,14 @@ class prepare_protein():
             
            #print('inputFile',inputFile,file=sys.stdout , flush=True)   
            #print('connects',connects,file=sys.stdout , flush=True)
-           #print('cap_run_success',cap_run_success,file=sys.stdout , flush=True)   
-           self.replace_resname(inputFile,remcap=False,connects=connects)
-              
+           #print('cap_run_success',cap_run_success,file=sys.stdout , flush=True)  
+           try:  
+              self.replace_resname(inputFile,remcap=False,connects=connects)
+           except:  
+              print('    Error: adding connectivity %s'%(self.inpdb.split('/')[-1]),file=sys.stdout , flush=True)
+              #for s in connects: print(s)
+              return charges,False,True,have_problems,self.substructdir, charges_min
+                         
         else:
            
            inputFile=self.inpdb
@@ -324,11 +336,12 @@ class prepare_protein():
         try:    
            
            oe_prepper=omega_tools(inpdb=inputFile,ligname=self.ligname,addH=True,debug=False)
-           cplxFile,ligFile,onlylig,noligfound=oe_prepper.prep_prot()         
-           #shutil.copy(cplxFile,cplxFile.split('.')[0]+'_after_omega.pdb')
+           cplxFile,ligFile,onlylig,noligfound=oe_prepper.prep_prot()      
+           #print('inputFile %s'%(inputFile),file=sys.stdout , flush=True)   
+           
            
         except:
-           print('Error handling with omega for %s'%(inputFile),file=sys.stdout , flush=True) 
+           print('    Error handling with omega for %s'%(inputFile),file=sys.stdout , flush=True) 
            return charges,False,True,have_problems,self.substructdir, charges_min  
                 
         
@@ -355,6 +368,7 @@ class prepare_protein():
                #                      prevdir=x.split('/')[-2])
                #print('inpdb',xnew,file=sys.stdout , flush=True)
                minimizer=xtb_gfnn(inpdb=xnew,ligsdf=ligFile_new,
+                                  lig_resno=cap_ligresnum,
                                   prevdir=x.split('/')[-2])
                                                        
                minpdb=minimizer.run_min()  
@@ -402,6 +416,8 @@ class prepare_protein():
            #os.rename(ligFile,self.substructdir+'/'+ligFile.split('/')[-1])
            shutil.move(ligFile,self.substructdir+'/'+ligFile.split('/')[-1])
         
+        starting_pdb=self.inpdb.split('.')[0]+'_starting.pdb'
+        shutil.move(starting_pdb,starting_pdb.split('_starting')[0]+'.pdb')
         
         return charges,onlylig,noligfound,have_problems,self.substructdir, charges_min
         
