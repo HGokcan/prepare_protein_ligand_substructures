@@ -1,15 +1,36 @@
 ## Requires:
 
-   all of the following should be installed in the conda env
-   
-   * ambertools
-   * biopython
-   * omega toolkit
-   * pymol api
-   * rdkit
-   * ase
-   * xtb-pyhton
-   * etc.
+in .bashrc (or .bash_profile)
+
+      replace PATH_TO_OMEGA_LICENSE with your path
+         export OE_LICENSE=PATH_TO_OMEGA_LICENSE/oe_license.txt
+
+         export OMP_NUM_THREADS=1
+         export OMP_MAX_ACTIVE_LEVELS=1
+         export OMP_STACKSIZE=4G
+         ulimit -s unlimited
+
+      source .bashrc
+
+Create conda env and install pkgs
+
+     conda create -n "binding" python=3.10  
+     conda activate binding
+
+     mamba install conda-forge::pymol-open-source
+     mamba install conda-forge::ambertools
+     mamba install conda-forge::parmed
+     mamba install conda-forge::ase
+     mamba install qcelemental
+     mamba install xtb-python
+     mamba install conda-forge::biopython
+     mamba install conda-forge::rdkit
+     mamba install -c openeye openeye-toolkits
+     mamba install anaconda::pyyaml
+     mamba install anaconda::requests
+     
+     
+
      
 ## Extract Substructures (Peptide-Ligand complexes with caps and H atoms)
 
