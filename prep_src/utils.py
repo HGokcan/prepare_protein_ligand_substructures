@@ -107,10 +107,14 @@ def check_cap_lig_nums(inpdb,structure):
     nmenums=[int(r.get_full_id()[3][1]) for r in resid_list if r.get_resname()=='NME']
     
     new_ligrno=None
+    ligresnumber=None
+    
     LIG=[r for r in resid_list if r.get_resname().strip() not in full_protein_residues and r.get_resname().strip()!='HOH']
     #print('LIG',LIG,file=sys.stdout , flush=True)
+    #print([r.get_resname() for r in resid_list])
     if(len(LIG)!=0):
        ligres=LIG[0]
+       #print('ligres',ligres,file=sys.stdout , flush=True)
        ligname=ligres.get_resname().strip()
        ligrno=int(ligres.get_full_id()[3][1])
        ligresnumber=ligrno

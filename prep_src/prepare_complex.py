@@ -273,10 +273,12 @@ class prepare_protein():
 
                #print('pdbout',pdbout,file=sys.stdout , flush=True)
                self.replace_resname(pdbout,oldres='CYS',newres='CYX',remcap=True,removeH=False) #remove H atoms
-
-               capper=cap_w_pymol(inpdb=pdbout)
-               otmp,cap_run_success,conn,ligresnumber=capper.run()
-
+            
+               try:
+                  capper=cap_w_pymol(inpdb=pdbout)
+                  otmp,cap_run_success,conn,ligresnumber=capper.run()
+               except: cap_run_success=False
+               
                if(cap_run_success):
                   #update connectivity for caps
                   self.replace_resname(otmp,remcap=False,connects=conn,removeH=False)
@@ -306,8 +308,10 @@ class prepare_protein():
         
         #CAP with ACE and NME
         if(self.ligname is not None):
-           capper=cap_w_pymol(self.inpdb)
-           inputFile,cap_run_success,connects,cap_ligresnum=capper.run()
+           try:
+              capper=cap_w_pymol(self.inpdb)
+              inputFile,cap_run_success,connects,cap_ligresnum=capper.run()
+           except: cap_run_success=False
            
            #shutil.copy(inputFile,inputFile.split('.')[0]+'_after_replace.pdb')           
            
