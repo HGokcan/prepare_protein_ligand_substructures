@@ -1,2840 +1,508 @@
 {
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38": {
+    "8tln_DMS_324_E_SER218/8tln_DMS_324_E_SER218": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_PRO39": {
+    "8tln_DMS_324_E_TYR251/8tln_DMS_324_E_TYR251": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_HIE40": {
+    "2ayt_GOL_402_A_GLN30-ALA31-ILE32/2ayt_GOL_402_A_GLN30": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_LYS41": {
+    "2ayt_GOL_402_A_GLN30-ALA31-ILE32/2ayt_GOL_402_A_ALA31": {
         "complex": [
-            -1,
-            -1
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_402_A_GLN30-ALA31-ILE32/2ayt_GOL_402_A_ILE32": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_402_A_GLN30-ALA31-ILE32/2ayt_GOL_402_A_GLN30-ALA31-ILE32": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_402_A_WAT/2ayt_GOL_402_A_WAT": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_ASH80-ARG81/2ayt_GOL_401_A_ASH80": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_ASH80-ARG81/2ayt_GOL_401_A_ARG81": {
+        "complex": [
+            1,
+            1
         ],
         "protein": [
             1,
             1
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR42": {
+    "2ayt_GOL_401_A_ASH80-ARG81/2ayt_GOL_401_A_ASH80-ARG81": {
         "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_HID40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_LYS41": {
-        "complex": [
-            -1,
-            -1
+            1,
+            1
         ],
         "protein": [
             1,
             1
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR42": {
+    "2ayt_GOL_401_A_ASP80-ARG81/2ayt_GOL_401_A_ASP80": {
         "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_GLU46": {
-        "complex": [
-            -3,
-            -3
+            -1,
+            -1
         ],
         "protein": [
             -1,
             -1
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46": {
+    "2ayt_GOL_401_A_ASP80-ARG81/2ayt_GOL_401_A_ARG81": {
         "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_HIP40": {
-        "complex": [
-            -1,
-            -1
+            1,
+            1
         ],
         "protein": [
             1,
             1
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_LYS41": {
+    "2ayt_GOL_401_A_ASP80-ARG81/2ayt_GOL_401_A_ASP80-ARG81": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_ILE98/2ayt_GOL_401_A_ILE98": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_GLH139-ILE140-TRP141/2ayt_GOL_401_A_GLH139": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_GLH139-ILE140-TRP141/2ayt_GOL_401_A_ILE140": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_GLH139-ILE140-TRP141/2ayt_GOL_401_A_TRP141": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_GLH139-ILE140-TRP141/2ayt_GOL_401_A_GLH139-ILE140-TRP141": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_GLU139-ILE140-TRP141/2ayt_GOL_401_A_GLU139": {
         "complex": [
             -1,
             -1
+        ],
+        "protein": [
+            -1,
+            -1
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_GLU139-ILE140-TRP141/2ayt_GOL_401_A_ILE140": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_GLU139-ILE140-TRP141/2ayt_GOL_401_A_TRP141": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_GLU139-ILE140-TRP141/2ayt_GOL_401_A_GLU139-ILE140-TRP141": {
+        "complex": [
+            -1,
+            -1
+        ],
+        "protein": [
+            -1,
+            -1
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_LYN171/2ayt_GOL_401_A_LYN171": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_401_A_LYS171/2ayt_GOL_401_A_LYS171": {
+        "complex": [
+            1,
+            1
         ],
         "protein": [
             1,
             1
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR42": {
+    "2ayt_GOL_401_A_LEU181/2ayt_GOL_401_A_LEU181": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN43": {
+    "2ayt_GOL_401_A_WAT/2ayt_GOL_401_A_WAT": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN44": {
+    "2ayt_GOL_403_A_THR145-THR146-SER147-CYX148-CYX151/2ayt_GOL_403_A_THR145": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR45": {
+    "2ayt_GOL_403_A_THR145-THR146-SER147-CYX148-CYX151/2ayt_GOL_403_A_THR146": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_GLU46": {
+    "2ayt_GOL_403_A_THR145-THR146-SER147-CYX148-CYX151/2ayt_GOL_403_A_SER147": {
         "complex": [
-            -3,
-            -3
+            0,
+            0
         ],
         "protein": [
-            -1,
-            -1
+            0,
+            0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46": {
+    "2ayt_GOL_403_A_THR145-THR146-SER147-CYX148-CYX151/2ayt_GOL_403_A_GLY149": {
         "complex": [
-            -1,
-            -1
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_THR145-THR146-SER147-CYX148-CYX151/2ayt_GOL_403_A_TYR150": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_THR145-THR146-SER147-CYX148-CYX151/2ayt_GOL_403_A_CYX148-CYX151": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_THR145-THR146-SER147-CYX148-CYX151/2ayt_GOL_403_A_THR145-THR146-SER147-CYX148-CYX151": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_VAL190/2ayt_GOL_403_A_VAL190": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_403_A_WAT/2ayt_GOL_403_A_WAT": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_400_B_ASH80-ARG81/2ayt_GOL_400_B_ASH80": {
+        "complex": [
+            0,
+            0
+        ],
+        "protein": [
+            0,
+            0
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_400_B_ASH80-ARG81/2ayt_GOL_400_B_ARG81": {
+        "complex": [
+            1,
+            1
         ],
         "protein": [
             1,
             1
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38": {
+    "2ayt_GOL_400_B_ASH80-ARG81/2ayt_GOL_400_B_ASH80-ARG81": {
         "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_HIE40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_HIE40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_LYS41": {
-        "complex": [
-            -1,
-            -1
+            1,
+            1
         ],
         "protein": [
             1,
             1
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46": {
+    "2ayt_GOL_400_B_ASP80-ARG81/2ayt_GOL_400_B_ASP80": {
         "complex": [
             -1,
             -1
+        ],
+        "protein": [
+            -1,
+            -1
+        ],
+        "ligand": 0
+    },
+    "2ayt_GOL_400_B_ASP80-ARG81/2ayt_GOL_400_B_ARG81": {
+        "complex": [
+            1,
+            1
         ],
         "protein": [
             1,
             1
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38": {
+    "2ayt_GOL_400_B_ASP80-ARG81/2ayt_GOL_400_B_ASP80-ARG81": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_PRO39": {
+    "2ayt_GOL_400_B_ILE98/2ayt_GOL_400_B_ILE98": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_HID40": {
+    "2ayt_GOL_400_B_TRP141/2ayt_GOL_400_B_TRP141": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_LYN41": {
+    "2ayt_GOL_400_B_LYN171/2ayt_GOL_400_B_LYN171": {
         "complex": [
-            -2,
-            -2
+            0,
+            0
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR42": {
+    "2ayt_GOL_400_B_LYS171/2ayt_GOL_400_B_LYS171": {
         "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_HID40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_LYS41": {
-        "complex": [
-            -1,
-            -1
+            1,
+            1
         ],
         "protein": [
             1,
             1
         ],
-        "ligand": -2
+        "ligand": 0
     },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR42": {
+    "2ayt_GOL_400_B_LEU181/2ayt_GOL_400_B_LEU181": {
         "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_HIP40": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_HIP40": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_LYS41": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            0,
-            0
-        ],
-        "protein": [
-            2,
-            2
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_HIE40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_HID40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_HIP40": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_107_B_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_GLH58/1bir_2GP_107_B_GLH58": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_GLU58/1bir_2GP_107_B_GLU58": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_ARG77/1bir_2GP_107_B_ARG77": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_HIE92/1bir_2GP_107_B_HIE92": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_HID92/1bir_2GP_107_B_HID92": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_HIP92/1bir_2GP_107_B_HIP92": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_107_B_ASN98/1bir_2GP_107_B_ASN98": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_HIE40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_LYS41": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_HID40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_LYS41": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_HIP40": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_LYS41": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLU46": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_HIE40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_HIE40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_LYS41": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38-PRO39-HIE40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_HID40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_HID40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_LYS41": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38-PRO39-HID40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_HIP40": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_GLU46": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46/1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLU46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_HIP40": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_LYS41": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38-PRO39-HIP40-LYS41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            0,
-            0
-        ],
-        "protein": [
-            2,
-            2
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_HIE40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38-PRO39-HIE40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_HID40": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38-PRO39-HID40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_PRO39": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_HIP40": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_LYN41": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR42": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN43": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_ASN44": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR45": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_GLH46": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46/1bir_2GP_106_A_TYR38-PRO39-HIP40-LYN41-TYR42-ASN43-ASN44-TYR45-GLH46": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_GLH58/1bir_2GP_106_A_GLH58": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_GLU58/1bir_2GP_106_A_GLU58": {
-        "complex": [
-            -3,
-            -3
-        ],
-        "protein": [
-            -1,
-            -1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_ARG77/1bir_2GP_106_A_ARG77": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_HIE92/1bir_2GP_106_A_HIE92": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_HID92/1bir_2GP_106_A_HID92": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_HIP92/1bir_2GP_106_A_HIP92": {
-        "complex": [
-            -1,
-            -1
-        ],
-        "protein": [
-            1,
-            1
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_ASN98-ASN99-ALA100/1bir_2GP_106_A_ASN98": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_ASN98-ASN99-ALA100/1bir_2GP_106_A_ASN99": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
             0,
             0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_ASN98-ASN99-ALA100/1bir_2GP_106_A_ALA100": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_ASN98-ASN99-ALA100/1bir_2GP_106_A_ASN98-ASN99-ALA100": {
-        "complex": [
-            -2,
-            -2
-        ],
-        "protein": [
-            0,
-            0
-        ],
-        "ligand": -2
-    },
-    "1bir_2GP_106_A_WAT/1bir_2GP_106_A_WAT": {
-        "complex": [
-            -2,
-            -2
         ],
         "protein": [
             0,
             0
         ],
-        "ligand": -2
+        "ligand": 0
     }
 }
