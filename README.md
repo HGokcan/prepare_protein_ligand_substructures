@@ -28,6 +28,7 @@ Create conda env and install pkgs
      mamba install -c openeye openeye-toolkits
      mamba install anaconda::pyyaml
      mamba install anaconda::requests
+     mamba install conda-forge::openbabel
      
      
 
