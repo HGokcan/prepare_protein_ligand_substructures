@@ -6,16 +6,16 @@
 #    "slK353uYDRJ1icQ-PpFXEQzQiEYTTZl-Vi5O7fwf6CIRQaU":  
 #    { 
 #        "ligand": {
-#            "charge": 0,
-#            "atomic_numbers": [],           #list of atomic numbers 
+#            "charge": 0,                    #charge of ligand
+#            "atomic_numbers": [],           #list of atomic numbers of atoms
 #            "coord": [[x,y,z],[x,y,z],...], #coordinates of atoms  
 #            "sdf_file": "path_to_sdf_file" 
 #        },
 #        "protein": {
-#            "charge": 0,
-#            "atomic_numbers": [],           #list of atomic numbers 
+#            "charge": 0,                    #charge of protein
+#            "atomic_numbers": [],           #list of atomic numbers of protein
 #            "coord": [[x,y,z],[x,y,z],...], #coordinates of atoms  
-#            "atom_residues": [],            #residue name of each atom located in, tells us which residue the atom belongs to
+#            "atom_residues": [],            #residue name of each atom (which residue each atom belongs to)
 #            "residues": [],                 #residues within the protein, 
 #            "pdb_file": "path_to_pdb_file"
 #        }
