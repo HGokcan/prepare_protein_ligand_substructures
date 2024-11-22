@@ -99,7 +99,13 @@ if __name__ == '__main__':
           print('Please provide input pdb with inpdb: PDBFILE')   
     
 
-    
+    if settings.runtype=='sanity':
+       from sanity_and_get_pickled_data import generate_dataset
+       generator=generate_dataset(settings.inpath,
+                                  settings.injson,
+                                  settings.outjson,
+                                  print_info=False)
+       generator.run()     
     
 
     

@@ -27,6 +27,8 @@ class run_settings():
         self.log='get_subs.log'
         self.inpdbs=None
         self.mindir='minimized_fragments'
+        
+        self.inpath=os.getcwd()
 
 
     def read(self):
@@ -73,6 +75,8 @@ class run_settings():
         self.binding_site_pdbdir=os.path.join(self.outdir,binding_site_pdbdir)
         
                 
+        if('inpath' in config.keys()): self.inpath=config['inpath']
+           
                    
         if('inpdb' in config.keys()): 
            pdbs=config['inpdb']
