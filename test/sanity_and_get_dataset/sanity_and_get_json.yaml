@@ -1,0 +1,5 @@
+runtype: 'sanity' #run type
+inpath: '/Users/gokcan/Documents/GitRepos/prepare_protein_ligand_substructures/test/extract_test/cif_extract_final_results/minimized_fragments/'
+injson: 'minimized_fragments_charges.json'
+outjson: 'fragments.json'
+

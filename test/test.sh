@@ -24,3 +24,10 @@ python ../../prep_src/get_substructures.py --config fetch_and_extract.yaml
 
 cd ../
 
+cd sanity_and_get_dataset
+
+python ../../prep_src/get_substructures.py --config sanity_and_get_json.yaml
+python ../../prep_src/get_substructures.py --config sanity_and_get_pickle.yaml
+
+cd ../
+

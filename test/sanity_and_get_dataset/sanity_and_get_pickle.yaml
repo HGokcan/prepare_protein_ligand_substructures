@@ -1,0 +1,41 @@
+#sanity check will check if there is a clash between atoms of protein-ligand complex
+#then generated a dictionary that has charge, atomic numbers, coordinates, residues etc for ligand and protein pairs
+#dictionary will have the following format
+#   key is generated randomly using date & time. Normally they can correspond to complex name but
+#   this helps us preventing long/duplicate keys etc.
+#    "slK353uYDRJ1icQ-PpFXEQzQiEYTTZl-Vi5O7fwf6CIRQaU":  
+#    { 
+#        "ligand": {
+#            "charge": 0,
+#            "atomic_numbers": [],           #list of atomic numbers 
+#            "coord": [[x,y,z],[x,y,z],...], #coordinates of atoms  
+#            "sdf_file": "path_to_sdf_file" 
+#        },
+#        "protein": {
+#            "charge": 0,
+#            "atomic_numbers": [],           #list of atomic numbers 
+#            "coord": [[x,y,z],[x,y,z],...], #coordinates of atoms  
+#            "atom_residues": [],            #residue name of each atom located in, tells us which residue the atom belongs to
+#            "residues": [],                 #residues within the protein, 
+#            "pdb_file": "path_to_pdb_file"
+#        }
+#    },
+#    
+#inpath should be provided. this is the folder where injson is located
+#injson is where minimized fragments are for example in this test we 
+#       are working with test run located under 
+#          test/extract_test/cif_extract_final_results/minimized_fragments/
+#outjson can be in json format or pickle. pickle format occupies less space in dist
+#        so we prefer pickle format
+#        you can read this pickle back with
+#
+#         import pickle
+#         with open(pickle_file, 'rb') as handle:
+#              unserialized_data = pickle.load(handle)
+#
+#
+runtype: 'sanity' #run type
+inpath: '/Users/gokcan/Documents/GitRepos/prepare_protein_ligand_substructures/test/extract_test/cif_extract_final_results/minimized_fragments/'
+injson: 'minimized_fragments_charges.json'
+outjson: 'fragments.pickle'
+
