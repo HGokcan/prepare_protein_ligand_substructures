@@ -195,6 +195,38 @@ We can fetch protein structure and extract binding site information which will b
 
 Please check **test/fetch_test/**
 
+## Sanity check and preparing dataset in pickle/json format
+
+This option will check if there is a clash between atoms of protein-ligand complex
+then generated a dictionary that has charge, atomic numbers, coordinates, residues etc for ligand and protein pairs.
+
+For an example use, check **/test/sanity_and_get_dataset**
+
+Keys of dictionary are generated randomly using date & time. Normally they can correspond to complex name but 
+this helps us preventing long/duplicate keys etc.
+
+Dictionary will have the following format.
+
+   
+           "slK353uYDRJ1icQ-PpFXEQzQiEYTTZl-Vi5O7fwf6CIRQaU":  
+           { 
+               "ligand": {
+                  "charge": 0,                    #charge of ligand
+                  "atomic_numbers": [],           #list of atomic numbers of atoms
+                  "coord": [[x,y,z],[x,y,z],...], #coordinates of atoms  
+                  "sdf_file": "path_to_sdf_file" 
+               },
+               "protein": {
+                  "charge": 0,                    #charge of protein
+                  "atomic_numbers": [],           #list of atomic numbers of atoms
+                  "coord": [[x,y,z],[x,y,z],...], #coordinates of atoms  
+                  "atom_residues": [],            #residue name of each atom (which residue each atom belongs to)
+                  "residues": [],                 #residues within the protein, 
+                  "pdb_file": "path_to_pdb_file"
+               }
+           },
+    
+
 ## Cap proteins with ACE and NME
 
 We can cap (ACE & NME) a pdb file or multiple pdb files.
