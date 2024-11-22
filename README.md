@@ -29,6 +29,11 @@ Create conda env and install pkgs
      mamba install anaconda::pyyaml
      mamba install anaconda::requests
      mamba install conda-forge::openbabel
+     mamba install conda-forge::psutil
+     
+     On citadel: 
+        mamba install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia
+        
      
      
 
