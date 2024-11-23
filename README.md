@@ -1,3 +1,13 @@
+## How To Use This Repo
+
+  **To generate a database of fragments and energies**
+  
+        1. First extract substructures
+        2. Then perform sanity check and prepare dataset in pickle/json format using the minimized fragments we obtained at step 1
+        3. Then compute energies using the pickle file we generated at step 2
+
+  There are additional options for personal use such as fetching binding site information or capping.
+  
 ## Requires:
 
 in .bashrc (or .bash_profile)
