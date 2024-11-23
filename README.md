@@ -260,6 +260,49 @@ Dictionary will have the following format.
 
 * Please check **test/enegy_calculation/** for example runs.
 
+* Final dataset will have the following format
+
+       "slK353uYDRJ1icQ-PpFXEQzQiEYTTZl-Vi5O7fwf6CIRQaU":  
+       { 
+           "ligand": {
+              "charge": 0,                    #charge of ligand
+              "atomic_numbers": [],           #list of atomic numbers of atoms
+              "coord": [[x,y,z],[x,y,z],...], #coordinates of atoms  
+              "sdf_file": "path_to_sdf_file" 
+              "E0": -344.6240614702229,       #energy with model 0
+              "E1": -344.62295781812344,      #energy with model 1
+              "E2": -344.62291650484434,      #energy with model 3
+              "E3": -344.62325443679566,      #energy with model 4
+              "std_kcal": 0.2885942322932625  #standard deviation
+           },
+           "protein": {
+              "charge": 0,                    #charge of protein
+              "atomic_numbers": [],           #list of atomic numbers of atoms
+              "coord": [[x,y,z],[x,y,z],...], #coordinates of atoms  
+              "atom_residues": [],            #residue name of each atom (which residue each atom belongs to)
+              "residues": [],                 #residues within the protein, 
+              "pdb_file": "path_to_pdb_file"
+              "E0": -1214.3889433452816,      #energy with model 0
+              "E1": -1214.3879118959853,      #energy with model 1
+              "E2": -1214.3868525583025,      #energy with model 2
+              "E3": -1214.3890448514612,      #energy with model 3
+              "std_kcal": 0.5581293826491056  #standard deviation   
+           },
+           "complex": {
+              "E0": -1559.0177613019425,      #energy with model 0
+              "E1": -1559.0142002053683,      #energy with model 1
+              "E2": -1559.0113728127653,      #energy with model 2
+              "E3": -1559.0159654612726,      #energy with model 3
+              "std_kcal": 1.4793302379490145  #standard deviation
+           },
+           "interaction": {
+              "E0": -0.004756486438054708,    #energy with model 0
+              "E1": -0.0033304912594758207,   #energy with model 1
+              "E2": -0.0016037496184253541,   #energy with model 2
+              "E3": -0.003666173015744789,    #energy with model 3
+              "std_kcal": 0.710464654024432   #standard deviation
+           }           
+       },
 
 ## Cap proteins with ACE and NME
 
