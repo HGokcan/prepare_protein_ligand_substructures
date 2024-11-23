@@ -271,8 +271,8 @@ Dictionary will have the following format.
               "sdf_file": "path_to_sdf_file" 
               "E0": -344.6240614702229,       #energy with model 0
               "E1": -344.62295781812344,      #energy with model 1
-              "E2": -344.62291650484434,      #energy with model 3
-              "E3": -344.62325443679566,      #energy with model 4
+              "E2": -344.62291650484434,      #energy with model 2
+              "E3": -344.62325443679566,      #energy with model 3
               "std_kcal": 0.2885942322932625  #standard deviation
            },
            "protein": {
