@@ -1,0 +1,8 @@
+runtype: 'energy' #run type
+injson: '2AA_fragments.pickle'
+model: 'b973c'
+outjson: '2AA_fragments_b973c_energies.pickle'
+device: 'cpu'
+#device: 'gpu'
+#gpuid: 0
+
