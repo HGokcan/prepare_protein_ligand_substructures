@@ -81,7 +81,28 @@ if __name__ == '__main__':
 
        sys.stdout = old_stdout
        log_file.close()  
-       
+           
+
+    if settings.runtype=='sanity':
+       from sanity_and_get_pickled_data import generate_dataset
+       generator=generate_dataset(settings.inpath,
+                                  settings.injson,
+                                  settings.outjson,
+                                  print_info=False)
+       generator.run()     
+    
+
+    if settings.runtype=='energy':
+       from compute_energies import get_eners
+       calculator=get_eners(settings.injson,
+                            outf=settings.outjson,  
+                            device=settings.device,
+                            gpuid=settings.gpuid,
+                            model=settings.model)
+
+       calculator.run()               
+
+
     if settings.runtype=='cap':    
     
        from utils import add_ace_conn
@@ -96,22 +117,7 @@ if __name__ == '__main__':
                 print('Capped file : %s'%(inputFile))
 
        else:
-          print('Please provide input pdb with inpdb: PDBFILE')   
-    
-
-    if settings.runtype=='sanity':
-       from sanity_and_get_pickled_data import generate_dataset
-       generator=generate_dataset(settings.inpath,
-                                  settings.injson,
-                                  settings.outjson,
-                                  print_info=False)
-       generator.run()     
-    
-
-    
-    
-
-    
+          print('Please provide input pdb with inpdb: PDBFILE')      
     
     
     

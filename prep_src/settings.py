@@ -27,6 +27,9 @@ class run_settings():
         self.log='get_subs.log'
         self.inpdbs=None
         self.mindir='minimized_fragments'
+        self.model='b973c'
+        self.device='cpu'
+        self.gpuid=0
         
         self.inpath=os.getcwd()
 
@@ -76,8 +79,10 @@ class run_settings():
         
                 
         if('inpath' in config.keys()): self.inpath=config['inpath']
-           
-                   
+        if('model' in config.keys()): self.model=config['model']
+        if('device' in config.keys()): self.device=config['device']           
+        if('gpuid' in config.keys()): self.gpuid=int(float(config['gpuid']))
+                           
         if('inpdb' in config.keys()): 
            pdbs=config['inpdb']
            if(type(pdbs)==str): self.inpdbs=[pdbs]
