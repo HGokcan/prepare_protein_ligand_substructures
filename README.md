@@ -46,7 +46,7 @@ Since we can compute energies using aimnet models we also need
 Extract fragments using input json file containing binding site information and input CIF/PDB files. 
 
 ```
-python prep_src/get_substructures.py --config config.yaml 
+python prep_src/run.py --config config.yaml 
 ```
 Please check folder **test/extract_test/** for more details.
 
@@ -186,9 +186,6 @@ If you find any, you can update this file to make sure the pdb structure is skip
            and so on
 
               
-         
-                                     
-
 
 ## Fetch dictionary and extract substructures using pdb ids
 
@@ -233,6 +230,22 @@ Dictionary will have the following format.
                }
            },
     
+## Running AIMNET 
+
+* **After we performed sanity check, and generated pickle file containing our data**, we can use AIMNET to compute energies.
+
+* Currently we can use **b973c** and **wb97m** gas models. 
+
+* Energies are computed with each model in the original ensemble; meaning that for each molecule we will have 4 different energies. 
+
+* In the original pickle file we only have **ligand** and **protein** information. Using these we also generate **protein-ligand complex**. Energies for this complex is also computed.
+
+* Since we compute the complex energies, we also compute **protein-ligand interaction energies**.
+
+* After these calculations, the original dictionary (the one in the pickle file) is updated to have all the computed energies (in hartrees), and standard deviation (in kcal/mol).
+
+* Please check **test/enegy_calculation/** for example runs.
+
 
 ## Cap proteins with ACE and NME
 
