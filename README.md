@@ -29,8 +29,15 @@ Create conda env and install pkgs
      mamba install anaconda::pyyaml
      mamba install anaconda::requests
      mamba install conda-forge::openbabel
+
+        
      
+Since we can compute energies using aimnet models we also need
+
+     mamba install conda-forge::psutil
      
+     On citadel: 
+        mamba install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia
 
      
 ## Extract Substructures (Peptide-Ligand complexes with caps and H atoms)
