@@ -1,3 +1,7 @@
+> [!WARNING]
+> **THIS REPO IS CURRENTLY UNDER DEVELOPMENT.**
+> APIs, file formats and results may change without notice, and parts of the code have not yet been fully tested or validated. Use it at your own discretion, and check results carefully before relying on them in production or published work.
+> 
 ## How To Use This Repo
 
   **To generate a database of fragments and energies**
