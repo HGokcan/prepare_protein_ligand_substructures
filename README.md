@@ -15,7 +15,28 @@
         3. Then compute energies using the pickle file we generated at step 2
 
   There are additional options for personal use such as fetching binding site information or capping.
-  
+
+ ## Fetch dictionary and extract substructures using pdb ids
+
+Using an input file containing pdb ids, we can get json file containing dictionary of binding site information. Then this json file is used to extract substructures
+
+```python prep_src/run.py --config fetch.yaml```
+
+using the following config file fetch.yaml
+
+```
+runtype: 'fetch' #run type
+infile: pdbids.txt #input with pdbids
+outpdbdir: mmcif_files #output directory for fetching
+outjson: sites.json #output json file for binding site information
+cctype: 'organic' #only organic ligands
+logfile: 'fetch.log'
+protonate: True
+debug: False
+```
+
+Please check **test/fetch_and_extract_test/**   
+
 ## Requires:
 
 in .bashrc (or .bash_profile)
@@ -202,17 +223,9 @@ If you find any, you can update this file to make sure the pdb structure is skip
            }
            
            and so on
-
-              
-
-## Fetch dictionary and extract substructures using pdb ids
-
-Using an input file containing pdb ids, we can get json file containing dictionary of binding site information. Then this json file is used to extract substructures
-
-Please check **test/fetch_and_extract_test/**     
      
 
-### Only fetch and do not extract substructure
+## Only fetch and do not extract substructure
 We can fetch protein structure and extract binding site information which will be written into a json file (no fragment extraction):
 
 Please check **test/fetch_test/**
