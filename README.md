@@ -54,7 +54,7 @@ Since we can compute energies using aimnet models we also need
 
      mamba install conda-forge::psutil
      
-     On citadel: 
+     example (cuda): 
         mamba install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia
 
      
